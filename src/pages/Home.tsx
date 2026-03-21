@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { ChevronRight, Cpu, ArrowRight, Activity, Zap, Layers, Globe, Mail, Play, FlaskConical, Microscope, Beaker, Atom, Bot, Server, MessageSquare } from 'lucide-react';
+import { ChevronRight, Cpu, ArrowRight, Activity, Zap, Layers, Globe, Mail, Play, FlaskConical, Microscope, Beaker, Atom, Bot, Server, MessageSquare, CheckCircle, Send } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '../lib/utils';
 import SEOHead from '../components/SEOHead';
+import { loadContent } from '../lib/content-store';
 
 /* ─── Pilot Pipelines (from darklab-data.ts) ─── */
 const pilots = [
@@ -144,6 +145,33 @@ const liveDemos = [
 ];
 
 export default function Home() {
+  const cms = useMemo(() => loadContent(), []);
+  const [contactForm, setContactForm] = useState({ name: '', email: '', org: '', interest: 'Biomedicine Manufacturing Pilot', message: '', consent: false });
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formSubmitting, setFormSubmitting] = useState(false);
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contactForm.consent || !contactForm.name || !contactForm.email) return;
+
+    setFormSubmitting(true);
+
+    // Compose mailto fallback (works without backend)
+    const subject = encodeURIComponent(`[Pilot Program] ${contactForm.interest} — ${contactForm.org || 'Unknown Org'}`);
+    const body = encodeURIComponent(
+      `Name: ${contactForm.name}\nEmail: ${contactForm.email}\nOrganization: ${contactForm.org}\nInterest: ${contactForm.interest}\n\n${contactForm.message}`
+    );
+
+    // Open mailto link
+    window.open(`mailto:pilot@opensens.io?subject=${subject}&body=${body}`, '_self');
+
+    // Show success state after brief delay
+    setTimeout(() => {
+      setFormSubmitting(false);
+      setFormSubmitted(true);
+    }, 500);
+  };
+
   return (
     <div className="flex flex-col w-full">
       <SEOHead
@@ -170,10 +198,13 @@ export default function Home() {
                 Darklab — Self-Driving Laboratory
               </div>
               <h1 className="text-5xl lg:text-7xl font-bold leading-[1.05] mb-6">
-                AI-Driven Laboratory <span className="text-brand-accent">Automation</span>
+                {cms.home.heroTitle.includes('Automation')
+                  ? <>{cms.home.heroTitle.split('Automation')[0]}<span className="text-brand-accent">Automation</span>{cms.home.heroTitle.split('Automation')[1]}</>
+                  : cms.home.heroTitle
+                }
               </h1>
               <p className="text-xl text-white/60 leading-relaxed mb-4 max-w-xl">
-                From hypothesis to discovery — autonomous agents design, run, and optimize your experiments 24/7 on modular open-source hardware.
+                {cms.home.heroSub}
               </p>
               <p className="text-sm text-white/35 leading-relaxed mb-10 max-w-xl">
                 3 pilot pipelines running. 2,781 superconductor candidates discovered. 102 crystal structures validated. All autonomous.
@@ -183,13 +214,13 @@ export default function Home() {
                   to="/darklab"
                   className="bg-brand-accent text-white px-8 py-4 rounded-full font-semibold hover:bg-brand-accent/90 transition-all hover:shadow-xl hover:shadow-brand-accent/20 hover:-translate-y-1 flex items-center justify-center gap-2"
                 >
-                  <Play size={20} /> Watch Darklab in Action
+                  <Play size={20} /> {cms.home.ctaPrimary}
                 </Link>
                 <Link
                   to="/projects"
                   className="border border-white/20 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all flex items-center justify-center gap-2"
                 >
-                  Explore Research Projects
+                  {cms.home.ctaSecondary}
                 </Link>
               </div>
             </motion.div>
@@ -558,43 +589,78 @@ export default function Home() {
                 </div>
               </div>
               <div className="p-12">
-                <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider opacity-60">Name</label>
-                      <input type="text" className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="Dr. Jane Smith" />
+                {formSubmitted ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="flex flex-col items-center justify-center text-center py-12"
+                  >
+                    <div className="w-16 h-16 bg-brand-accent/10 rounded-full flex items-center justify-center mb-6">
+                      <CheckCircle size={32} className="text-brand-accent" />
+                    </div>
+                    <h3 className="text-xl font-bold mb-2">Application Sent</h3>
+                    <p className="text-sm text-brand-text/60 mb-6 max-w-xs">
+                      Your email client should have opened with a pre-filled message. We'll follow up within 48 hours.
+                    </p>
+                    <button
+                      onClick={() => { setFormSubmitted(false); setContactForm({ name: '', email: '', org: '', interest: 'Biomedicine Manufacturing Pilot', message: '', consent: false }); }}
+                      className="text-sm font-bold text-brand-accent hover:underline"
+                    >
+                      Submit another application
+                    </button>
+                  </motion.div>
+                ) : (
+                  <form className="space-y-5" onSubmit={handleContactSubmit}>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="text-xs font-bold uppercase tracking-wider opacity-60">Name</label>
+                        <input type="text" value={contactForm.name} onChange={e => setContactForm({...contactForm, name: e.target.value})} className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="Dr. Jane Smith" required />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-xs font-bold uppercase tracking-wider opacity-60">Email</label>
+                        <input type="email" value={contactForm.email} onChange={e => setContactForm({...contactForm, email: e.target.value})} className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="jane@university.edu" required />
+                      </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-bold uppercase tracking-wider opacity-60">Email</label>
-                      <input type="email" className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="jane@university.edu" />
+                      <label className="text-xs font-bold uppercase tracking-wider opacity-60">Organization</label>
+                      <input type="text" value={contactForm.org} onChange={e => setContactForm({...contactForm, org: e.target.value})} className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="University / Company / Lab" />
                     </div>
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider opacity-60">Organization</label>
-                    <input type="text" className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors" placeholder="University / Company / Lab" />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider opacity-60">Pilot Interest</label>
-                    <select className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors appearance-none">
-                      <option>Biomedicine Manufacturing Pilot</option>
-                      <option>High Entropy Alloy Discovery Pilot</option>
-                      <option>Superconductor Screening Pilot</option>
-                      <option>Custom Pipeline — Bring Your Own Hardware</option>
-                      <option>Partnership / Investment Inquiry</option>
-                    </select>
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold uppercase tracking-wider opacity-60">Tell us about your research</label>
-                    <textarea className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors min-h-[80px]" placeholder="What are you working on? What would autonomous experiments change for you?" />
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <input type="checkbox" id="consent" className="w-4 h-4 rounded border-brand-border text-brand-accent focus:ring-brand-accent" />
-                    <label htmlFor="consent" className="text-xs text-brand-text/60">I agree to be contacted about the Darklab Pilot Program.</label>
-                  </div>
-                  <button className="w-full bg-brand-accent text-white py-4 rounded-xl font-bold hover:bg-brand-accent/90 transition-all shadow-lg shadow-brand-accent/20">
-                    Apply for Pilot Program
-                  </button>
-                </form>
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold uppercase tracking-wider opacity-60">Pilot Interest</label>
+                      <select value={contactForm.interest} onChange={e => setContactForm({...contactForm, interest: e.target.value})} className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors appearance-none">
+                        <option>Biomedicine Manufacturing Pilot</option>
+                        <option>High Entropy Alloy Discovery Pilot</option>
+                        <option>Superconductor Screening Pilot</option>
+                        <option>Custom Pipeline — Bring Your Own Hardware</option>
+                        <option>Partnership / Investment Inquiry</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-xs font-bold uppercase tracking-wider opacity-60">Tell us about your research</label>
+                      <textarea value={contactForm.message} onChange={e => setContactForm({...contactForm, message: e.target.value})} className="w-full bg-brand-bg border border-brand-border rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors min-h-[80px]" placeholder="What are you working on? What would autonomous experiments change for you?" />
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <input type="checkbox" id="consent" checked={contactForm.consent} onChange={e => setContactForm({...contactForm, consent: e.target.checked})} className="w-4 h-4 rounded border-brand-border text-brand-accent focus:ring-brand-accent" />
+                      <label htmlFor="consent" className="text-xs text-brand-text/60">I agree to be contacted about the Darklab Pilot Program.</label>
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={!contactForm.consent || !contactForm.name || !contactForm.email || formSubmitting}
+                      className={cn(
+                        "w-full py-4 rounded-xl font-bold transition-all shadow-lg flex items-center justify-center gap-2",
+                        contactForm.consent && contactForm.name && contactForm.email
+                          ? "bg-brand-accent text-white hover:bg-brand-accent/90 shadow-brand-accent/20"
+                          : "bg-brand-border text-brand-text/40 cursor-not-allowed shadow-none"
+                      )}
+                    >
+                      {formSubmitting ? (
+                        <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      ) : (
+                        <><Send size={18} /> Apply for Pilot Program</>
+                      )}
+                    </button>
+                  </form>
+                )}
               </div>
             </div>
           </div>
