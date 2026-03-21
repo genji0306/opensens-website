@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, ExternalLink, Info, X, Save, Settings } from 'lucide-react';
 import { SEED_PROJECTS, Project, cn } from '../lib/utils';
+import { useAuth } from '../lib/auth';
 
 export default function Demo() {
   const [projects, setProjects] = useState<Project[]>(SEED_PROJECTS);
-  const [isAdminMode, setIsAdminMode] = useState(false);
+  const { isAuthenticated } = useAuth();
+  const isAdminMode = isAuthenticated; // Admin mode only for authenticated users
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -50,23 +52,7 @@ export default function Demo() {
           </div>
           
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-border shadow-sm">
-              <Settings size={14} className={cn("transition-transform duration-500", isAdminMode ? "rotate-90 text-brand-accent" : "text-brand-text/40")} />
-              <span className="text-xs font-bold uppercase tracking-wider opacity-60">Admin Mode</span>
-              <button
-                onClick={() => setIsAdminMode(!isAdminMode)}
-                className={cn(
-                  "w-10 h-5 rounded-full relative transition-colors duration-300",
-                  isAdminMode ? "bg-brand-accent" : "bg-brand-border"
-                )}
-              >
-                <div className={cn(
-                  "absolute top-1 w-3 h-3 bg-white rounded-full transition-all duration-300",
-                  isAdminMode ? "left-6" : "left-1"
-                )} />
-              </button>
-            </div>
-            
+            {/* Admin controls only visible to authenticated users */}
             {isAdminMode && (
               <motion.button
                 initial={{ opacity: 0, scale: 0.9 }}

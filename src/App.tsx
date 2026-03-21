@@ -1,7 +1,8 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import { AuthProvider, isAdminEnabled } from './lib/auth';
 
 // Eager load Home for fast first paint
 import Home from './pages/Home';
@@ -47,30 +48,39 @@ function PageLoader() {
 }
 
 export default function App() {
+  const adminEnabled = isAdminEnabled();
+
   return (
     <Router>
-      <div className="flex flex-col min-h-screen selection:bg-brand-accent/30 selection:text-brand-text">
-        <ScrollToTop />
-        <Navbar />
-        <main className="flex-grow">
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/demo" element={<Demo />} />
-              <Route path="/mall" element={<Mall />} />
-              <Route path="/darklab" element={<Darklab />} />
-              <Route path="/darklab/challenge" element={<ChallengeAnalysis />} />
-              <Route path="/admin" element={<Admin />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/projects/swarm" element={<Swarm />} />
-              <Route path="/projects/damd" element={<DAMD />} />
-              <Route path="/projects/explorer" element={<Explorer />} />
-              <Route path="/projects/parallax" element={<Parallax />} />
-            </Routes>
-          </Suspense>
-        </main>
-        <Footer />
-      </div>
+      <AuthProvider>
+        <div className="flex flex-col min-h-screen selection:bg-brand-accent/30 selection:text-brand-text">
+          <ScrollToTop />
+          <Navbar />
+          <main className="flex-grow">
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/demo" element={<Demo />} />
+                <Route path="/mall" element={<Mall />} />
+                <Route path="/darklab" element={<Darklab />} />
+                <Route path="/darklab/challenge" element={<ChallengeAnalysis />} />
+                <Route path="/projects" element={<Projects />} />
+                <Route path="/projects/swarm" element={<Swarm />} />
+                <Route path="/projects/damd" element={<DAMD />} />
+                <Route path="/projects/explorer" element={<Explorer />} />
+                <Route path="/projects/parallax" element={<Parallax />} />
+                {/* Admin route: only rendered if admin is enabled for this build */}
+                {adminEnabled ? (
+                  <Route path="/admin" element={<Admin />} />
+                ) : (
+                  <Route path="/admin" element={<Navigate to="/" replace />} />
+                )}
+              </Routes>
+            </Suspense>
+          </main>
+          <Footer />
+        </div>
+      </AuthProvider>
     </Router>
   );
 }
