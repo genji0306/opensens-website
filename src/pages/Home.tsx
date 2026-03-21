@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ChevronRight, Cpu, LineChart, Database, ArrowRight, Activity, Zap, Layers, Globe, Mail } from 'lucide-react';
+import { ChevronRight, Cpu, LineChart, Database, ArrowRight, Activity, Zap, Layers, Globe, Mail, Play, Pause } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { cn } from '../lib/utils';
+import SEOHead from '../components/SEOHead';
 
 const pillars = [
   {
@@ -42,9 +43,59 @@ const featuredDemos = [
   { title: 'OpenSens NOC', image: 'https://picsum.photos/seed/noc-h/600/400' }
 ];
 
+const darklabProjects = [
+  {
+    title: 'Agent Swarm',
+    desc: 'Multi-agent research orchestration on a 4-device Mac mini cluster.',
+    metric: '361 tests',
+    path: '/projects/swarm',
+    accent: 'cyan',
+  },
+  {
+    title: 'DAMD',
+    desc: 'Decentralized AI micro datacenter for Apple Silicon inference.',
+    metric: '5 services',
+    path: '/projects/damd',
+    accent: 'emerald',
+  },
+  {
+    title: 'Academic Explorer',
+    desc: 'Multi-agent material discovery — 2,781 superconductor candidates.',
+    metric: '0.9577 score',
+    path: '/projects/explorer',
+    accent: 'violet',
+  },
+  {
+    title: 'Parallax',
+    desc: '20 AI agents debate to surface novel research ideas.',
+    metric: '8 sources',
+    path: '/projects/parallax',
+    accent: 'amber',
+  },
+];
+
+const accentMap: Record<string, string> = {
+  cyan: 'border-cyan-500/30 hover:shadow-cyan-500/10',
+  emerald: 'border-emerald-500/30 hover:shadow-emerald-500/10',
+  violet: 'border-violet-500/30 hover:shadow-violet-500/10',
+  amber: 'border-amber-500/30 hover:shadow-amber-500/10',
+};
+
+const accentTextMap: Record<string, string> = {
+  cyan: 'text-cyan-500',
+  emerald: 'text-emerald-500',
+  violet: 'text-violet-500',
+  amber: 'text-amber-500',
+};
+
 export default function Home() {
   return (
     <div className="flex flex-col w-full">
+      <SEOHead
+        title="OpenSens"
+        description="Advanced Sensing Platform for Physical AI. Modular hardware integrated with real-time analytics for research and industry."
+        path="/"
+      />
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden technical-grid">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -160,6 +211,146 @@ export default function Home() {
             <p className="text-lg text-brand-text/60 leading-relaxed">
               Our platform enables researchers and engineers to rapidly prototype, validate, and deploy sensing solutions across diverse fields—from electrochemical characterization to urban mobility telemetry. By integrating high-fidelity acquisition with AI-supported interpretation, we provide the full stack needed for the next generation of physical AI.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Darklab Video Showcase */}
+      <section className="py-24 bg-brand-text text-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent/20 border border-brand-accent/30 text-brand-accent text-xs font-bold uppercase tracking-widest mb-6">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-accent opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-accent"></span>
+                </span>
+                Darklab — Self-Driving Laboratory
+              </div>
+              <h2 className="text-4xl lg:text-5xl font-bold leading-tight mb-6">
+                Meet <span className="text-brand-accent">Darklab</span>
+              </h2>
+              <p className="text-white/60 text-lg leading-relaxed mb-6">
+                Darklab is a distributed AI-driven laboratory automation platform — a 4-device Mac mini cluster running autonomous agents for literature research, experimental design, simulation, and scientific report generation.
+              </p>
+              <p className="text-white/40 text-sm leading-relaxed mb-8">
+                Powered by Claude OPUS, Gemini, GPT-4o, and Perplexity — governed by Paperclip AI with budget controls and approval gates. From hypothesis to publication, fully autonomous.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  to="/darklab"
+                  className="bg-brand-accent text-white px-8 py-4 rounded-full font-semibold hover:bg-brand-accent/90 transition-all hover:shadow-xl flex items-center justify-center gap-2"
+                >
+                  Explore Darklab <ArrowRight size={20} />
+                </Link>
+                <Link
+                  to="/projects"
+                  className="border border-white/20 text-white px-8 py-4 rounded-full font-semibold hover:bg-white/10 transition-all flex items-center justify-center gap-2"
+                >
+                  View All Projects
+                </Link>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <div className="aspect-video rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-brand-accent/10">
+                <video
+                  className="w-full h-full object-cover"
+                  src="/media/videos/darklab-autochemistry.mp4"
+                  poster="/media/images/viz_07_architecture.png"
+                  controls
+                  preload="metadata"
+                  playsInline
+                />
+              </div>
+              <div className="absolute -bottom-4 -right-4 px-4 py-2 bg-brand-accent rounded-xl text-xs font-bold uppercase tracking-wider shadow-lg">
+                AutoChemistry Demo
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Research Highlights Strip */}
+          <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { src: '/media/images/rtap_convergence.png', label: 'Convergence Tracking' },
+              { src: '/media/images/rtap_top_candidates.png', label: 'Top Candidates' },
+              { src: '/media/images/rtap_radar.png', label: 'Multi-Dim Analysis' },
+              { src: '/media/images/rtap_dashboard.png', label: 'RTAP Dashboard' },
+            ].map((img, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <Link to="/projects/explorer" className="group block">
+                  <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 mb-3">
+                    <img
+                      src={img.src}
+                      alt={img.label}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                  </div>
+                  <span className="text-xs text-white/40 font-medium">{img.label}</span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Darklab Projects Grid */}
+      <section className="py-24 bg-white border-b border-brand-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-end mb-12">
+            <div>
+              <h2 className="text-sm font-bold uppercase tracking-widest text-brand-accent mb-4">R&D Portfolio</h2>
+              <h3 className="text-4xl font-bold">Darklab Research Projects</h3>
+            </div>
+            <Link to="/projects" className="hidden md:flex items-center gap-2 font-bold text-brand-text/60 hover:text-brand-text transition-colors">
+              View All <ArrowRight size={20} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {darklabProjects.map((project, i) => (
+              <motion.div
+                key={project.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+              >
+                <Link
+                  to={project.path}
+                  className={cn(
+                    'group block p-6 rounded-2xl border border-brand-border hover:shadow-2xl transition-all duration-500 h-full',
+                    accentMap[project.accent]
+                  )}
+                >
+                  <h4 className="text-lg font-bold mb-2">{project.title}</h4>
+                  <p className="text-sm text-brand-text/60 mb-4 leading-relaxed">{project.desc}</p>
+                  <div className={cn('text-sm font-mono font-bold mb-4', accentTextMap[project.accent])}>
+                    {project.metric}
+                  </div>
+                  <span className={cn('inline-flex items-center gap-1 text-xs font-bold group-hover:gap-2 transition-all', accentTextMap[project.accent])}>
+                    Explore <ChevronRight size={14} />
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

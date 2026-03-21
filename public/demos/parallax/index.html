@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallax Demo — Multi-Perspective Research Exploration</title>
+<meta name="description" content="Interactive demo of the Opensens Parallax multi-perspective research exploration platform where 20 AI agents debate to surface novel research ideas.">
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #060d1b;
+    --navy: #0B1528;
+    --card: #0f1a2e;
+    --border: #1e293b;
+    --amber: #f59e0b;
+    --amber-dim: #92600a;
+    --text: #E6EDF3;
+    --text-dim: #8b949e;
+    --positive: #22c55e;
+    --negative: #ef4444;
+    --neutral: #6366f1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; min-height: 100vh; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Header */
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(90deg, var(--navy) 0%, #0d1420 100%);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header .pulse {
+    width: 8px; height: 8px;
+    background: var(--amber);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--amber);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .header .title {
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .header .subtitle {
+    margin-left: auto;
+    font-size: 10px;
+    color: #484f58;
+    letter-spacing: 2px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Metrics bar */
+  .metrics {
+    display: flex;
+    gap: 2px;
+    padding: 0 24px;
+    background: var(--navy);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .metric {
+    padding: 10px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 120px;
+  }
+  .metric .label {
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .metric .value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--amber);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    padding: 8px 24px;
+    background: var(--navy);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tab:hover { background: #161b22; color: var(--text); }
+  .tab.active { background: var(--amber); color: #000; font-weight: 600; }
+
+  /* Content */
+  .content { padding: 24px; max-width: 1400px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 1024px) { .grid-4 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .content { padding: 16px; }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: var(--amber-dim);
+    transform: translateY(-1px);
+  }
+  .card-header {
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* Select / Dropdown */
+  .select-wrap {
+    margin-bottom: 20px;
+  }
+  .select-wrap label {
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .select-wrap select {
+    width: 100%;
+    max-width: 600px;
+    padding: 10px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .select-wrap select:focus {
+    border-color: var(--amber);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .badge-amber { background: rgba(245,158,11,0.15); color: var(--amber); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-green { background: rgba(34,197,94,0.15); color: var(--positive); border: 1px solid rgba(34,197,94,0.3); }
+  .badge-red { background: rgba(239,68,68,0.15); color: var(--negative); border: 1px solid rgba(239,68,68,0.3); }
+  .badge-blue { background: rgba(99,102,241,0.15); color: var(--neutral); border: 1px solid rgba(99,102,241,0.3); }
+
+  /* Stance bar */
+  .stance-bar {
+    width: 100%;
+    height: 6px;
+    background: #1a2332;
+    border-radius: 3px;
+    position: relative;
+    overflow: visible;
+  }
+  .stance-bar .center {
+    position: absolute;
+    left: 50%;
+    top: -2px;
+    width: 1px;
+    height: 10px;
+    background: var(--text-dim);
+    opacity: 0.4;
+  }
+  .stance-bar .fill {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 3px;
+    transition: all 0.3s;
+  }
+
+  /* Score bars */
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .score-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    width: 100px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .score-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: #1a2332;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+  .score-value {
+    font-size: 11px;
+    font-weight: 600;
+    width: 30px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Transcript */
+  .transcript-turn {
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: border-color 0.2s;
+  }
+  .transcript-turn:hover {
+    border-color: var(--amber-dim);
+  }
+  .transcript-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .transcript-agent {
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .transcript-round {
+    font-size: 10px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+  }
+  .transcript-confidence {
+    font-size: 10px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .transcript-content {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-top: 10px;
+  }
+  .transcript-stance-wrap {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .transcript-stance-label {
+    font-size: 9px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    min-width: 50px;
+  }
+
+  /* Idea cards */
+  .idea-card .composite-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 12px;
+  }
+
+  /* Synthesis */
+  .synth-section {
+    margin-bottom: 20px;
+  }
+  .synth-section h4 {
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .synth-list {
+    list-style: none;
+    padding: 0;
+  }
+  .synth-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+  }
+  .synth-list li:last-child { border-bottom: none; }
+  .synth-list li::before {
+    content: '\25B8';
+    color: var(--amber);
+    font-size: 10px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .perspective-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+  .perspective-card .name {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .perspective-card .role {
+    font-size: 10px;
+    color: var(--amber);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .perspective-card .position {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* Landscape */
+  #landscape-container {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    overflow: auto;
+  }
+  #landscape-container svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Run info bar */
+  .run-info {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 14px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .run-info .query {
+    font-size: 14px;
+    font-weight: 600;
+    flex: 1;
+    min-width: 200px;
+  }
+  .run-info .meta {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Chart containers */
+  .chart-container {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .chart-title {
+    font-size: 10px;
+    color: var(--amber);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Loading */
+  .loading {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  .loading .spinner {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--border);
+    border-top-color: var(--amber);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 12px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2d3748; }
+
+  /* Filter bar */
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-bar .filter-label {
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .round-btn {
+    padding: 4px 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.15s;
+  }
+  .round-btn:hover { border-color: var(--amber-dim); color: var(--text); }
+  .round-btn.active { background: var(--amber); color: #000; border-color: var(--amber); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="pulse"></div>
+  <div class="title">Parallax :: Multi-Perspective Research</div>
+  <div class="subtitle">OPENSENS DARKLAB</div>
+</div>
+
+<div class="metrics" id="metricsBar">
+  <div class="metric"><span class="label">Debate Runs</span><span class="value" id="mDebates">--</span></div>
+  <div class="metric"><span class="label">Total Agents</span><span class="value" id="mAgents">--</span></div>
+  <div class="metric"><span class="label">Ideas Generated</span><span class="value" id="mIdeas">--</span></div>
+  <div class="metric"><span class="label">Data Sources</span><span class="value">8</span></div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="debates">Debates</button>
+  <button class="tab" data-tab="transcript">Transcript</button>
+  <button class="tab" data-tab="ideas">Research Ideas</button>
+  <button class="tab" data-tab="synthesis">Synthesis</button>
+  <button class="tab" data-tab="landscape">Landscape</button>
+</div>
+
+<div class="content">
+
+  <!-- DEBATES TAB -->
+  <div class="tab-panel active" id="panel-debates">
+    <div class="select-wrap">
+      <label>Select Debate Run</label>
+      <select id="debateSelect"></select>
+    </div>
+    <div class="run-info" id="debateRunInfo"></div>
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="chart-container">
+        <div class="chart-title">Agent Expertise Radar</div>
+        <div id="radarChart" style="height:380px;"></div>
+      </div>
+      <div id="agentGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;"></div>
+    </div>
+  </div>
+
+  <!-- TRANSCRIPT TAB -->
+  <div class="tab-panel" id="panel-transcript">
+    <div class="select-wrap">
+      <label>Select Debate Run</label>
+      <select id="transcriptSelect"></select>
+    </div>
+    <div class="chart-container" style="margin-bottom:16px;">
+      <div class="chart-title">Stance Evolution Over Rounds</div>
+      <div id="stanceChart" style="height:320px;"></div>
+    </div>
+    <div class="filter-bar" id="roundFilter">
+      <span class="filter-label">ROUND:</span>
+      <button class="round-btn active" data-round="all">All</button>
+    </div>
+    <div id="transcriptList"></div>
+  </div>
+
+  <!-- IDEAS TAB -->
+  <div class="tab-panel" id="panel-ideas">
+    <div class="select-wrap">
+      <label>Select Debate Run</label>
+      <select id="ideasSelect"></select>
+    </div>
+    <div class="chart-container" style="margin-bottom:16px;">
+      <div class="chart-title">Idea Scores Comparison</div>
+      <div id="ideasChart" style="height:300px;"></div>
+    </div>
+    <div class="grid-2" id="ideasGrid"></div>
+  </div>
+
+  <!-- SYNTHESIS TAB -->
+  <div class="tab-panel" id="panel-synthesis">
+    <div class="select-wrap">
+      <label>Select Debate Run</label>
+      <select id="synthesisSelect"></select>
+    </div>
+    <div id="synthesisContent"></div>
+  </div>
+
+  <!-- LANDSCAPE TAB -->
+  <div class="tab-panel" id="panel-landscape">
+    <div class="card-header">Research Landscape Map</div>
+    <div id="landscape-container">
+      <div class="loading"><div class="spinner"></div>Loading research map...</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ---- State ----
+let allDebates = [];
+let selectedIndex = 0;
+const AGENT_COLORS = [
+  '#f59e0b','#22c55e','#3b82f6','#ef4444','#a855f7','#ec4899','#14b8a6','#f97316',
+  '#06b6d4','#84cc16','#e879f9','#fb923c','#2dd4bf','#facc15','#818cf8','#f472b6',
+  '#34d399','#fbbf24','#c084fc','#38bdf8'
+];
+
+function agentColor(agentId, agents) {
+  const idx = agents.findIndex(a => a.agent_id === agentId);
+  return AGENT_COLORS[idx % AGENT_COLORS.length];
+}
+
+// ---- Load Data ----
+async function init() {
+  try {
+    const resp = await fetch('data/all_debates.json');
+    allDebates = await resp.json();
+  } catch(e) {
+    document.querySelector('.content').innerHTML = '<div class="loading">Failed to load data. Ensure data/all_debates.json exists.</div>';
+    return;
+  }
+
+  // Metrics
+  document.getElementById('mDebates').textContent = allDebates.length;
+  document.getElementById('mAgents').textContent = allDebates.reduce((s,d) => s + (d.agents||[]).length, 0);
+  document.getElementById('mIdeas').textContent = allDebates.reduce((s,d) => s + (d.ideas||[]).length, 0);
+
+  // Populate selects
+  const selects = ['debateSelect','transcriptSelect','ideasSelect','synthesisSelect'];
+  selects.forEach(id => {
+    const sel = document.getElementById(id);
+    allDebates.forEach((d, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `${d.query} (${d.num_agents} agents, ${d.timestamp ? d.timestamp.split('T')[0] : 'N/A'})`;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', () => {
+      selectedIndex = parseInt(sel.value);
+      // sync all selects
+      selects.forEach(sid => { document.getElementById(sid).value = selectedIndex; });
+      renderAll();
+    });
+  });
+
+  // Load landscape SVG
+  loadLandscape();
+
+  renderAll();
+}
+
+function renderAll() {
+  renderDebates();
+  renderTranscript();
+  renderIdeas();
+  renderSynthesis();
+}
+
+// ---- DEBATES TAB ----
+function renderDebates() {
+  const d = allDebates[selectedIndex];
+  if (!d) return;
+
+  // Run info
+  const info = document.getElementById('debateRunInfo');
+  info.innerHTML = `
+    <div class="query">${esc(d.query)}</div>
+    <div class="meta">${d.num_agents} agents</div>
+    <div class="meta">${(d.ideas||[]).length} ideas</div>
+    <div class="meta">${d.run_id}</div>
+  `;
+
+  // Agent grid
+  const grid = document.getElementById('agentGrid');
+  grid.innerHTML = (d.agents||[]).map((a, i) => {
+    const color = AGENT_COLORS[i % AGENT_COLORS.length];
+    const stance = a.stance || 'neutral';
+    const badgeClass = stance === 'supportive' ? 'badge-green' : stance === 'critical' ? 'badge-red' : 'badge-blue';
+    return `
+      <div class="card" style="padding:14px;border-left:3px solid ${color};">
+        <div style="font-weight:600;font-size:13px;margin-bottom:4px;">${esc(a.name)}</div>
+        <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-bottom:6px;">${esc(a.role)}</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="badge ${badgeClass}">${stance}</span>
+          <span style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;">EXP: ${Number(a.expertise_score).toFixed(2)}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Radar chart
+  renderRadarChart(d);
+}
+
+function renderRadarChart(d) {
+  const agents = d.agents || [];
+  if (agents.length === 0) return;
+
+  const names = agents.map(a => a.name.split(' ').pop());
+  const scores = agents.map(a => Number(a.expertise_score));
+  const colors = agents.map((_, i) => AGENT_COLORS[i % AGENT_COLORS.length]);
+
+  const trace = {
+    type: 'scatterpolar',
+    r: [...scores, scores[0]],
+    theta: [...names, names[0]],
+    fill: 'toself',
+    fillcolor: 'rgba(245,158,11,0.08)',
+    line: { color: '#f59e0b', width: 2 },
+    marker: { color: colors, size: 6 },
+    name: 'Expertise'
+  };
+
+  const layout = {
+    polar: {
+      bgcolor: 'transparent',
+      radialaxis: { visible: true, range: [0, 1], tickfont: { size: 9, color: '#8b949e' }, gridcolor: '#1e293b' },
+      angularaxis: { tickfont: { size: 9, color: '#E6EDF3' }, gridcolor: '#1e293b' }
+    },
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    showlegend: false,
+    margin: { t: 30, b: 30, l: 60, r: 60 },
+    font: { family: 'JetBrains Mono, monospace', color: '#E6EDF3' }
+  };
+
+  Plotly.newPlot('radarChart', [trace], layout, { responsive: true, displayModeBar: false });
+}
+
+// ---- TRANSCRIPT TAB ----
+let currentRoundFilter = 'all';
+
+function renderTranscript() {
+  const d = allDebates[selectedIndex];
+  if (!d) return;
+  const transcript = d.transcript || [];
+  const agents = d.agents || [];
+
+  // Round filter buttons
+  const rounds = [...new Set(transcript.map(t => t.round))].sort((a,b) => a - b);
+  const filterBar = document.getElementById('roundFilter');
+  filterBar.innerHTML = '<span class="filter-label">ROUND:</span>';
+  filterBar.innerHTML += `<button class="round-btn ${currentRoundFilter==='all'?'active':''}" data-round="all">All</button>`;
+  rounds.forEach(r => {
+    filterBar.innerHTML += `<button class="round-btn ${currentRoundFilter==r?'active':''}" data-round="${r}">R${r}</button>`;
+  });
+  filterBar.querySelectorAll('.round-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentRoundFilter = btn.dataset.round;
+      renderTranscript();
+    });
+  });
+
+  // Filtered transcript
+  const filtered = currentRoundFilter === 'all' ? transcript : transcript.filter(t => String(t.round) === String(currentRoundFilter));
+
+  const list = document.getElementById('transcriptList');
+  list.innerHTML = filtered.map(t => {
+    const color = agentColor(t.agent_id, agents);
+    const stanceScore = Number(t.stance_score);
+    const confidence = Number(t.confidence);
+    const stancePct = ((stanceScore + 1) / 2) * 100;
+    const stanceColor = stanceScore > 0.1 ? 'var(--positive)' : stanceScore < -0.1 ? 'var(--negative)' : 'var(--neutral)';
+    const barLeft = Math.min(50, stancePct);
+    const barWidth = Math.abs(stancePct - 50);
+
+    return `
+      <div class="transcript-turn">
+        <div class="transcript-meta">
+          <span class="transcript-agent" style="color:${color};">${esc(t.agent_name)}</span>
+          <span class="transcript-round">ROUND ${t.round}</span>
+          <span class="badge badge-amber" style="font-size:9px;">${esc(t.role)}</span>
+          <span class="transcript-confidence">CONF: ${confidence.toFixed(2)}</span>
+        </div>
+        <div class="transcript-stance-wrap">
+          <span class="transcript-stance-label">${stanceScore.toFixed(2)}</span>
+          <div class="stance-bar" style="max-width:200px;">
+            <div class="center"></div>
+            <div class="fill" style="left:${barLeft}%;width:${barWidth}%;background:${stanceColor};"></div>
+          </div>
+        </div>
+        <div class="transcript-content">${esc(t.content)}</div>
+      </div>
+    `;
+  }).join('');
+
+  // Stance evolution chart
+  renderStanceChart(d);
+}
+
+function renderStanceChart(d) {
+  const transcript = d.transcript || [];
+  const agents = d.agents || [];
+  if (transcript.length === 0) return;
+
+  const agentIds = [...new Set(transcript.map(t => t.agent_id))];
+  const traces = agentIds.map((aid, i) => {
+    const turns = transcript.filter(t => t.agent_id === aid).sort((a,b) => a.round - b.round);
+    const agent = agents.find(a => a.agent_id === aid);
+    const name = agent ? agent.name.split(' ').pop() : aid.slice(-6);
+    return {
+      x: turns.map(t => `R${t.round}`),
+      y: turns.map(t => Number(t.stance_score)),
+      mode: 'lines+markers',
+      name: name,
+      line: { color: AGENT_COLORS[i % AGENT_COLORS.length], width: 2 },
+      marker: { size: 5 }
+    };
+  });
+
+  const layout = {
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    xaxis: { title: 'Round', color: '#8b949e', gridcolor: '#1e293b', tickfont: { size: 10 } },
+    yaxis: { title: 'Stance Score', range: [-1.1, 1.1], color: '#8b949e', gridcolor: '#1e293b', zerolinecolor: '#2d3748', tickfont: { size: 10 } },
+    legend: { font: { size: 9, color: '#8b949e' }, bgcolor: 'transparent', orientation: 'h', y: -0.25 },
+    margin: { t: 10, b: 60, l: 50, r: 20 },
+    font: { family: 'JetBrains Mono, monospace', color: '#E6EDF3' },
+    showlegend: agentIds.length <= 10
+  };
+
+  Plotly.newPlot('stanceChart', traces, layout, { responsive: true, displayModeBar: false });
+}
+
+// ---- IDEAS TAB ----
+function renderIdeas() {
+  const d = allDebates[selectedIndex];
+  if (!d) return;
+  const ideas = d.ideas || [];
+
+  const grid = document.getElementById('ideasGrid');
+  grid.innerHTML = ideas.map(idea => {
+    const composite = Number(idea.composite_score);
+    const interestingness = Number(idea.interestingness);
+    const feasibility = Number(idea.feasibility);
+    const novelty = Number(idea.novelty);
+    const badgeBg = composite >= 8 ? 'rgba(34,197,94,0.2)' : composite >= 6 ? 'rgba(245,158,11,0.2)' : 'rgba(239,68,68,0.2)';
+    const badgeColor = composite >= 8 ? 'var(--positive)' : composite >= 6 ? 'var(--amber)' : 'var(--negative)';
+
+    return `
+      <div class="card idea-card">
+        <div class="composite-badge" style="background:${badgeBg};color:${badgeColor};">${composite.toFixed(1)}</div>
+        <h3>${esc(idea.title)}</h3>
+        <p style="margin-bottom:12px;">${esc(idea.hypothesis)}</p>
+        ${idea.methodology ? `<p style="margin-bottom:12px;font-size:12px;"><strong style="color:var(--amber);">Methodology:</strong> ${esc(idea.methodology)}</p>` : ''}
+        <div style="margin-top:8px;">
+          ${scoreBar('Interest.', interestingness, 10, '#f59e0b')}
+          ${scoreBar('Feasibility', feasibility, 10, '#22c55e')}
+          ${scoreBar('Novelty', novelty, 10, '#3b82f6')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  renderIdeasChart(d);
+}
+
+function scoreBar(label, value, max, color) {
+  const pct = (value / max) * 100;
+  return `
+    <div class="score-row">
+      <span class="score-label">${label}</span>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" style="width:${pct}%;background:${color};"></div>
+      </div>
+      <span class="score-value" style="color:${color};">${value}</span>
+    </div>
+  `;
+}
+
+function renderIdeasChart(d) {
+  const ideas = d.ideas || [];
+  if (ideas.length === 0) return;
+
+  const labels = ideas.map(i => i.title.length > 40 ? i.title.slice(0, 37) + '...' : i.title);
+
+  const traces = [
+    { x: labels, y: ideas.map(i => Number(i.interestingness)), name: 'Interestingness', marker: { color: '#f59e0b' }, type: 'bar' },
+    { x: labels, y: ideas.map(i => Number(i.feasibility)), name: 'Feasibility', marker: { color: '#22c55e' }, type: 'bar' },
+    { x: labels, y: ideas.map(i => Number(i.novelty)), name: 'Novelty', marker: { color: '#3b82f6' }, type: 'bar' },
+    { x: labels, y: ideas.map(i => Number(i.composite_score)), name: 'Composite', marker: { color: '#a855f7' }, type: 'bar' }
+  ];
+
+  const layout = {
+    barmode: 'group',
+    paper_bgcolor: 'transparent',
+    plot_bgcolor: 'transparent',
+    xaxis: { color: '#8b949e', gridcolor: '#1e293b', tickfont: { size: 9 }, tickangle: -15 },
+    yaxis: { title: 'Score', range: [0, 11], color: '#8b949e', gridcolor: '#1e293b', tickfont: { size: 10 } },
+    legend: { font: { size: 10, color: '#8b949e' }, bgcolor: 'transparent', orientation: 'h', y: -0.3 },
+    margin: { t: 10, b: 80, l: 40, r: 20 },
+    font: { family: 'JetBrains Mono, monospace', color: '#E6EDF3' }
+  };
+
+  Plotly.newPlot('ideasChart', traces, layout, { responsive: true, displayModeBar: false });
+}
+
+// ---- SYNTHESIS TAB ----
+function renderSynthesis() {
+  const d = allDebates[selectedIndex];
+  if (!d || !d.future_discussion) {
+    document.getElementById('synthesisContent').innerHTML = '<div class="loading">No synthesis data for this run.</div>';
+    return;
+  }
+  const fd = d.future_discussion;
+
+  const consensusVal = Number(fd.consensus_level);
+  const consensusPct = (consensusVal * 100).toFixed(0);
+  const sentimentColor = fd.sentiment === 'optimistic' ? 'var(--positive)' :
+                          fd.sentiment === 'uncertain' ? 'var(--amber)' :
+                          fd.sentiment === 'pessimistic' ? 'var(--negative)' : 'var(--neutral)';
+
+  const directions = Array.isArray(fd.key_directions) ? fd.key_directions : [];
+  const challenges = Array.isArray(fd.challenges) ? fd.challenges : [];
+  const opportunities = Array.isArray(fd.opportunities) ? fd.opportunities : [];
+  const perspectives = Array.isArray(fd.agent_perspectives) ? fd.agent_perspectives : [];
+
+  const el = document.getElementById('synthesisContent');
+  el.innerHTML = `
+    <div class="card" style="margin-bottom:20px;">
+      <h3 style="font-size:18px;margin-bottom:10px;">${esc(fd.title)}</h3>
+      <p style="line-height:1.7;margin-bottom:16px;">${esc(fd.summary)}</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;">CONSENSUS</span>
+          <div style="width:100px;height:6px;background:#1a2332;border-radius:3px;overflow:hidden;">
+            <div style="width:${consensusPct}%;height:100%;background:var(--amber);border-radius:3px;"></div>
+          </div>
+          <span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--amber);">${consensusPct}%</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;">SENTIMENT</span>
+          <span class="badge" style="background:${sentimentColor}20;color:${sentimentColor};border:1px solid ${sentimentColor}40;">${fd.sentiment}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <div class="synth-section">
+          <h4>Key Directions</h4>
+          <ul class="synth-list">${directions.map(d => `<li>${esc(d)}</li>`).join('')}</ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="synth-section">
+          <h4>Challenges</h4>
+          <ul class="synth-list">${challenges.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+        </div>
+        <div class="synth-section">
+          <h4>Opportunities</h4>
+          <ul class="synth-list">${opportunities.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+
+    ${perspectives.length > 0 ? `
+      <div class="card-header">Agent Perspectives</div>
+      <div class="grid-2">
+        ${perspectives.map((p, i) => `
+          <div class="perspective-card" style="border-left:3px solid ${AGENT_COLORS[i % AGENT_COLORS.length]};">
+            <div class="name">${esc(p.name)}</div>
+            <div class="role">${esc(p.role)}</div>
+            <div class="position">${esc(p.final_position)}</div>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
+}
+
+// ---- LANDSCAPE TAB ----
+async function loadLandscape() {
+  try {
+    const resp = await fetch('data/research_map.svg');
+    const svg = await resp.text();
+    document.getElementById('landscape-container').innerHTML = svg;
+  } catch(e) {
+    document.getElementById('landscape-container').innerHTML = '<div class="loading">Failed to load research map SVG.</div>';
+  }
+}
+
+// ---- Tab switching ----
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+
+    // Re-render charts on tab switch so Plotly sizes correctly
+    setTimeout(() => {
+      if (tab.dataset.tab === 'debates') renderDebates();
+      if (tab.dataset.tab === 'transcript') renderTranscript();
+      if (tab.dataset.tab === 'ideas') renderIdeas();
+    }, 50);
+  });
+});
+
+// ---- Helpers ----
+function esc(s) {
+  if (!s) return '';
+  const d = document.createElement('div');
+  d.textContent = String(s);
+  return d.innerHTML;
+}
+
+// ---- Init ----
+init();
+</script>
+
+</body>
+</html>

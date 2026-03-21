@@ -1,0 +1,2242 @@
+[
+  {
+    "iteration": 0,
+    "convergence_score": 0.7311,
+    "component_scores": {
+      "tc_distribution": 0.23185753154894792,
+      "lattice_accuracy": 0.9545197742646272,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9997083333333334,
+      "composition_validity": 0.98,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T19:45:27.433702+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.6532,
+    "component_scores": {
+      "tc_distribution": 0.16260197561883494,
+      "lattice_accuracy": 0.9558369643449106,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.531875,
+      "composition_validity": 0.9795833333333334,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T19:45:29.889863+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.6666,
+    "component_scores": {
+      "tc_distribution": 0.19745245021403315,
+      "lattice_accuracy": 0.954668337972492,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.570375,
+      "composition_validity": 0.9779166666666667,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T19:45:32.023044+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.6804,
+    "component_scores": {
+      "tc_distribution": 0.25122813977293873,
+      "lattice_accuracy": 0.9544123288739438,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.5741666666666667,
+      "composition_validity": 0.9770833333333333,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:08:28.275164+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.6719,
+    "component_scores": {
+      "tc_distribution": 0.14644376764834308,
+      "lattice_accuracy": 0.9560347972838513,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.7074583333333333,
+      "composition_validity": 0.9775,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:08:31.928630+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.7461,
+    "component_scores": {
+      "tc_distribution": 0.43421537940332433,
+      "lattice_accuracy": 0.9534344914601783,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.7281666666666666,
+      "composition_validity": 0.9795833333333334,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:08:35.715182+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.6943,
+    "component_scores": {
+      "tc_distribution": 0.2278716498575399,
+      "lattice_accuracy": 0.9537864178647371,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.7278749999999999,
+      "composition_validity": 0.9766666666666667,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:09:12.733079+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.6693,
+    "component_scores": {
+      "tc_distribution": 0.22760902877491881,
+      "lattice_accuracy": 0.9526811292454672,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.5350833333333334,
+      "composition_validity": 0.98,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:09:14.253462+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.6693,
+    "component_scores": {
+      "tc_distribution": 0.22702722565601047,
+      "lattice_accuracy": 0.9544469006203458,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.5333333333333333,
+      "composition_validity": 0.98,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:09:15.913235+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.6692,
+    "component_scores": {
+      "tc_distribution": 0.22721227663816673,
+      "lattice_accuracy": 0.9544132922749612,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.5330416666666666,
+      "composition_validity": 0.97875,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:21:15.646051+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.6693,
+    "component_scores": {
+      "tc_distribution": 0.22761704871793872,
+      "lattice_accuracy": 0.9551506224528011,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.5330416666666666,
+      "composition_validity": 0.9779166666666667,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:21:16.790125+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.6691,
+    "component_scores": {
+      "tc_distribution": 0.22779378061177594,
+      "lattice_accuracy": 0.9544219836359519,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.5312916666666667,
+      "composition_validity": 0.97875,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:21:18.165766+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.6342,
+    "component_scores": {
+      "tc_distribution": 0.08851603108133259,
+      "lattice_accuracy": 0.9543029960750088,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.5312916666666667,
+      "composition_validity": 0.9783333333333334,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:23:32.384141+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.6604,
+    "component_scores": {
+      "tc_distribution": 0.19104656616415414,
+      "lattice_accuracy": 0.9556414457629503,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.531875,
+      "composition_validity": 0.9804166666666667,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:23:34.666816+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.6838,
+    "component_scores": {
+      "tc_distribution": 0.28437494416527076,
+      "lattice_accuracy": 0.9546192374981454,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.5333333333333333,
+      "composition_validity": 0.98125,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:23:37.187693+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.6821,
+    "component_scores": {
+      "tc_distribution": 0.2794893448725107,
+      "lattice_accuracy": 0.9546057311968893,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.533625,
+      "composition_validity": 0.9758333333333333,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:36.930636+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.7065,
+    "component_scores": {
+      "tc_distribution": 0.3484485203796762,
+      "lattice_accuracy": 0.9552985538771134,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.586125,
+      "composition_validity": 0.9783333333333334,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:39.216903+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.7542,
+    "component_scores": {
+      "tc_distribution": 0.45196610096735984,
+      "lattice_accuracy": 0.9545808575090372,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.7547083333333333,
+      "composition_validity": 0.9791666666666666,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:41.575114+00:00"
+  },
+  {
+    "iteration": 3,
+    "convergence_score": 0.8054,
+    "component_scores": {
+      "tc_distribution": 0.6180747240497835,
+      "lattice_accuracy": 0.9540571277860788,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.8305416666666667,
+      "composition_validity": 0.9783333333333334,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:43.864503+00:00"
+  },
+  {
+    "iteration": 4,
+    "convergence_score": 0.8568,
+    "component_scores": {
+      "tc_distribution": 0.799249986380041,
+      "lattice_accuracy": 0.9542135046585091,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.8748750000000001,
+      "composition_validity": 0.9816666666666667,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:46.069514+00:00"
+  },
+  {
+    "iteration": 5,
+    "convergence_score": 0.8705,
+    "component_scores": {
+      "tc_distribution": 0.8439428503704529,
+      "lattice_accuracy": 0.9540206186601087,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.8961666666666666,
+      "composition_validity": 0.9791666666666666,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:48.518260+00:00"
+  },
+  {
+    "iteration": 6,
+    "convergence_score": 0.881,
+    "component_scores": {
+      "tc_distribution": 0.8795558724895339,
+      "lattice_accuracy": 0.95496587494293,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9057916666666666,
+      "composition_validity": 0.98125,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:50.715104+00:00"
+  },
+  {
+    "iteration": 7,
+    "convergence_score": 0.8816,
+    "component_scores": {
+      "tc_distribution": 0.8836814672923372,
+      "lattice_accuracy": 0.9543289326765664,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9049166666666666,
+      "composition_validity": 0.9791666666666666,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:52.690357+00:00"
+  },
+  {
+    "iteration": 8,
+    "convergence_score": 0.8811,
+    "component_scores": {
+      "tc_distribution": 0.8795404825789463,
+      "lattice_accuracy": 0.9543023358546241,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9095833333333332,
+      "composition_validity": 0.9783333333333334,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:54.813897+00:00"
+  },
+  {
+    "iteration": 9,
+    "convergence_score": 0.8817,
+    "component_scores": {
+      "tc_distribution": 0.8835703240970161,
+      "lattice_accuracy": 0.9547288016821267,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9043333333333332,
+      "composition_validity": 0.9804166666666667,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:57.229671+00:00"
+  },
+  {
+    "iteration": 10,
+    "convergence_score": 0.8814,
+    "component_scores": {
+      "tc_distribution": 0.8795280829592549,
+      "lattice_accuracy": 0.9542119560059326,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9095833333333332,
+      "composition_validity": 0.9820833333333333,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-16T20:27:59.704074+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9472,
+    "component_scores": {
+      "tc_distribution": 0.8828125490421077,
+      "lattice_accuracy": 0.9535915659695756,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9110416666666665,
+      "composition_validity": 0.9804166666666667,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-16T20:32:00.796255+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.9462,
+    "component_scores": {
+      "tc_distribution": 0.8802673271236378,
+      "lattice_accuracy": 0.9549119205350434,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9075416666666667,
+      "composition_validity": 0.9783333333333334,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-16T20:32:02.959009+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.9462,
+    "component_scores": {
+      "tc_distribution": 0.8805507035466043,
+      "lattice_accuracy": 0.9553775446992544,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9052083333333334,
+      "composition_validity": 0.9795833333333334,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-16T20:32:05.496360+00:00"
+  },
+  {
+    "iteration": 3,
+    "convergence_score": 0.9479,
+    "component_scores": {
+      "tc_distribution": 0.8856220210744586,
+      "lattice_accuracy": 0.9554487363945918,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9087083333333332,
+      "composition_validity": 0.98,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-16T20:32:07.786160+00:00"
+  },
+  {
+    "iteration": 4,
+    "convergence_score": 0.9459,
+    "component_scores": {
+      "tc_distribution": 0.8816933355825445,
+      "lattice_accuracy": 0.9538583985532192,
+      "space_group_correctness": 1.0,
+      "electronic_property_match": 0.9072499999999999,
+      "composition_validity": 0.97375,
+      "coordination_geometry": 1.0,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-16T20:32:10.770810+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7532,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.908125,
+      "coordination_geometry": 0.9797916666666666,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:58:35.431075+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.7373,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9053012048192771,
+      "coordination_geometry": 0.9546987951807229,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:58:38.328991+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.7382,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9078976154014439,
+      "coordination_geometry": 0.9599649967184424,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:58:41.268142+00:00"
+  },
+  {
+    "iteration": 3,
+    "convergence_score": 0.7387,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9058475828583492,
+      "coordination_geometry": 0.9719231581169516,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:58:44.357928+00:00"
+  },
+  {
+    "iteration": 4,
+    "convergence_score": 0.7397,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9069670421360033,
+      "coordination_geometry": 0.9770546516478932,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:58:47.485615+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7397,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9066610983503863,
+      "coordination_geometry": 0.9736897055752767,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:59:00.129064+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.7405,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9051885809543655,
+      "coordination_geometry": 0.9777036882683893,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:59:03.272534+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.7411,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.906875,
+      "coordination_geometry": 0.9804166666666667,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:59:06.570151+00:00"
+  },
+  {
+    "iteration": 3,
+    "convergence_score": 0.7419,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9083333333333333,
+      "coordination_geometry": 0.9795833333333334,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:59:09.704035+00:00"
+  },
+  {
+    "iteration": 4,
+    "convergence_score": 0.7417,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9060416666666666,
+      "coordination_geometry": 0.9789583333333334,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T14:59:13.032186+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7534,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9060416666666666,
+      "coordination_geometry": 0.9797916666666666,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:25:24.770413+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.741,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9086136960152709,
+      "coordination_geometry": 0.9587210689572895,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:25:31.246557+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.7416,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9064889665719904,
+      "coordination_geometry": 0.9617653484815382,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:25:38.036427+00:00"
+  },
+  {
+    "iteration": 3,
+    "convergence_score": 0.7425,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9045809584124974,
+      "coordination_geometry": 0.9681232847793962,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:25:44.373624+00:00"
+  },
+  {
+    "iteration": 4,
+    "convergence_score": 0.7436,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9044040910039658,
+      "coordination_geometry": 0.9755792110206637,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:25:50.685496+00:00"
+  },
+  {
+    "iteration": 5,
+    "convergence_score": 0.7435,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9052083333333333,
+      "coordination_geometry": 0.97875,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:25:57.161727+00:00"
+  },
+  {
+    "iteration": 6,
+    "convergence_score": 0.745,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.905625,
+      "coordination_geometry": 0.978125,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:26:08.097844+00:00"
+  },
+  {
+    "iteration": 7,
+    "convergence_score": 0.7446,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9075,
+      "coordination_geometry": 0.9795833333333334,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:26:13.879802+00:00"
+  },
+  {
+    "iteration": 8,
+    "convergence_score": 0.745,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.904375,
+      "coordination_geometry": 0.980625,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:26:19.094328+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7834,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.90625,
+      "coordination_geometry": 0.98,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:29:10.675408+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.7788,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9073053892215569,
+      "coordination_geometry": 0.9544910179640719,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:29:16.092810+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.7785,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.909229762164521,
+      "coordination_geometry": 0.9629063931922321,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:29:21.495457+00:00"
+  },
+  {
+    "iteration": 3,
+    "convergence_score": 0.7783,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9066385669125395,
+      "coordination_geometry": 0.9717597471022128,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:29:26.645334+00:00"
+  },
+  {
+    "iteration": 4,
+    "convergence_score": 0.7795,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9052982895285774,
+      "coordination_geometry": 0.9766374634960368,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:29:32.067373+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9126,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9072916666666667,
+      "coordination_geometry": 0.978125,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:36:28.827001+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9133,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9066666666666666,
+      "coordination_geometry": 0.9797916666666666,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:36:44.296466+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.9121,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9073322187723908,
+      "coordination_geometry": 0.9517554334845951,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:36:48.423485+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.9114,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9060519991260652,
+      "coordination_geometry": 0.9622023159274634,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:36:53.526793+00:00"
+  },
+  {
+    "iteration": 3,
+    "convergence_score": 0.9113,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9063686208350907,
+      "coordination_geometry": 0.9677351328553353,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:36:59.317119+00:00"
+  },
+  {
+    "iteration": 4,
+    "convergence_score": 0.9125,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9071949947862357,
+      "coordination_geometry": 0.9758081334723671,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:37:06.145537+00:00"
+  },
+  {
+    "iteration": 5,
+    "convergence_score": 0.9129,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9062304646801417,
+      "coordination_geometry": 0.9810377161908731,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:37:13.305988+00:00"
+  },
+  {
+    "iteration": 6,
+    "convergence_score": 0.9138,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9072916666666667,
+      "coordination_geometry": 0.9816666666666667,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:37:21.211079+00:00"
+  },
+  {
+    "iteration": 7,
+    "convergence_score": 0.9146,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9066666666666666,
+      "coordination_geometry": 0.9825,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:37:27.935745+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9118,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9075,
+      "coordination_geometry": 0.9808333333333333,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:37:54.249714+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9122,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9033333333333333,
+      "coordination_geometry": 0.9764583333333333,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T15:50:05.749637+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9121,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.90875,
+      "coordination_geometry": 0.97625,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T16:18:38.879993+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9574,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.905625,
+      "coordination_geometry": 0.9802083333333333,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T16:45:10.485884+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9569,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9041666666666667,
+      "coordination_geometry": 0.9808333333333333,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-17T19:20:02.931153+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9574,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.9816666666666667,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-18T00:29:13.958273+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9577,
+    "component_scores": {
+      "tc_distribution": 0.0,
+      "lattice_accuracy": 0.0,
+      "space_group_correctness": 0.0,
+      "electronic_property_match": 0.0,
+      "composition_validity": 0.905,
+      "coordination_geometry": 0.9797916666666666,
+      "pressure_tc_accuracy": 0.0
+    },
+    "timestamp": "2026-03-18T00:29:46.673011+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8656,
+    "component_scores": {
+      "tc_distribution": 0.5954330190652173,
+      "lattice_accuracy": 0.9548433434152864,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9604791666666666,
+      "composition_validity": 0.905625,
+      "coordination_geometry": 0.9795833333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T01:28:31.417329+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7059,
+    "component_scores": {
+      "tc_distribution": 0.21720856590645538,
+      "lattice_accuracy": 0.9548550273419283,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9596041666666666,
+      "composition_validity": 0.90625,
+      "coordination_geometry": 0.9777083333333333,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T01:28:42.619156+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8647,
+    "component_scores": {
+      "tc_distribution": 0.5917452336016873,
+      "lattice_accuracy": 0.954611780758496,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9610624999999999,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.9804166666666667,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T01:29:40.148422+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.706,
+    "component_scores": {
+      "tc_distribution": 0.21741989069278012,
+      "lattice_accuracy": 0.9544214516502644,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9601875,
+      "composition_validity": 0.9066666666666666,
+      "coordination_geometry": 0.9791666666666666,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T01:29:46.317077+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.865,
+    "component_scores": {
+      "tc_distribution": 0.5950429342263927,
+      "lattice_accuracy": 0.9532535845572746,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9603333333333333,
+      "composition_validity": 0.9047916666666667,
+      "coordination_geometry": 0.9789583333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T01:30:17.686528+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7062,
+    "component_scores": {
+      "tc_distribution": 0.21762017559306504,
+      "lattice_accuracy": 0.9547399844141411,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9598958333333334,
+      "composition_validity": 0.9083333333333333,
+      "coordination_geometry": 0.978125,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T01:30:22.026120+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8655,
+    "component_scores": {
+      "tc_distribution": 0.5956753576234993,
+      "lattice_accuracy": 0.9548011134748707,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.958,
+      "composition_validity": 0.9075,
+      "coordination_geometry": 0.9802083333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T01:30:40.067033+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7066,
+    "component_scores": {
+      "tc_distribution": 0.21771913570702514,
+      "lattice_accuracy": 0.9548811197331405,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9622291666666667,
+      "composition_validity": 0.9075,
+      "coordination_geometry": 0.980625,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T01:30:49.629997+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8654,
+    "component_scores": {
+      "tc_distribution": 0.5950928128041733,
+      "lattice_accuracy": 0.9544952937120164,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9610624999999999,
+      "composition_validity": 0.9045833333333333,
+      "coordination_geometry": 0.979375,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T02:59:49.964284+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7066,
+    "component_scores": {
+      "tc_distribution": 0.2174025117754012,
+      "lattice_accuracy": 0.9555222649235824,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9625208333333333,
+      "composition_validity": 0.90625,
+      "coordination_geometry": 0.9808333333333333,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T02:59:54.045231+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8666,
+    "component_scores": {
+      "tc_distribution": 0.5984452184333087,
+      "lattice_accuracy": 0.9548877345271161,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.962375,
+      "composition_validity": 0.9058333333333334,
+      "coordination_geometry": 0.9795833333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T03:16:44.838411+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.706,
+    "component_scores": {
+      "tc_distribution": 0.21758084510873454,
+      "lattice_accuracy": 0.954761804318832,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9584375,
+      "composition_validity": 0.90625,
+      "coordination_geometry": 0.9814583333333333,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T03:16:49.792307+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8646,
+    "component_scores": {
+      "tc_distribution": 0.5896871538327658,
+      "lattice_accuracy": 0.9553677238113614,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9629583333333334,
+      "composition_validity": 0.90625,
+      "coordination_geometry": 0.9785416666666666,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T03:35:58.333334+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7058,
+    "component_scores": {
+      "tc_distribution": 0.21756788214577158,
+      "lattice_accuracy": 0.9544788552150938,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9591666666666665,
+      "composition_validity": 0.9058333333333334,
+      "coordination_geometry": 0.9783333333333334,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T03:36:03.134222+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8657,
+    "component_scores": {
+      "tc_distribution": 0.5945821954507773,
+      "lattice_accuracy": 0.9546680433785801,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9620833333333332,
+      "composition_validity": 0.9066666666666666,
+      "coordination_geometry": 0.9797916666666666,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T04:08:34.557055+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7058,
+    "component_scores": {
+      "tc_distribution": 0.21751808157597102,
+      "lattice_accuracy": 0.9527252147405412,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9622291666666667,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.9789583333333334,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T04:08:40.231073+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8663,
+    "component_scores": {
+      "tc_distribution": 0.5989271784964312,
+      "lattice_accuracy": 0.9532028088721248,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9622291666666667,
+      "composition_validity": 0.9039583333333333,
+      "coordination_geometry": 0.9808333333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T04:33:03.545268+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.706,
+    "component_scores": {
+      "tc_distribution": 0.21761937787226732,
+      "lattice_accuracy": 0.9544496708420991,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9604791666666666,
+      "composition_validity": 0.9058333333333334,
+      "coordination_geometry": 0.9777083333333333,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T04:33:14.320569+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8652,
+    "component_scores": {
+      "tc_distribution": 0.5945800110051332,
+      "lattice_accuracy": 0.9540717851778668,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9600416666666667,
+      "composition_validity": 0.9064583333333334,
+      "coordination_geometry": 0.9795833333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T07:38:38.201230+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7062,
+    "component_scores": {
+      "tc_distribution": 0.21732403599192546,
+      "lattice_accuracy": 0.9540723014963984,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9626666666666666,
+      "composition_validity": 0.9066666666666666,
+      "coordination_geometry": 0.9785416666666666,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T07:38:42.079493+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.8658,
+    "component_scores": {
+      "tc_distribution": 0.5937294541750319,
+      "lattice_accuracy": 0.9540975383383898,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9652916666666667,
+      "composition_validity": 0.9072916666666667,
+      "coordination_geometry": 0.979375,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T08:43:50.294607+00:00"
+  },
+  {
+    "iteration": 1,
+    "convergence_score": 0.8485,
+    "component_scores": {
+      "tc_distribution": 0.5254095992489138,
+      "lattice_accuracy": 0.9547295664883259,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9620833333333332,
+      "composition_validity": 0.906875,
+      "coordination_geometry": 0.98125,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T08:43:55.320337+00:00"
+  },
+  {
+    "iteration": 2,
+    "convergence_score": 0.8925,
+    "component_scores": {
+      "tc_distribution": 0.703051700711186,
+      "lattice_accuracy": 0.955069578041341,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9609166666666666,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.9785416666666666,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T08:44:01.133120+00:00"
+  },
+  {
+    "iteration": 3,
+    "convergence_score": 0.9204,
+    "component_scores": {
+      "tc_distribution": 0.8136225458094468,
+      "lattice_accuracy": 0.954556653096097,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9631041666666667,
+      "composition_validity": 0.906875,
+      "coordination_geometry": 0.9770833333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T08:44:06.219384+00:00"
+  },
+  {
+    "iteration": 4,
+    "convergence_score": 0.9329,
+    "component_scores": {
+      "tc_distribution": 0.8635445356694326,
+      "lattice_accuracy": 0.9548070123766096,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9631041666666667,
+      "composition_validity": 0.9060416666666666,
+      "coordination_geometry": 0.9777083333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T08:44:11.755892+00:00"
+  },
+  {
+    "iteration": 5,
+    "convergence_score": 0.9321,
+    "component_scores": {
+      "tc_distribution": 0.8619537516940956,
+      "lattice_accuracy": 0.9539420273121036,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9603333333333333,
+      "composition_validity": 0.908125,
+      "coordination_geometry": 0.9770833333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T08:44:16.811961+00:00"
+  },
+  {
+    "iteration": 6,
+    "convergence_score": 0.9333,
+    "component_scores": {
+      "tc_distribution": 0.8687397638868053,
+      "lattice_accuracy": 0.953234541071914,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9577083333333334,
+      "composition_validity": 0.9064583333333334,
+      "coordination_geometry": 0.979375,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T08:44:22.259762+00:00"
+  },
+  {
+    "iteration": 7,
+    "convergence_score": 0.9329,
+    "component_scores": {
+      "tc_distribution": 0.8642097731574834,
+      "lattice_accuracy": 0.9537347188104529,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9639791666666666,
+      "composition_validity": 0.9060416666666666,
+      "coordination_geometry": 0.9775,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T08:44:27.675091+00:00"
+  },
+  {
+    "iteration": 8,
+    "convergence_score": 0.9317,
+    "component_scores": {
+      "tc_distribution": 0.8579926819402193,
+      "lattice_accuracy": 0.9546619085745733,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9639791666666666,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.9802083333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T08:44:33.436777+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9313,
+    "component_scores": {
+      "tc_distribution": 0.8601154079392941,
+      "lattice_accuracy": 0.9535363612899113,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9594583333333333,
+      "composition_validity": 0.905,
+      "coordination_geometry": 0.97875,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-18T12:00:25.397906+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7062,
+    "component_scores": {
+      "tc_distribution": 0.21758944909733857,
+      "lattice_accuracy": 0.9538216555811724,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9628125000000001,
+      "composition_validity": 0.9064583333333334,
+      "coordination_geometry": 0.9775,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-18T12:00:31.189533+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9309,
+    "component_scores": {
+      "tc_distribution": 0.8569098803560129,
+      "lattice_accuracy": 0.9538179830759387,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.962375,
+      "composition_validity": 0.90625,
+      "coordination_geometry": 0.9775,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:18:03.126206+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7061,
+    "component_scores": {
+      "tc_distribution": 0.21748662858451803,
+      "lattice_accuracy": 0.9543231919343653,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9615,
+      "composition_validity": 0.9052083333333333,
+      "coordination_geometry": 0.9804166666666667,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:18:06.919509+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9328,
+    "component_scores": {
+      "tc_distribution": 0.8649553605692285,
+      "lattice_accuracy": 0.9540595330599264,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9616458333333333,
+      "composition_validity": 0.9039583333333333,
+      "coordination_geometry": 0.98,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:18:11.309320+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7063,
+    "component_scores": {
+      "tc_distribution": 0.21768682801471745,
+      "lattice_accuracy": 0.9545276318098862,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9613541666666667,
+      "composition_validity": 0.9072916666666667,
+      "coordination_geometry": 0.9791666666666666,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:18:15.787497+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9322,
+    "component_scores": {
+      "tc_distribution": 0.8605494855406504,
+      "lattice_accuracy": 0.9553602203441134,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9613541666666667,
+      "composition_validity": 0.9077083333333333,
+      "coordination_geometry": 0.9772916666666667,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:19:34.688213+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7063,
+    "component_scores": {
+      "tc_distribution": 0.2175093921172816,
+      "lattice_accuracy": 0.9540696002958968,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9610624999999999,
+      "composition_validity": 0.9083333333333333,
+      "coordination_geometry": 0.980625,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:19:39.034081+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9329,
+    "component_scores": {
+      "tc_distribution": 0.8631735742405899,
+      "lattice_accuracy": 0.9552284515701509,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9610624999999999,
+      "composition_validity": 0.906875,
+      "coordination_geometry": 0.9814583333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:20:02.556685+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7059,
+    "component_scores": {
+      "tc_distribution": 0.21741786790075737,
+      "lattice_accuracy": 0.9548895563373505,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9594583333333333,
+      "composition_validity": 0.9058333333333334,
+      "coordination_geometry": 0.9770833333333333,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:20:08.371947+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9314,
+    "component_scores": {
+      "tc_distribution": 0.8590894200848853,
+      "lattice_accuracy": 0.9535500373991316,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9617916666666666,
+      "composition_validity": 0.9079166666666667,
+      "coordination_geometry": 0.9758333333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:20:17.201070+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7062,
+    "component_scores": {
+      "tc_distribution": 0.21744249753038694,
+      "lattice_accuracy": 0.9542834885681649,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9610624999999999,
+      "composition_validity": 0.9079166666666667,
+      "coordination_geometry": 0.9789583333333334,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:20:24.247103+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9336,
+    "component_scores": {
+      "tc_distribution": 0.8644279230404892,
+      "lattice_accuracy": 0.9556669216516094,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9631041666666667,
+      "composition_validity": 0.90875,
+      "coordination_geometry": 0.9789583333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:41:18.099654+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7061,
+    "component_scores": {
+      "tc_distribution": 0.21790078812867758,
+      "lattice_accuracy": 0.9532607617602077,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9617916666666666,
+      "composition_validity": 0.9072916666666667,
+      "coordination_geometry": 0.9785416666666666,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:41:21.971057+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9318,
+    "component_scores": {
+      "tc_distribution": 0.8583213661406748,
+      "lattice_accuracy": 0.9554272541268128,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9629583333333334,
+      "composition_validity": 0.9064583333333334,
+      "coordination_geometry": 0.9783333333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:41:26.824589+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7067,
+    "component_scores": {
+      "tc_distribution": 0.21760822402611346,
+      "lattice_accuracy": 0.955562955841121,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9625208333333333,
+      "composition_validity": 0.9075,
+      "coordination_geometry": 0.97875,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:41:31.293345+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9312,
+    "component_scores": {
+      "tc_distribution": 0.8597378401094633,
+      "lattice_accuracy": 0.9529736746779292,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9600416666666667,
+      "composition_validity": 0.9058333333333334,
+      "coordination_geometry": 0.9783333333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:44:35.668557+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7061,
+    "component_scores": {
+      "tc_distribution": 0.21758718414007358,
+      "lattice_accuracy": 0.9548003141153387,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9594583333333333,
+      "composition_validity": 0.906875,
+      "coordination_geometry": 0.9795833333333334,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:44:41.793300+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9341,
+    "component_scores": {
+      "tc_distribution": 0.8685993520155002,
+      "lattice_accuracy": 0.9542779264887677,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.962375,
+      "composition_validity": 0.906875,
+      "coordination_geometry": 0.9789583333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:44:49.079370+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7059,
+    "component_scores": {
+      "tc_distribution": 0.2176479818608713,
+      "lattice_accuracy": 0.9546084988092622,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9588749999999999,
+      "composition_validity": 0.9060416666666666,
+      "coordination_geometry": 0.9779166666666667,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:44:55.048381+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9327,
+    "component_scores": {
+      "tc_distribution": 0.8625062880953795,
+      "lattice_accuracy": 0.9555486227891254,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9603333333333333,
+      "composition_validity": 0.9070833333333334,
+      "coordination_geometry": 0.9802083333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:56:09.524451+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.706,
+    "component_scores": {
+      "tc_distribution": 0.21731329525118467,
+      "lattice_accuracy": 0.9549002296248469,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9604791666666666,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.9777083333333333,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:56:16.005701+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9326,
+    "component_scores": {
+      "tc_distribution": 0.8626606477772432,
+      "lattice_accuracy": 0.9543419432600341,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9629583333333334,
+      "composition_validity": 0.9052083333333333,
+      "coordination_geometry": 0.9804166666666667,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T03:56:25.080652+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7062,
+    "component_scores": {
+      "tc_distribution": 0.2175527824306719,
+      "lattice_accuracy": 0.9552909154951573,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9591666666666665,
+      "composition_validity": 0.906875,
+      "coordination_geometry": 0.980625,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T03:56:33.332339+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9335,
+    "component_scores": {
+      "tc_distribution": 0.8668286595498514,
+      "lattice_accuracy": 0.9539098783822593,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9606249999999998,
+      "composition_validity": 0.9077083333333333,
+      "coordination_geometry": 0.9797916666666666,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T04:06:09.497914+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7061,
+    "component_scores": {
+      "tc_distribution": 0.21737078812867758,
+      "lattice_accuracy": 0.9535816670352424,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9622291666666667,
+      "composition_validity": 0.9060416666666666,
+      "coordination_geometry": 0.9804166666666667,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T04:06:18.731254+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.933,
+    "component_scores": {
+      "tc_distribution": 0.8652676299421164,
+      "lattice_accuracy": 0.9542458828102826,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9596041666666666,
+      "composition_validity": 0.9079166666666667,
+      "coordination_geometry": 0.9789583333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T04:06:28.322874+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7061,
+    "component_scores": {
+      "tc_distribution": 0.2175112012340907,
+      "lattice_accuracy": 0.9543714964479064,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9606249999999998,
+      "composition_validity": 0.9064583333333334,
+      "coordination_geometry": 0.9789583333333334,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T04:06:36.610698+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9303,
+    "component_scores": {
+      "tc_distribution": 0.8560672294771726,
+      "lattice_accuracy": 0.9540335373609796,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9598958333333334,
+      "composition_validity": 0.9039583333333333,
+      "coordination_geometry": 0.9783333333333334,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T04:18:08.126298+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7069,
+    "component_scores": {
+      "tc_distribution": 0.21733309582098526,
+      "lattice_accuracy": 0.9565792981423021,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9638333333333333,
+      "composition_validity": 0.9072916666666667,
+      "coordination_geometry": 0.9772916666666667,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T04:18:15.945191+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9333,
+    "component_scores": {
+      "tc_distribution": 0.8662885653619647,
+      "lattice_accuracy": 0.9535196540288362,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9617916666666666,
+      "composition_validity": 0.9072916666666667,
+      "coordination_geometry": 0.978125,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T04:18:26.877131+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7059,
+    "component_scores": {
+      "tc_distribution": 0.21751909297198244,
+      "lattice_accuracy": 0.9539175408837376,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9594583333333333,
+      "composition_validity": 0.9079166666666667,
+      "coordination_geometry": 0.9772916666666667,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T04:18:35.249669+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9325,
+    "component_scores": {
+      "tc_distribution": 0.8618001695495706,
+      "lattice_accuracy": 0.9550849047099638,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9617916666666666,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.9810416666666667,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T08:06:19.173560+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7066,
+    "component_scores": {
+      "tc_distribution": 0.2176721271600166,
+      "lattice_accuracy": 0.9554007622119863,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9626666666666666,
+      "composition_validity": 0.9064583333333334,
+      "coordination_geometry": 0.9779166666666667,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T08:06:23.059541+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9321,
+    "component_scores": {
+      "tc_distribution": 0.8600343743867166,
+      "lattice_accuracy": 0.9541650656718986,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9639791666666666,
+      "composition_validity": 0.905625,
+      "coordination_geometry": 0.979375,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T08:06:40.222020+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7056,
+    "component_scores": {
+      "tc_distribution": 0.2173904462483357,
+      "lattice_accuracy": 0.9545089544908752,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9584375,
+      "composition_validity": 0.905,
+      "coordination_geometry": 0.9783333333333334,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T08:06:43.777490+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9312,
+    "component_scores": {
+      "tc_distribution": 0.8590929013957219,
+      "lattice_accuracy": 0.9542159886109582,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9574166666666666,
+      "composition_validity": 0.9083333333333333,
+      "coordination_geometry": 0.979375,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T08:06:48.463287+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7064,
+    "component_scores": {
+      "tc_distribution": 0.21751934938223882,
+      "lattice_accuracy": 0.9563963712794966,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9600416666666667,
+      "composition_validity": 0.9066666666666666,
+      "coordination_geometry": 0.9775,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T08:06:52.194371+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9323,
+    "component_scores": {
+      "tc_distribution": 0.8619484440081366,
+      "lattice_accuracy": 0.9535709324780544,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9598958333333334,
+      "composition_validity": 0.9095833333333333,
+      "coordination_geometry": 0.98125,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T09:57:26.830141+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7059,
+    "component_scores": {
+      "tc_distribution": 0.2171845630574525,
+      "lattice_accuracy": 0.9541201691590406,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9598958333333334,
+      "composition_validity": 0.9064583333333334,
+      "coordination_geometry": 0.979375,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T09:57:32.641634+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9328,
+    "component_scores": {
+      "tc_distribution": 0.8642698288471888,
+      "lattice_accuracy": 0.9538729454612014,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9613541666666667,
+      "composition_validity": 0.9070833333333334,
+      "coordination_geometry": 0.9791666666666666,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T09:57:50.377347+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7055,
+    "component_scores": {
+      "tc_distribution": 0.2173556741685636,
+      "lattice_accuracy": 0.9535053264153233,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9585833333333333,
+      "composition_validity": 0.90625,
+      "coordination_geometry": 0.9785416666666666,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T09:57:54.300123+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9317,
+    "component_scores": {
+      "tc_distribution": 0.859417128082471,
+      "lattice_accuracy": 0.95493810058846,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9598958333333334,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.9820833333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T09:57:59.668093+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7062,
+    "component_scores": {
+      "tc_distribution": 0.21725040351329297,
+      "lattice_accuracy": 0.9541362462215256,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9610624999999999,
+      "composition_validity": 0.9066666666666666,
+      "coordination_geometry": 0.9820833333333333,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T09:58:03.375810+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9324,
+    "component_scores": {
+      "tc_distribution": 0.8611657320156111,
+      "lattice_accuracy": 0.9550110429398198,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9629583333333334,
+      "composition_validity": 0.9041666666666667,
+      "coordination_geometry": 0.981875,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T10:34:57.079408+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7062,
+    "component_scores": {
+      "tc_distribution": 0.21738875109164052,
+      "lattice_accuracy": 0.9541647681931974,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9610624999999999,
+      "composition_validity": 0.9066666666666666,
+      "coordination_geometry": 0.981875,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T10:35:00.596741+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9316,
+    "component_scores": {
+      "tc_distribution": 0.85853600990294,
+      "lattice_accuracy": 0.9556300132995342,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9597499999999999,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.981875,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T10:35:05.033514+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7062,
+    "component_scores": {
+      "tc_distribution": 0.21757414995203941,
+      "lattice_accuracy": 0.9546157603727201,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9631041666666667,
+      "composition_validity": 0.9047916666666667,
+      "coordination_geometry": 0.9772916666666667,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T10:35:08.540216+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9332,
+    "component_scores": {
+      "tc_distribution": 0.8649948533925651,
+      "lattice_accuracy": 0.9549712461916946,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9615,
+      "composition_validity": 0.9064583333333334,
+      "coordination_geometry": 0.9791666666666666,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T10:35:44.047071+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7064,
+    "component_scores": {
+      "tc_distribution": 0.21743476248765192,
+      "lattice_accuracy": 0.9541559718089583,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9628125000000001,
+      "composition_validity": 0.9077083333333333,
+      "coordination_geometry": 0.9777083333333333,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T10:35:47.475647+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9322,
+    "component_scores": {
+      "tc_distribution": 0.8601542141698053,
+      "lattice_accuracy": 0.9549957301655362,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9604791666666666,
+      "composition_validity": 0.9072916666666667,
+      "coordination_geometry": 0.9833333333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T10:35:52.419400+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7058,
+    "component_scores": {
+      "tc_distribution": 0.21746238357027303,
+      "lattice_accuracy": 0.9541952882976533,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9603333333333333,
+      "composition_validity": 0.9060416666666666,
+      "coordination_geometry": 0.9760416666666667,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T10:35:55.854065+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9325,
+    "component_scores": {
+      "tc_distribution": 0.8598022625071063,
+      "lattice_accuracy": 0.9550933904746051,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9648541666666666,
+      "composition_validity": 0.9060416666666666,
+      "coordination_geometry": 0.9822916666666667,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T10:36:40.730200+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7065,
+    "component_scores": {
+      "tc_distribution": 0.2175037368466263,
+      "lattice_accuracy": 0.9552735800966481,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9619374999999999,
+      "composition_validity": 0.9064583333333334,
+      "coordination_geometry": 0.979375,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T10:36:44.053917+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9315,
+    "component_scores": {
+      "tc_distribution": 0.8584511141515754,
+      "lattice_accuracy": 0.9542224025117636,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9629583333333334,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.9785416666666666,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T10:37:47.081718+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7065,
+    "component_scores": {
+      "tc_distribution": 0.21751744055033,
+      "lattice_accuracy": 0.954601097969019,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9641249999999999,
+      "composition_validity": 0.905,
+      "coordination_geometry": 0.9791666666666666,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T10:37:50.381371+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9326,
+    "component_scores": {
+      "tc_distribution": 0.8644519164615664,
+      "lattice_accuracy": 0.954523915391077,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9588749999999999,
+      "composition_validity": 0.9054166666666666,
+      "coordination_geometry": 0.98,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T11:12:03.043695+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7062,
+    "component_scores": {
+      "tc_distribution": 0.21778385080674026,
+      "lattice_accuracy": 0.9532537518432436,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9622291666666667,
+      "composition_validity": 0.9083333333333333,
+      "coordination_geometry": 0.9764583333333333,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T11:12:07.297238+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.9318,
+    "component_scores": {
+      "tc_distribution": 0.85881312854598,
+      "lattice_accuracy": 0.9544378518604416,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9612083333333332,
+      "composition_validity": 0.9077083333333333,
+      "coordination_geometry": 0.9820833333333333,
+      "pressure_tc_accuracy": 1.0
+    },
+    "timestamp": "2026-03-19T11:18:44.373521+00:00"
+  },
+  {
+    "iteration": 0,
+    "convergence_score": 0.7056,
+    "component_scores": {
+      "tc_distribution": 0.21729205593494536,
+      "lattice_accuracy": 0.95293426275953,
+      "space_group_correctness": 0.9333333333333333,
+      "electronic_property_match": 0.9594583333333333,
+      "composition_validity": 0.9066666666666666,
+      "coordination_geometry": 0.9785416666666666,
+      "pressure_tc_accuracy": 0.5
+    },
+    "timestamp": "2026-03-19T11:18:48.571235+00:00"
+  }
+]

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opensens — Material Landscape Explorer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0D1117;color:#C9D6E3;font-family:'JetBrains Mono',monospace;overflow:hidden;width:100vw;height:100vh;display:flex;flex-direction:column}
+#hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 24px;border-bottom:1px solid rgba(0,212,255,0.12);background:rgba(13,17,23,0.95);flex-shrink:0;z-index:20}
+.logo{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:3px;color:#00BCD4}
+.title{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:900;color:#00D4FF;text-shadow:0 0 15px rgba(0,212,255,0.4)}
+#scene-label{font-size:9px;letter-spacing:2px;color:#6B8099;text-align:right}
+#canvas-wrap{flex:1;position:relative;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+
+/* CONTROLS OVERLAY */
+#controls{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:rgba(13,17,23,0.85);border:1px solid rgba(0,212,255,0.15);padding:10px 18px;backdrop-filter:blur(8px);z-index:10}
+.ctl-btn{padding:6px 14px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.3);color:#00D4FF;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;cursor:pointer;text-transform:uppercase;transition:all 0.15s}
+.ctl-btn:hover{background:rgba(0,212,255,0.2)}
+.ctl-btn.active{background:rgba(0,212,255,0.2);box-shadow:0 0 8px rgba(0,212,255,0.3)}
+.ctl-sep{width:1px;height:20px;background:rgba(255,255,255,0.1)}
+#pressure-wrap{display:flex;align-items:center;gap:8px;font-size:9px;color:#6B8099;letter-spacing:1px}
+#pressure-slider{width:100px;accent-color:#00D4FF;cursor:pointer}
+#pressure-val{color:#00D4FF;font-size:10px;min-width:50px}
+
+/* FAMILY TOGGLES */
+#family-panel{position:absolute;top:20px;right:20px;background:rgba(13,17,23,0.85);border:1px solid rgba(0,212,255,0.12);padding:14px;z-index:10;backdrop-filter:blur(8px)}
+.fam-toggle{display:flex;align-items:center;gap:8px;padding:4px 0;cursor:pointer;font-size:9px;letter-spacing:1px;transition:opacity 0.2s}
+.fam-toggle.off{opacity:0.35}
+.fam-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.fam-count{color:#4B5F72;margin-left:auto;padding-left:12px}
+
+/* INFO PANEL */
+#info-panel{position:absolute;bottom:75px;left:20px;background:rgba(13,17,23,0.9);border:1px solid rgba(0,212,255,0.12);padding:14px 18px;z-index:10;min-width:240px;backdrop-filter:blur(8px);display:none}
+#info-panel.visible{display:block}
+.info-title{font-family:'Orbitron',sans-serif;font-size:11px;color:#00D4FF;margin-bottom:8px}
+.info-row{display:flex;justify-content:space-between;gap:20px;font-size:9px;padding:2px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.info-row:last-child{border:none}
+.info-key{color:#6B8099}
+.info-val{color:#C9D6E3;text-align:right}
+
+/* PHYSICS OVERLAY */
+#physics-overlay{position:absolute;bottom:75px;right:20px;background:rgba(13,17,23,0.85);border:1px solid rgba(0,212,255,0.08);padding:12px 16px;z-index:10;font-size:8.5px;line-height:1.7;color:rgba(107,128,153,0.8);max-width:260px;display:none;backdrop-filter:blur(6px)}
+#physics-overlay.visible{display:block}
+.eq{color:rgba(0,212,255,0.7);font-style:italic}
+
+/* SCENE PROGRESS */
+#scene-progress{position:absolute;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+.scene-dot{width:6px;height:6px;border-radius:50%;background:rgba(107,128,153,0.3);transition:all 0.4s}
+.scene-dot.active{background:#00D4FF;box-shadow:0 0 6px rgba(0,212,255,0.6)}
+.scene-dot.done{background:rgba(0,212,255,0.4)}
+
+/* PRESSURE PANEL */
+#pressure-panel{position:absolute;bottom:75px;left:20px;background:rgba(13,17,23,0.9);border:1px solid rgba(255,152,0,0.2);padding:12px 16px;z-index:10;min-width:220px;display:none;backdrop-filter:blur(8px)}
+#pressure-panel.visible{display:block}
+.p-title{font-size:9px;letter-spacing:2px;color:#FF9800;margin-bottom:8px;text-transform:uppercase}
+.p-row{display:flex;justify-content:space-between;font-size:9px;padding:2px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.p-row:last-child{border:none}
+.p-key{color:#6B8099}
+.p-val-green{color:#4CAF50}
+.p-val-red{color:#FF4444}
+.p-val-cyan{color:#00D4FF}
+.p-val-gold{color:#FFD700}
+</style>
+</head>
+<body>
+<div id="hdr">
+  <div>
+    <div class="logo">Opensens Academic Agent</div>
+    <div class="title">MATERIAL LANDSCAPE EXPLORER</div>
+  </div>
+  <div id="scene-progress">
+    <div class="scene-dot active" id="sd0"></div>
+    <div class="scene-dot" id="sd1"></div>
+    <div class="scene-dot" id="sd2"></div>
+    <div class="scene-dot" id="sd3"></div>
+    <div class="scene-dot" id="sd4"></div>
+    <div class="scene-dot" id="sd5"></div>
+  </div>
+  <div id="scene-label">Scene 1 · Empty Landscape</div>
+</div>
+<div id="canvas-wrap">
+  <canvas id="c"></canvas>
+
+  <!-- Family toggles -->
+  <div id="family-panel">
+    <div style="font-size:8px;letter-spacing:2px;color:#4B5F72;margin-bottom:8px;text-transform:uppercase">Families</div>
+    <div class="fam-toggle" data-fam="chevrel" onclick="toggleFam(this)">
+      <div class="fam-dot" style="background:#009688"></div><span>Chevrel</span><span class="fam-count">35</span>
+    </div>
+    <div class="fam-toggle" data-fam="mgb2" onclick="toggleFam(this)">
+      <div class="fam-dot" style="background:#FB8C00"></div><span>MgB₂-type</span><span class="fam-count">10</span>
+    </div>
+    <div class="fam-toggle" data-fam="heavyferm" onclick="toggleFam(this)">
+      <div class="fam-dot" style="background:#7B1FA2"></div><span>Heavy Fermion</span><span class="fam-count">4</span>
+    </div>
+    <div class="fam-toggle" data-fam="a15" onclick="toggleFam(this)">
+      <div class="fam-dot" style="background:#00ACC1"></div><span>A15</span><span class="fam-count">1</span>
+    </div>
+    <div class="fam-toggle" data-fam="ironpnic" onclick="toggleFam(this)">
+      <div class="fam-dot" style="background:#1E88E5"></div><span>Iron Pnictide</span><span class="fam-count">2</span>
+    </div>
+  </div>
+
+  <!-- Physics equations -->
+  <div id="physics-overlay">
+    <div style="font-size:8px;letter-spacing:2px;color:#4B5F72;margin-bottom:6px;text-transform:uppercase">Physics Models</div>
+    <div class="eq">Tc(P) = Allen-Dynes[λ(V(P)), ω(V(P))]</div>
+    <div>V(P) ← Birch-Murnaghan EOS</div>
+    <div class="eq">ω(V) = ω₀ × (V₀/V)^γ  ← Grüneisen</div>
+    <div class="eq">λ(V) = λ₀ × (V/V₀)^η  ← Volume coupling</div>
+    <div style="margin-top:6px;color:rgba(0,212,255,0.5)">μ* = 0.13 (Coulomb pseudopotential)</div>
+  </div>
+
+  <!-- Candidate info panel -->
+  <div id="info-panel">
+    <div class="info-title" id="info-comp">—</div>
+    <div class="info-row"><span class="info-key">Tc</span><span class="info-val" id="info-tc">—</span></div>
+    <div class="info-row"><span class="info-key">Family</span><span class="info-val" id="info-fam">—</span></div>
+    <div class="info-row"><span class="info-key">Crystal System</span><span class="info-val" id="info-sys">—</span></div>
+    <div class="info-row"><span class="info-key">Space Group</span><span class="info-val" id="info-sg">—</span></div>
+    <div class="info-row"><span class="info-key">Feasibility</span><span class="info-val" id="info-feas">—</span></div>
+    <div class="info-row"><span class="info-key">λ (e-ph)</span><span class="info-val" id="info-lam">—</span></div>
+  </div>
+
+  <!-- Pressure sweep panel -->
+  <div id="pressure-panel">
+    <div class="p-title">Pressure Readout</div>
+    <div class="p-row"><span class="p-key">P (GPa)</span><span class="p-val-cyan" id="pp-p">0</span></div>
+    <div class="p-row"><span class="p-key">Hydride H₃S</span><span class="p-val-gold" id="pp-h3s">—</span></div>
+    <div class="p-row"><span class="p-key">Cuprate YBCO</span><span class="p-val-red" id="pp-ybco">92 K</span></div>
+    <div class="p-row"><span class="p-key">FeSe</span><span class="p-val-green" id="pp-fese">8 K</span></div>
+    <div class="p-row"><span class="p-key">MgB₂</span><span class="p-val-red" id="pp-mgb2">39 K</span></div>
+    <div class="p-row"><span class="p-key">Iron Pnictide</span><span class="p-val-cyan" id="pp-ip">52 K</span></div>
+  </div>
+
+  <!-- Bottom controls -->
+  <div id="controls">
+    <button class="ctl-btn active" id="play-btn" onclick="togglePlay()">⏸ Pause</button>
+    <button class="ctl-btn" onclick="resetAnim()">↺ Reset</button>
+    <div class="ctl-sep"></div>
+    <button class="ctl-btn" onclick="prevScene()">◀ Scene</button>
+    <button class="ctl-btn" onclick="nextScene()">Scene ▶</button>
+    <div class="ctl-sep"></div>
+    <div id="pressure-wrap">
+      <span>P:</span>
+      <input type="range" id="pressure-slider" min="0" max="300" value="0" oninput="setPressure(this.value)">
+      <span id="pressure-val">0 GPa</span>
+    </div>
+    <div class="ctl-sep"></div>
+    <button class="ctl-btn" id="color-btn" onclick="cycleColorMode()">Color: Family</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════
+const FAMILIES = {
+  chevrel:   {color:'#009688', label:'Chevrel',       omega:200, dTcdP:-0.3,  P_min:0,   P_max:30,  Tc0:19.5, ceiling:20},
+  mgb2:      {color:'#FB8C00', label:'MgB₂-type',     omega:600, dTcdP:-1.6,  P_min:0,   P_max:25,  Tc0:39,   ceiling:80},
+  heavyferm: {color:'#7B1FA2', label:'Heavy Fermion', omega:120, dTcdP:0.0,   P_min:0,   P_max:20,  Tc0:2,    ceiling:10},
+  a15:       {color:'#00ACC1', label:'A15',           omega:300, dTcdP:-0.5,  P_min:0,   P_max:30,  Tc0:27,   ceiling:40},
+  ironpnic:  {color:'#1E88E5', label:'Iron Pnictide', omega:250, dTcdP:2.0,   P_min:0,   P_max:30,  Tc0:52,   ceiling:80},
+  nickelate: {color:'#7B1FA2', label:'Nickelate',     omega:300, dTcdP:5.0,   P_min:0,   P_max:30,  Tc0:15,   ceiling:120},
+  cuprate:   {color:'#E53935', label:'Cuprate',       omega:350, dTcdP:-1.5,  P_min:0,   P_max:60,  Tc0:130,  ceiling:200},
+  hydride:   {color:'#FFD700', label:'Hydride',       omega:1500, dTcdP:null, P_min:100, P_max:300, Tc0:0,    ceiling:300},
+};
+
+// Crystal system Z-axis mapping
+const SYS_Z = {trigonal:3, hexagonal:2, tetragonal:1, cubic:0};
+const SYS_LABELS = ['Cubic','Tetragonal','Hexagonal','Trigonal'];
+
+// Top 50 candidates (compressed)
+function genCandidates(){
+  const c=[];
+  // Chevrel (35, Trigonal R-3, Tc 18.94-20.59, feas 0.756 avg)
+  const chevComps=[
+    ['Cu₂.₀₂Mo₆.₆₂S₈.₀₃',20.06,0.918,1.513],
+    ['Cu₁.₆₇Mo₅.₉₀S₇.₈₇',19.58,0.894,1.48],
+    ['Cu₁.₈₇Mo₆.₄₉S₈.₂₃',19.73,0.875,1.50],
+    ['Sn₀.₉₀Mo₆.₁₃S₆.₃₂',19.38,0.872,1.44],
+    ['Sn₀.₉₆Mo₅.₆₇S₉.₂₅',19.70,0.841,1.49],
+    ['Sn₀.₈₁Mo₅.₄₆S₉.₂₈',19.20,0.838,1.41],
+    ['Pb₀.₉₈Mo₆.₉₃S₈.₃₄',19.70,0.820,1.49],
+    ['Sn₀.₉₈Mo₆.₃₆S₆.₉₀',18.94,0.812,1.43],
+    ['SnMo₅S₈.₅₇',19.70,0.805,1.49],
+    ['Sn₀.₉₅Mo₅.₉₃S₈.₉₀',20.08,0.802,1.51],
+  ];
+  chevComps.forEach(([comp,tc,feas,lam],i)=>{
+    c.push({comp,tc,feas,lam,fam:'chevrel',sys:'trigonal',sg:'R-3',P:0,x:jit(0,3),z:3+jit(-0.15,0.15)});
+  });
+  for(let i=0;i<25;i++){
+    const tc=18.94+Math.random()*1.65;
+    c.push({comp:'Mo-chalcogenide',tc,feas:0.70+Math.random()*0.15,lam:1.3+Math.random()*0.3,
+      fam:'chevrel',sys:'trigonal',sg:'R-3',P:0,x:jit(0,4),z:3+jit(-0.2,0.2)});
+  }
+  // MgB2 (10, Hexagonal P6/mmm, Tc 51.8-54.35)
+  [
+    ['Mg₁.₀₆B₂.₁₉',54.35,0.652,0.87],
+    ['Mg₁.₁₃B₁.₈₉',53.84,0.766,0.85],
+    ['Mg₁.₁₅B₂.₃₃',53.76,0.602,0.84],
+    ['Mg₁.₀₂B₂.₀₆',52.10,0.720,0.82],
+    ['Mg₀.₉₈B₂.₁₄',51.80,0.680,0.80],
+    ['Mg₁.₀₈B₂.₂₇',53.40,0.640,0.86],
+    ['Mg₁.₀₄B₁.₉₅',52.50,0.700,0.83],
+    ['Mg₁.₁₀B₂.₁₀',53.20,0.660,0.85],
+    ['Mg₁.₀₀B₂.₂₀',52.80,0.690,0.84],
+    ['Mg₁.₁₂B₂.₀₂',54.10,0.630,0.86],
+  ].forEach(([comp,tc,feas,lam])=>{
+    c.push({comp,tc,feas,lam,fam:'mgb2',sys:'hexagonal',sg:'P6/mmm',P:0,x:jit(0,3),z:2+jit(-0.1,0.1)});
+  });
+  // Heavy Fermion (4, Tetragonal P4/mmm)
+  [
+    ['Ce₀.₈₇Ir₀.₈₈In₃.₉₄',23.04,0.590,0.75],
+    ['Ce₀.₉₂Co₀.₉₁In₃.₁',22.15,0.609,0.72],
+    ['Ce₀.₈₅Ir₀.₉₂In₃.₈',22.80,0.600,0.74],
+    ['Pu₀.₉₅Co₀.₉₃Ga₄.₉',22.50,0.605,0.73],
+  ].forEach(([comp,tc,feas,lam])=>{
+    c.push({comp,tc,feas,lam,fam:'heavyferm',sys:'tetragonal',sg:'P4/mmm',P:0,x:jit(0,2),z:1+jit(-0.1,0.1)});
+  });
+  // A15 (1, Cubic Pm-3n)
+  c.push({comp:'Nb₃.₀₃Ge₀.₉₄',tc:26.97,feas:0.707,lam:0.82,fam:'a15',sys:'cubic',sg:'Pm-3n',P:0,x:0,z:0});
+  // Iron Pnictide (2, Tetragonal I4/mmm)
+  [
+    ['La₁.₂₆Fe₀.₈₉As₀.₉₃O₀.₈₈F₁.₀₁',60.58,0.575,2.342],
+    ['Li₀.₉₄Fe₀.₈₅As₀.₈₃',59.41,0.638,2.10],
+  ].forEach(([comp,tc,feas,lam])=>{
+    c.push({comp,tc,feas,lam,fam:'ironpnic',sys:'tetragonal',sg:'I4/mmm',P:jit(0,2),x:jit(0,2),z:1+jit(-0.1,0.1)});
+  });
+  return c;
+}
+function jit(a,b){return a+(b-a)*Math.random();}
+const CANDIDATES = genCandidates();
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let state = {
+  playing: true,
+  t: 0,                 // total elapsed ms
+  scene: 0,             // current scene 0-5
+  sceneT: 0,            // time in current scene
+  cameraAngle: 0,       // orbit angle radians
+  cameraTilt: 45,       // degrees
+  pressure: 0,          // current sweep pressure (0-300)
+  colorMode: 0,         // 0=family,1=Tc,2=feasibility
+  families: {chevrel:true,mgb2:true,heavyferm:true,a15:true,ironpnic:true},
+  hovered: null,
+  manualPressure: false,
+  camOrbit: 0,
+};
+
+const SCENE_DURATIONS=[5000,10000,15000,15000,10000,5000]; // ms per scene
+let raf=null, lastTs=null;
+
+const canvas=document.getElementById('c');
+const ctx=canvas.getContext('2d');
+let W,H;
+
+function resize(){
+  W=canvas.width=canvas.offsetWidth;
+  H=canvas.height=canvas.offsetHeight;
+}
+window.addEventListener('resize',resize);
+resize();
+
+// ═══════════════════════════════════════════════════════════════
+// PROJECTION
+// ═══════════════════════════════════════════════════════════════
+// 3D isometric projection: X=Pressure, Y=Tc, Z=Crystal System
+const ORIGIN = ()=>({x:W*0.18, y:H*0.75});
+const SCALE  = ()=>({
+  px: W*0.0023,  // Pressure axis X-pixel ratio (300 GPa * scale = span)
+  py: H*0.0022,  // Tc axis Y-pixel ratio (300K * scale)
+  zx: W*0.08,    // Crystal system x-offset per step
+  zy: H*0.08,    // Crystal system y-offset per step
+});
+
+function project(P, Tc, Z, angle){
+  const O=ORIGIN(), S=SCALE();
+  const sinA=Math.sin(angle), cosA=Math.cos(angle);
+  // Isometric: P along X-right, Z along X-left-diagonal, Tc along Y-up
+  const px = O.x + P*S.px*cosA - Z*S.zx*sinA;
+  const py = O.y - Tc*S.py    + P*S.px*sinA*0.3 + Z*S.zy*cosA*0.3;
+  return {x:px, y:py};
+}
+
+// ═══════════════════════════════════════════════════════════════
+// Tc(P) functions per family
+// ═══════════════════════════════════════════════════════════════
+function getTcAtP(famKey, P){
+  const f=FAMILIES[famKey];
+  if(!f) return 0;
+  if(famKey==='hydride'){
+    if(P<80) return 0;
+    if(P<100) return (P-80)*2;
+    return Math.min(300, 40+(P-100)*2.6);
+  }
+  const tc=Math.max(0, f.Tc0 + f.dTcdP*P);
+  return Math.min(tc, f.ceiling);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// COLOR MODES
+// ═══════════════════════════════════════════════════════════════
+function getCandidateColor(c, mode){
+  if(mode===0) return FAMILIES[c.fam]?.color || '#888';
+  if(mode===1){
+    const t=c.tc/65;
+    const r=Math.floor(20+t*235);
+    const g=Math.floor(100-t*50);
+    const b=Math.floor(255-t*220);
+    return `rgb(${r},${g},${b})`;
+  }
+  // feasibility
+  const t=c.feas;
+  const r=Math.floor(255-t*200);
+  const g=Math.floor(50+t*200);
+  const b=50;
+  return `rgb(${r},${g},${b})`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DRAWING HELPERS
+// ═══════════════════════════════════════════════════════════════
+function drawGrid(alpha){
+  if(alpha<=0) return;
+  ctx.globalAlpha=alpha*0.12;
+  ctx.strokeStyle='#00D4FF';
+  ctx.lineWidth=0.5;
+  const O=ORIGIN();
+  const angle=state.camOrbit;
+  // Floor grid
+  for(let p=0;p<=300;p+=50){
+    const pts=[];
+    for(let z=0;z<=3;z++) pts.push(project(p,0,z,angle));
+    ctx.beginPath();
+    pts.forEach((pt,i)=>i===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y));
+    ctx.stroke();
+  }
+  for(let z=0;z<=3;z++){
+    ctx.beginPath();
+    const a=project(0,0,z,angle);
+    const b=project(300,0,z,angle);
+    ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+    ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawAxes(alpha){
+  if(alpha<=0) return;
+  const O=ORIGIN(), angle=state.camOrbit;
+  const axes=[
+    {from:[0,0,0],to:[300,0,0],col:'#C9D6E3',label:'Pressure (GPa)',tgt:[300,0,0]},
+    {from:[0,0,0],to:[0,280,0],col:'#00D4FF',label:'Tc (K)',tgt:[0,280,0]},
+    {from:[0,0,0],to:[0,0,3],col:'#4CAF50',label:'Crystal System',tgt:[0,0,3]},
+  ];
+  axes.forEach(ax=>{
+    ctx.globalAlpha=alpha*0.8;
+    ctx.strokeStyle=ax.col;
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    const a=project(...ax.from,angle);
+    const b=project(...ax.tgt,angle);
+    ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+    ctx.stroke();
+    // Arrow
+    ctx.fillStyle=ax.col;
+    ctx.beginPath();
+    const dx=b.x-a.x, dy=b.y-a.y;
+    const len=Math.sqrt(dx*dx+dy*dy);
+    const nx=dx/len, ny=dy/len;
+    ctx.moveTo(b.x,b.y);
+    ctx.lineTo(b.x-nx*10-ny*5,b.y-ny*10+nx*5);
+    ctx.lineTo(b.x-nx*10+ny*5,b.y-ny*10-nx*5);
+    ctx.closePath(); ctx.fill();
+    // Label
+    ctx.globalAlpha=alpha*0.7;
+    ctx.font='10px JetBrains Mono';
+    ctx.fillStyle=ax.col;
+    ctx.textAlign='center';
+    ctx.fillText(ax.label, b.x+(ax.tgt[0]>0?20:ax.tgt[2]>0?-20:5), b.y+(ax.tgt[1]>0?-12:8));
+  });
+  // Z-axis labels (crystal systems)
+  SYS_LABELS.forEach((lbl,i)=>{
+    ctx.globalAlpha=alpha*0.6;
+    const p=project(0,0,i,angle);
+    ctx.font='8px JetBrains Mono';
+    ctx.fillStyle='#4CAF50';
+    ctx.textAlign='right';
+    ctx.fillText(lbl,p.x-10,p.y+3);
+  });
+  ctx.globalAlpha=1;
+}
+
+function drawCurve(famKey, alpha, drawProgress){
+  if(alpha<=0) return;
+  const fam=FAMILIES[famKey];
+  const angle=state.camOrbit;
+  const steps=60;
+  const Pmax=famKey==='hydride'?300:fam.P_max;
+  const pts=[];
+  for(let i=0;i<=steps;i++){
+    const P=i/steps*300;
+    const Tc=getTcAtP(famKey,P);
+    const z_fam=['chevrel','a15','mgb2','heavyferm','ironpnic'].indexOf(famKey);
+    const Z=famKey==='nickelate'?1.5:famKey==='cuprate'?1.8:Math.max(0,z_fam<0?1:z_fam===0?3:z_fam===1?0:z_fam===2?2:z_fam===3?1:1);
+    pts.push(project(P,Tc,Z,angle));
+  }
+  const drawn=Math.floor(pts.length*drawProgress);
+  if(drawn<2) return;
+  
+  // Glow trail
+  ctx.save();
+  ctx.shadowColor=fam.color;
+  ctx.shadowBlur=6;
+  ctx.strokeStyle=fam.color+'CC';
+  ctx.lineWidth=2;
+  ctx.globalAlpha=alpha;
+  ctx.beginPath();
+  pts.slice(0,drawn).forEach((p,i)=>i===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y));
+  ctx.stroke();
+  // Ribbon fill
+  ctx.strokeStyle=fam.color+'22';
+  ctx.lineWidth=8;
+  ctx.stroke();
+  ctx.restore();
+  
+  // Label at end
+  if(drawProgress>0.85){
+    const ep=pts[drawn-1];
+    ctx.globalAlpha=alpha;
+    ctx.font='bold 9px JetBrains Mono';
+    ctx.fillStyle=fam.color;
+    ctx.textAlign='left';
+    ctx.fillText(fam.label, ep.x+8, ep.y);
+    ctx.globalAlpha=1;
+  }
+}
+
+function drawShape(x, y, sys, color, size, alpha){
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle=color+'99';
+  ctx.strokeStyle=color;
+  ctx.lineWidth=1;
+  ctx.beginPath();
+  if(sys==='trigonal'){
+    // Rhombus
+    ctx.moveTo(x,y-size);
+    ctx.lineTo(x+size*0.8,y);
+    ctx.lineTo(x,y+size*0.7);
+    ctx.lineTo(x-size*0.8,y);
+    ctx.closePath();
+  } else if(sys==='hexagonal'){
+    for(let i=0;i<6;i++){
+      const a=i*Math.PI/3-Math.PI/6;
+      const px=x+Math.cos(a)*size;
+      const py=y+Math.sin(a)*size*0.7;
+      i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+    }
+    ctx.closePath();
+  } else if(sys==='cubic'){
+    // Cube outline
+    const s=size;
+    ctx.rect(x-s,y-s,s*2,s*2);
+  } else {
+    // Tetragonal (elongated rect)
+    ctx.rect(x-size*0.6,y-size,size*1.2,size*2);
+  }
+  ctx.fill();
+  ctx.stroke();
+  ctx.globalAlpha=1;
+}
+
+function drawCandidates(alpha, apparentP){
+  if(alpha<=0) return;
+  const angle=state.camOrbit;
+  const colorMode=state.colorMode;
+  let pnts=[];
+  CANDIDATES.forEach((c,idx)=>{
+    if(!state.families[c.fam]) return;
+    const Z=SYS_Z[c.sys]||0;
+    const Tc=apparentP>0?(function(){
+      const f=FAMILIES[c.fam];
+      if(!f) return c.tc;
+      if(c.fam==='hydride') return apparentP<80?0:Math.min(300,40+(apparentP-80)*2.6);
+      return Math.max(0,Math.min(f.ceiling,c.tc+(f.dTcdP||0)*apparentP));
+    })():c.tc;
+    const P=c.P+c.x*2;
+    const p=project(P,Tc,Z+c.z-SYS_Z[c.sys],angle);
+    const col=getCandidateColor(c,colorMode);
+    const sz=5+c.feas*4;
+    pnts.push({c,p,col,sz,Tc,idx});
+  });
+  // Sort by y for depth
+  pnts.sort((a,b)=>a.p.y-b.p.y);
+  pnts.forEach(({c,p,col,sz,Tc,idx})=>{
+    const isHov=state.hovered===idx;
+    const a=alpha*(state.hovered!==null&&!isHov?0.4:1.0);
+    if(isHov){
+      ctx.save();
+      ctx.shadowColor=col;
+      ctx.shadowBlur=14;
+    }
+    drawShape(p.x,p.y,c.sys,col,sz*(isHov?1.5:1),a);
+    if(isHov){ctx.restore();}
+    // Stem to floor
+    const floor=project(c.P,0,SYS_Z[c.sys]||0,angle);
+    ctx.strokeStyle=col+'30';
+    ctx.lineWidth=0.8;
+    ctx.beginPath();
+    ctx.moveTo(p.x,p.y);
+    ctx.lineTo(floor.x,floor.y);
+    ctx.stroke();
+  });
+  state._pnts=pnts; // for hit testing
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CRYSTAL ATOM VIEWER (Scene 5)
+// ═══════════════════════════════════════════════════════════════
+const CRYSTAL_DATA={
+  chevrel:{
+    label:'Cu₂Mo₆.₆S₈',tc:20.06,feas:0.918,
+    atoms:[
+      {el:'Cu',color:'#F4A460',r:14,x:0,  y:0,  z:0,  label:'Cu(3a)'},
+      {el:'Mo',color:'#4FC3F7',r:18,x:0.167,y:0.167,z:0.167,label:'Mo(18f)'},
+      {el:'Mo',color:'#4FC3F7',r:18,x:-0.167,y:0.167,z:0.167,label:'Mo'},
+      {el:'Mo',color:'#4FC3F7',r:18,x:0.167,y:-0.167,z:0.167,label:'Mo'},
+      {el:'S', color:'#FFD700',r:12,x:0.333,y:0.333,z:0.05,label:'S(18f)'},
+      {el:'S', color:'#FFD700',r:12,x:-0.333,y:0.333,z:0.05,label:'S'},
+      {el:'S', color:'#FFD700',r:12,x:0.333,y:-0.333,z:0.05,label:'S'},
+      {el:'S', color:'#FFD700',r:12,x:0,y:0.5,z:-0.1,label:'S'},
+    ],
+    bonds:[['Mo','S',0.3],['Cu','Mo',0.5]],
+    cell:{a:6.15,b:6.18,c:6.00},sg:'R-3',sys:'Trigonal',
+    synth:'Easy solid-state at ~1000°C',
+  },
+  ironpnic:{
+    label:'LaFeAsOF',tc:60.58,feas:0.575,
+    atoms:[
+      {el:'La',color:'#7EC8A0',r:20,x:0,y:0,z:0,label:'La(2a)'},
+      {el:'Fe',color:'#B7B7B7',r:16,x:0.5,y:0,z:0.25,label:'Fe(4d)'},
+      {el:'As',color:'#BD80FF',r:14,x:0,y:0.5,z:0.354,label:'As(4e)'},
+      {el:'Fe',color:'#B7B7B7',r:16,x:0,y:0.5,z:0.25,label:'Fe'},
+      {el:'As',color:'#BD80FF',r:14,x:0.5,y:0,z:0.354,label:'As'},
+      {el:'O', color:'#FF5252',r:11,x:0,y:0,z:0.5,label:'O(2b)'},
+    ],
+    bonds:[['Fe','As',0.3],['La','O',0.5]],
+    cell:{a:3.76,b:3.98,c:13.93},sg:'I4/mmm',sys:'Tetragonal',
+    synth:'Moderate solid-state synthesis',
+  }
+};
+let crystalRot=0, crystalAlpha=0, currentCrystal='chevrel';
+let crystalCX, crystalCY;
+
+function drawCrystal(cx,cy,radius,data,rot,alpha){
+  ctx.globalAlpha=alpha;
+  // Unit cell outline
+  const cellAlpha=0.25;
+  ctx.strokeStyle=`rgba(201,214,227,${cellAlpha})`;
+  ctx.setLineDash([3,3]);
+  ctx.lineWidth=1;
+  ctx.strokeRect(cx-radius*0.8,cy-radius*0.8,radius*1.6,radius*1.6);
+  ctx.setLineDash([]);
+  
+  // Compute 3D positions → 2D
+  const atoms3d=data.atoms.map(a=>{
+    const ax3=(a.x-0.5)*radius*1.4;
+    const ay3=(a.y-0.5)*radius*1.4;
+    const az3=(a.z-0.5)*radius*1.0;
+    // Simple rotation around Y
+    const sinR=Math.sin(rot), cosR=Math.cos(rot);
+    const rx=ax3*cosR-az3*sinR;
+    const rz=ax3*sinR+az3*cosR;
+    return {
+      ...a,
+      sx:cx+rx,
+      sy:cy+ay3-rz*0.3,
+      depth:rz
+    };
+  });
+  
+  // Sort by depth
+  atoms3d.sort((a,b)=>a.depth-b.depth);
+  
+  // Draw bonds first
+  const bondPairs=[];
+  atoms3d.forEach((a,i)=>{
+    atoms3d.forEach((b,j)=>{
+      if(j<=i) return;
+      const dx=a.sx-b.sx, dy=a.sy-b.sy;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<radius*0.8){
+        bondPairs.push({a,b,dist});
+      }
+    });
+  });
+  bondPairs.forEach(({a,b})=>{
+    ctx.strokeStyle=`rgba(201,214,227,0.2)`;
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(a.sx,a.sy); ctx.lineTo(b.sx,b.sy);
+    ctx.stroke();
+  });
+  
+  // Draw atoms
+  atoms3d.forEach(a=>{
+    const shade=(a.depth/radius)*0.3;
+    ctx.save();
+    ctx.shadowColor=a.color;
+    ctx.shadowBlur=8;
+    ctx.beginPath();
+    ctx.arc(a.sx,a.sy,a.r,0,Math.PI*2);
+    const g=ctx.createRadialGradient(a.sx-a.r*0.3,a.sy-a.r*0.3,a.r*0.1,a.sx,a.sy,a.r);
+    g.addColorStop(0,'rgba(255,255,255,0.4)');
+    g.addColorStop(0.4,a.color);
+    g.addColorStop(1,a.color+'88');
+    ctx.fillStyle=g;
+    ctx.fill();
+    ctx.restore();
+    // Element label
+    ctx.fillStyle='rgba(255,255,255,0.9)';
+    ctx.font=`bold ${Math.max(7,a.r*0.6)}px JetBrains Mono`;
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(a.el,a.sx,a.sy);
+  });
+  
+  // Info labels
+  ctx.globalAlpha=alpha;
+  ctx.font='bold 13px Orbitron';
+  ctx.fillStyle='#00D4FF';
+  ctx.textAlign='center';
+  ctx.textBaseline='alphabetic';
+  ctx.fillText(data.label, cx, cy+radius+24);
+  ctx.font='10px JetBrains Mono';
+  ctx.fillStyle='#4CAF50';
+  ctx.fillText(`Tc = ${data.tc} K  ·  Feasibility: ${data.feas}  ·  ${data.sg}`, cx, cy+radius+42);
+  ctx.font='9px JetBrains Mono';
+  ctx.fillStyle='rgba(107,128,153,0.8)';
+  ctx.fillText(data.synth, cx, cy+radius+58);
+  
+  // Cell params
+  ctx.font='8px JetBrains Mono';
+  ctx.fillStyle='rgba(201,214,227,0.4)';
+  ctx.fillText(`${data.sys} · a=${data.cell.a}Å b=${data.cell.b}Å c=${data.cell.c}Å`, cx, cy-radius-12);
+  
+  ctx.globalAlpha=1;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SCENE RENDERING
+// ═══════════════════════════════════════════════════════════════
+function render(ts){
+  if(lastTs!==null && state.playing){
+    const dt=ts-lastTs;
+    state.t+=dt;
+    state.sceneT+=dt;
+    // Auto-advance scenes
+    if(state.sceneT>SCENE_DURATIONS[state.scene]){
+      state.sceneT=0;
+      if(state.scene<5) state.scene++;
+    }
+    // Camera orbit
+    state.camOrbit+=0.001;
+    if(!state.manualPressure && state.scene===3){
+      state.pressure=Math.min(300,(state.sceneT/15000)*300);
+    }
+  }
+  lastTs=ts;
+  
+  ctx.clearRect(0,0,W,H);
+  
+  // Background
+  ctx.fillStyle='#0D1117';
+  ctx.fillRect(0,0,W,H);
+  
+  // Starfield
+  if(!render.stars){
+    render.stars=Array.from({length:120},()=>({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*1.2,s:Math.random()}));
+  }
+  render.stars.forEach(s=>{
+    const a=0.05+0.12*Math.sin(state.t*0.0003+s.s*20);
+    ctx.fillStyle=`rgba(201,214,227,${a})`;
+    ctx.beginPath();
+    ctx.arc(s.x%W,s.y%H,s.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  
+  const sc=state.scene;
+  const sT=state.sceneT;
+  const sDur=SCENE_DURATIONS[sc];
+  const sP=sT/sDur; // 0-1 within scene
+  
+  // Update scene progress dots
+  for(let i=0;i<6;i++){
+    const d=document.getElementById('sd'+i);
+    if(i<sc) d.className='scene-dot done';
+    else if(i===sc) d.className='scene-dot active';
+    else d.className='scene-dot';
+  }
+  
+  // Smooth camera based on scene
+  const targetTilt = sc===3?0:sc===4?-15:30;
+  
+  // ─── SCENE 0: Empty Landscape ───
+  const axAlpha=sc===0?Math.min(1,sT/2000):1;
+  drawGrid(Math.min(1,axAlpha));
+  drawAxes(axAlpha);
+  
+  if(sc===0){
+    ctx.fillStyle=`rgba(0,212,255,${Math.min(1,sT/1000)*0.7})`;
+    ctx.font='bold 14px Orbitron';
+    ctx.textAlign='center';
+    ctx.fillText('Tc − Pressure − Crystal System Landscape',W/2,60);
+    ctx.font='10px JetBrains Mono';
+    ctx.fillStyle=`rgba(107,128,153,${Math.min(1,sT/2000)*0.7})`;
+    ctx.fillText('50 Novel Superconductor Candidates · 5 Families · 4 Crystal Systems',W/2,80);
+    document.getElementById('physics-overlay').classList.remove('visible');
+    document.getElementById('pressure-panel').classList.remove('visible');
+  }
+  
+  // ─── SCENE 1: Curves sweep in ───
+  if(sc>=1){
+    const CURVE_ORDER=['chevrel','heavyferm','a15','mgb2','ironpnic','nickelate','cuprate','hydride'];
+    const CURVE_TIMES=[0,0.1,0.2,0.3,0.4,0.5,0.7,0.85];
+    CURVE_ORDER.forEach((fk,i)=>{
+      const startT=CURVE_TIMES[i];
+      const endT=startT+0.15;
+      let prog=0;
+      if(sc>1) prog=1;
+      else if(sc===1) prog=Math.max(0,Math.min(1,(sP-startT)/(endT-startT)));
+      drawCurve(fk, 1.0, prog);
+    });
+    document.getElementById('physics-overlay').classList.add('visible');
+    // Hydride camera shake
+    if(sc===1 && sP>0.85 && sP<0.98){
+      ctx.translate(Math.sin(state.t*0.05)*2, Math.sin(state.t*0.07)*1);
+    }
+  }
+  
+  // ─── SCENE 2: Candidates materialize ───
+  if(sc>=2){
+    const FAMILY_ORDER=['chevrel','mgb2','heavyferm','a15','ironpnic'];
+    const APPEAR_TIMES=[0.0,0.13,0.27,0.4,0.53];
+    let alpha=1;
+    if(sc===2){
+      // Find max visible family
+      const maxVis=APPEAR_TIMES.findLastIndex(t=>sP>=t);
+      CANDIDATES.forEach((c,idx)=>{
+        const fi=FAMILY_ORDER.indexOf(c.fam);
+        if(fi<0||fi>maxVis) return;
+        const famStartP=APPEAR_TIMES[fi];
+        const famA=Math.min(1,(sP-famStartP)/0.1);
+        // Size pulse at appearance
+        const pulsedFeas=c.feas*(1+0.3*Math.max(0,1-((sP-famStartP-0.1)*5)));
+        const tempC={...c,feas:pulsedFeas};
+      });
+    }
+    drawCandidates(sc===2?Math.min(1,(sP)*3):1, state.pressure);
+    
+    if(sc===2 && sP>0.85){
+      // Stems
+      ctx.strokeStyle='rgba(201,214,227,0.1)';
+    }
+  }
+  
+  // ─── SCENE 3: Pressure sweep ───
+  if(sc===3){
+    const P=state.pressure;
+    document.getElementById('pressure-panel').classList.add('visible');
+    document.getElementById('pressure-slider').value=P;
+    document.getElementById('pressure-val').textContent=P.toFixed(0)+' GPa';
+    document.getElementById('pp-p').textContent=P.toFixed(0)+' GPa';
+    
+    const h3sTc=getTcAtP('hydride',P);
+    const ybcoTc=Math.max(0,92-P*1.5);
+    const feseTc=Math.min(80,8+P*9);
+    const mgb2Tc=Math.max(0,39-P*1.6);
+    const ipTc=Math.min(80,52+P*2);
+    
+    document.getElementById('pp-h3s').textContent=h3sTc>0?h3sTc.toFixed(0)+' K':'—';
+    document.getElementById('pp-ybco').textContent=ybcoTc>0?ybcoTc.toFixed(0)+' K':'GONE';
+    document.getElementById('pp-fese').textContent=feseTc.toFixed(0)+' K';
+    document.getElementById('pp-mgb2').textContent=mgb2Tc>0?mgb2Tc.toFixed(0)+' K':'GONE';
+    document.getElementById('pp-ip').textContent=ipTc.toFixed(0)+' K';
+    
+    // Pressure wall
+    const angle=state.camOrbit;
+    const wallX=P/300;
+    for(let Tc=0;Tc<=280;Tc+=20){
+      for(let Z=0;Z<=3;Z++){
+        const p1=project(P,Tc,Z,angle);
+        const p2=project(P,Tc+20,Z,angle);
+        ctx.strokeStyle=`rgba(255,165,0,${0.08+Math.sin(state.t*0.003)*0.04})`;
+        ctx.lineWidth=3;
+        ctx.beginPath();
+        ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y);
+        ctx.stroke();
+      }
+    }
+    
+    // Hydride ghost
+    if(P>80){
+      const ga=Math.min(1,(P-80)/40);
+      const hp=project(P,h3sTc,0,angle);
+      ctx.save();
+      ctx.shadowColor='#FFD700';
+      ctx.shadowBlur=20;
+      ctx.beginPath();
+      ctx.arc(hp.x,hp.y,10+5*Math.sin(state.t*0.004),0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,215,0,${ga*0.3+0.1})`;
+      ctx.strokeStyle=`rgba(255,215,0,${ga})`;
+      ctx.lineWidth=2;
+      ctx.fill(); ctx.stroke();
+      if(P>120){
+        ctx.font='bold 9px JetBrains Mono';
+        ctx.fillStyle=`rgba(255,215,0,${ga})`;
+        ctx.textAlign='left';
+        ctx.fillText(`H₃S: ${h3sTc.toFixed(0)}K`,hp.x+14,hp.y);
+      }
+      ctx.restore();
+    }
+    
+    document.getElementById('info-panel').classList.remove('visible');
+  } else {
+    if(sc!==3) document.getElementById('pressure-panel').classList.remove('visible');
+  }
+  
+  // ─── SCENE 4: Crystal structure zoom ───
+  if(sc===4){
+    const cx=W*0.5, cy=H*0.47;
+    const radius=Math.min(W,H)*0.18;
+    crystalRot+=0.008;
+    const showIronP=sP>0.6;
+    currentCrystal=showIronP?'ironpnic':'chevrel';
+    const fade=showIronP?Math.min(1,(sP-0.6)/0.15):Math.min(1,sP/0.15);
+    
+    // Blur background
+    ctx.fillStyle='rgba(13,17,23,0.7)';
+    ctx.fillRect(0,0,W,H);
+    
+    drawCandidates(0.15,0);
+    
+    // Highlight selected candidate
+    if(state._pnts){
+      const idx=CANDIDATES.findIndex(c=>c.fam===(showIronP?'ironpnic':'chevrel')&&c.comp.includes(showIronP?'La':'Cu₂.₀'));
+      if(idx>=0 && state._pnts[idx]){
+        // already drawn
+      }
+    }
+    
+    drawCrystal(cx,cy,radius,CRYSTAL_DATA[currentCrystal],crystalRot,fade);
+    
+    if(!showIronP && sP>0.5 && sP<0.62){
+      ctx.fillStyle='rgba(13,17,23,0.6)';
+      ctx.fillRect(0,0,W,H);
+    }
+    document.getElementById('info-panel').classList.remove('visible');
+  }
+  
+  // ─── SCENE 5: Final overview ───
+  if(sc===5){
+    drawCandidates(1,0);
+    const fa=Math.min(1,sP*3);
+    // Title
+    ctx.fillStyle=`rgba(0,212,255,${fa})`;
+    ctx.font='bold 18px Orbitron';
+    ctx.textAlign='center';
+    ctx.fillText('Opensens Superconductor Discovery', W/2, H*0.12);
+    ctx.font='12px Orbitron';
+    ctx.fillStyle=`rgba(0,212,255,${fa*0.7})`;
+    ctx.fillText('50 Novel Crystal Structures', W/2, H*0.12+28);
+    
+    // Stats badge
+    if(fa>0.4){
+      const ba=Math.min(1,(fa-0.4)*2.5);
+      ctx.fillStyle=`rgba(76,175,80,${ba*0.12})`;
+      ctx.strokeStyle=`rgba(76,175,80,${ba*0.5})`;
+      ctx.lineWidth=1;
+      const bw=500, bh=44;
+      const bx=W/2-bw/2, by=H*0.12+44;
+      ctx.fillRect(bx,by,bw,bh);
+      ctx.strokeRect(bx,by,bw,bh);
+      ctx.font='10px JetBrains Mono';
+      ctx.fillStyle=`rgba(76,175,80,${ba})`;
+      ctx.textAlign='center';
+      ctx.fillText('5 families · 4 crystal systems · Tc range: 18.9–60.6 K · Feasibility: 0.57–0.92', W/2, by+18);
+      ctx.font='9px JetBrains Mono';
+      ctx.fillStyle=`rgba(76,175,80,${ba*0.7})`;
+      ctx.fillText('Discovered in 11 iterations · 1,160 novel candidates · 26,400 synthetic structures', W/2, by+34);
+    }
+    
+    // Family legend
+    if(fa>0.6){
+      const la=Math.min(1,(fa-0.6)*3);
+      Object.entries(FAMILIES).slice(0,5).forEach(([key,fam],i)=>{
+        const lx=W*0.15+i*W*0.16;
+        const ly=H*0.85;
+        ctx.fillStyle=fam.color;
+        ctx.beginPath();
+        ctx.arc(lx,ly,6,0,Math.PI*2);
+        ctx.fill();
+        ctx.font='9px JetBrains Mono';
+        ctx.fillStyle=`rgba(201,214,227,${la})`;
+        ctx.textAlign='center';
+        ctx.fillText(fam.label,lx,ly+16);
+      });
+    }
+    document.getElementById('info-panel').classList.remove('visible');
+  }
+  
+  // Scene label
+  const sceneNames=['Empty Landscape','Pressure-Tc Curves','Candidates Materialize','Pressure Sweep','Crystal Zoom','Final Overview'];
+  document.getElementById('scene-label').textContent=`Scene ${sc+1} · ${sceneNames[sc]}`;
+  
+  raf=requestAnimationFrame(render);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INTERACTION
+// ═══════════════════════════════════════════════════════════════
+canvas.addEventListener('mousemove',e=>{
+  const rect=canvas.getBoundingClientRect();
+  const mx=(e.clientX-rect.left)*(W/rect.width);
+  const my=(e.clientY-rect.top)*(H/rect.height);
+  if(!state._pnts){return;}
+  let closest=null,minD=Infinity;
+  state._pnts.forEach(({c,p,idx})=>{
+    const d=Math.hypot(p.x-mx,p.y-my);
+    if(d<20&&d<minD){minD=d;closest=idx;}
+  });
+  state.hovered=closest;
+  if(closest!==null){
+    const c=CANDIDATES[closest];
+    document.getElementById('info-comp').textContent=c.comp;
+    document.getElementById('info-tc').textContent=c.tc.toFixed(2)+' K';
+    document.getElementById('info-fam').textContent=FAMILIES[c.fam]?.label||c.fam;
+    document.getElementById('info-sys').textContent=c.sys.charAt(0).toUpperCase()+c.sys.slice(1);
+    document.getElementById('info-sg').textContent=c.sg;
+    document.getElementById('info-feas').textContent=c.feas.toFixed(3);
+    document.getElementById('info-lam').textContent=c.lam.toFixed(3);
+    document.getElementById('info-panel').classList.add('visible');
+    canvas.style.cursor='pointer';
+  } else {
+    document.getElementById('info-panel').classList.remove('visible');
+    canvas.style.cursor='default';
+  }
+});
+
+let dragging=false, lastMX=0;
+canvas.addEventListener('mousedown',e=>{dragging=true;lastMX=e.clientX;});
+canvas.addEventListener('mouseup',()=>{dragging=false;});
+canvas.addEventListener('mousemove',e=>{
+  if(dragging){
+    state.camOrbit+=(e.clientX-lastMX)*0.005;
+    lastMX=e.clientX;
+  }
+});
+
+function togglePlay(){
+  state.playing=!state.playing;
+  document.getElementById('play-btn').textContent=state.playing?'⏸ Pause':'▶ Play';
+}
+function resetAnim(){
+  state.t=0;state.scene=0;state.sceneT=0;state.pressure=0;state.camOrbit=0;
+  state.playing=true;
+  document.getElementById('play-btn').textContent='⏸ Pause';
+  lastTs=null;
+}
+function prevScene(){state.scene=Math.max(0,state.scene-1);state.sceneT=0;}
+function nextScene(){state.scene=Math.min(5,state.scene+1);state.sceneT=0;}
+function setPressure(v){
+  state.pressure=Number(v);
+  state.manualPressure=true;
+  document.getElementById('pressure-val').textContent=Number(v).toFixed(0)+' GPa';
+  if(state.scene!==3){state.scene=3;state.sceneT=0;}
+}
+function cycleColorMode(){
+  state.colorMode=(state.colorMode+1)%3;
+  const labels=['Color: Family','Color: Tc','Color: Feasibility'];
+  document.getElementById('color-btn').textContent=labels[state.colorMode];
+}
+function toggleFam(el){
+  const fam=el.dataset.fam;
+  state.families[fam]=!state.families[fam];
+  el.classList.toggle('off',!state.families[fam]);
+}
+
+// Start
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

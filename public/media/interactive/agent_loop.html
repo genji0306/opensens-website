@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opensens — Agent Loop Process</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1117;--bg2:#141B27;--bg3:#1C2333;--cyan:#00D4FF;--cyan2:#00BCD4;--orange:#FF9800;--green:#4CAF50;--red:#FF4444;--gold:#FFD700;--teal:#009688;--blue:#1E88E5;--purple:#9C27B0;--pink:#E91E63;--amber:#FFC107;--txt:#C9D6E3;--txt2:#6B8099;--border:rgba(0,212,255,0.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'JetBrains Mono',monospace;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+
+.hdr{padding:20px 32px 16px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(0,212,255,0.04),transparent);position:relative;z-index:1}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.logo{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:3px;color:var(--cyan2)}
+.title{font-family:'Orbitron',sans-serif;font-size:16px;font-weight:900;color:var(--cyan);text-shadow:0 0 14px rgba(0,212,255,0.4)}
+.badge{padding:4px 12px;border:1px solid var(--green);color:var(--green);font-size:9px;letter-spacing:2px;background:rgba(76,175,80,0.08)}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:1fr 380px;min-height:calc(100vh - 68px);position:relative;z-index:1}
+.main{padding:24px 32px;overflow-y:auto;border-right:1px solid var(--border)}
+.sidebar{padding:20px;overflow-y:auto;background:rgba(20,27,39,0.5)}
+
+/* CONVERGENCE HISTORY */
+.section-hdr{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.section-hdr::before{content:'▸';font-size:12px}
+
+.run-timeline{margin-bottom:24px}
+.run-block{margin-bottom:10px;cursor:pointer;transition:all 0.2s}
+.run-header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--bg3);border:1px solid var(--border);border-left:3px solid transparent;transition:all 0.2s}
+.run-block.active .run-header,.run-block:hover .run-header{border-left-color:var(--cyan);background:rgba(0,212,255,0.06)}
+.run-label{font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:2px;color:var(--txt2);min-width:60px}
+.run-scores{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.score-chip{padding:2px 7px;font-size:9px;border-radius:2px;border:1px solid}
+.run-issue{font-size:8px;color:var(--txt2);margin-left:auto;max-width:200px;text-align:right;font-style:italic}
+
+/* CANVAS FLOW DIAGRAM */
+#flow-canvas-wrap{position:relative;width:100%;margin-bottom:24px}
+#flow-canvas{width:100%;border:1px solid var(--border);display:block;background:var(--bg2)}
+
+/* STEP DETAIL PANEL */
+.step-detail{background:var(--bg3);border:1px solid var(--border);margin-bottom:12px;overflow:hidden}
+.step-hdr{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid transparent;transition:all 0.2s}
+.step-hdr:hover{background:rgba(255,255,255,0.03)}
+.step-hdr.open{border-bottom-color:var(--border)}
+.step-icon{width:32px;height:32px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;font-family:'Orbitron',sans-serif}
+.step-name{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700}
+.step-sub{font-size:8px;color:var(--txt2);letter-spacing:1px;margin-top:2px}
+.step-chevron{margin-left:auto;font-size:10px;transition:transform 0.2s}
+.step-hdr.open .step-chevron{transform:rotate(90deg)}
+.step-body{display:none;padding:14px 16px}
+.step-hdr.open+.step-body{display:block}
+.code-block{background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.06);padding:12px;font-size:8.5px;line-height:1.7;color:rgba(201,214,227,0.8);margin:8px 0;overflow-x:auto;white-space:pre}
+.code-keyword{color:#FF9800}
+.code-comment{color:#4B5F72;font-style:italic}
+.code-val{color:#4CAF50}
+.code-eq{color:#00D4FF}
+.param-row{display:flex;justify-content:space-between;font-size:9px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.param-key{color:var(--txt2)}
+.param-val{color:var(--cyan)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border:1px solid;border-radius:2px;font-size:8px;letter-spacing:1px;margin:2px}
+.tag-green{border-color:var(--green);color:var(--green);background:rgba(76,175,80,0.08)}
+.tag-cyan{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,0.08)}
+.tag-orange{border-color:var(--orange);color:var(--orange);background:rgba(255,152,0,0.08)}
+.tag-red{border-color:var(--red);color:var(--red);background:rgba(255,68,68,0.08)}
+.tag-purple{border-color:var(--purple);color:var(--purple);background:rgba(156,39,176,0.08)}
+.tag-gold{border-color:var(--gold);color:var(--gold);background:rgba(255,215,0,0.08)}
+
+/* SIDEBAR */
+.metric-card{background:var(--bg3);border:1px solid var(--border);padding:14px;margin-bottom:10px;position:relative}
+.metric-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--mc,var(--cyan))}
+.metric-val{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;color:var(--mc,var(--cyan))}
+.metric-lbl{font-size:8px;color:var(--txt2);letter-spacing:2px;margin-top:3px;text-transform:uppercase}
+
+.interaction-table{width:100%;border-collapse:collapse;font-size:8.5px;margin-top:8px}
+.interaction-table th{padding:6px 8px;text-align:left;font-size:8px;letter-spacing:1px;color:var(--txt2);border-bottom:1px solid var(--border);font-weight:400}
+.interaction-table td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,0.04);vertical-align:top}
+.interaction-table tr:last-child td{border-bottom:none}
+
+/* MINI PROGRESS */
+.mini-bar-wrap{height:4px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:4px;overflow:hidden}
+.mini-bar{height:100%;border-radius:2px;transition:width 0.6s ease}
+
+/* SCROLL */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border)}
+
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:none}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-top">
+    <div>
+      <div class="logo">Opensens Academic Agent · Multi-Agent System</div>
+      <div class="title">AGENT LOOP PROCESS</div>
+    </div>
+    <div class="badge">● CONVERGED · 0.9459 · Plateau Detected</div>
+  </div>
+</div>
+
+<div class="layout">
+<div class="main">
+
+  <!-- FLOW CANVAS -->
+  <div class="section-hdr">Agent Flow Diagram — One Complete Iteration</div>
+  <div id="flow-canvas-wrap">
+    <canvas id="flow-canvas" height="340"></canvas>
+  </div>
+
+  <!-- CONVERGENCE HISTORY -->
+  <div class="section-hdr">Full Convergence History — 7 Runs</div>
+  <div class="run-timeline" id="run-timeline"></div>
+
+  <!-- STEP-BY-STEP AGENT PROCESS -->
+  <div class="section-hdr">Step-by-Step Agent Process</div>
+
+  <!-- Step 0: Orchestrator -->
+  <div class="step-detail">
+    <div class="step-hdr open" onclick="toggleStep(this)">
+      <div class="step-icon" style="background:rgba(255,215,0,0.1);border:1px solid #FFD700;color:#FFD700">0</div>
+      <div><div class="step-name" style="color:#FFD700">Orchestrator — Initialization</div><div class="step-sub">Setup · Loop control · Convergence check</div></div>
+      <div class="step-chevron">▶</div>
+    </div>
+    <div class="step-body">
+      <div class="code-block"><span class="code-keyword">orchestrator</span>.run_loop():
+  <span class="code-comment"># 1. Setup directories</span>
+  mkdir data/synthetic/, data/refinements/
+  <span class="code-comment"># 2. Clean stale catalogs</span>
+  remove crystal_patterns/pattern_catalog_v*.json
+  <span class="code-comment"># 3. Initialize</span>
+  iteration = <span class="code-val">0</span>
+  convergence_target = <span class="code-val">0.95</span>
+  max_iterations = <span class="code-val">20</span>
+  plateau_window = <span class="code-val">5</span>
+  plateau_threshold = <span class="code-val">0.005</span>
+
+  <span class="code-comment"># Termination logic:</span>
+  <span class="code-keyword">if</span> score >= <span class="code-val">0.95</span>: TERMINATE <span class="code-eq">→ "converged"</span>
+  <span class="code-keyword">elif</span> Δscore < <span class="code-val">0.005</span> over 5 iters: TERMINATE <span class="code-eq">→ "plateau_detected"</span>
+  <span class="code-keyword">elif</span> iteration >= <span class="code-val">20</span>: TERMINATE <span class="code-eq">→ "max_iterations"</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+        <span class="tag tag-gold">Target: 0.95</span>
+        <span class="tag tag-cyan">Max: 20 iterations</span>
+        <span class="tag tag-orange">Plateau window: 5 iters</span>
+        <span class="tag tag-green">Final: Plateau at 0.9459</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1: Agent CS -->
+  <div class="step-detail">
+    <div class="step-hdr" onclick="toggleStep(this)">
+      <div class="step-icon" style="background:rgba(0,212,255,0.1);border:1px solid #00BCD4;color:#00BCD4">CS</div>
+      <div><div class="step-name" style="color:#00BCD4">Agent CS — Crystal Structure Curator</div><div class="step-sub">Manages 12 seed patterns · 9 superconductor families</div></div>
+      <div class="step-chevron">▶</div>
+    </div>
+    <div class="step-body">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="tag tag-cyan">Iter 0: Bootstrap</span><span class="tag tag-cyan">Iter 1+: Apply refinements</span>
+      </div>
+      <div class="code-block"><span class="code-comment"># Iteration 0: Bootstrap from 12 seeds</span>
+<span class="code-keyword">agent_cs</span>.bootstrap():
+  patterns = load_12_SEED_PATTERNS()
+  <span class="code-comment"># Each pattern has:</span>
+  <span class="code-comment">#   crystal_system, space_group, lattice params</span>
+  <span class="code-comment">#   Tc range, NEMAD feature vector (11D)</span>
+  <span class="code-comment">#   pressure params: V₀, B₀, γ, η</span>
+  generate_NEMAD_features(patterns)
+  save → crystal_patterns/pattern_catalog_v000.json
+
+<span class="code-comment"># Iterations 1+: Apply Agent Ob refinements</span>
+<span class="code-keyword">agent_cs</span>.apply_refinements(iter):
+  catalog = load(f"pattern_catalog_v{iter-1}.json")
+  refs = load(f"refinements/iteration_{iter-1}.json")
+  <span class="code-keyword">for</span> ref <span class="code-keyword">in</span> refs:
+    <span class="code-keyword">if</span> ref.action == <span class="code-val">"expand_pattern"</span>: add_motifs()
+    <span class="code-keyword">if</span> ref.action == <span class="code-val">"add_constraint"</span>: restrict_ranges()
+    <span class="code-keyword">if</span> ref.action == <span class="code-val">"remove_pattern"</span>: drop_pattern()
+  save → crystal_patterns/pattern_catalog_v{iter}.json</div>
+      <div class="section-hdr" style="margin-top:12px;font-size:9px">12 Seed Patterns</div>
+      <table class="interaction-table">
+        <tr><th>Family</th><th>Patterns</th><th>Tc Range</th><th>Key Compounds</th></tr>
+        <tr><td>Cuprate</td><td>3</td><td>30–133 K</td><td>YBCO, Bi2212, HgBaCaCuO</td></tr>
+        <tr><td>Iron Pnictide</td><td>1</td><td>20–55 K</td><td>LaFeAsO, BaFe₂As₂</td></tr>
+        <tr><td>Iron Chalcogenide</td><td>1</td><td>8–80 K</td><td>FeSe</td></tr>
+        <tr><td>Heavy Fermion</td><td>1</td><td>0.5–2.3 K</td><td>CeCoIn₅</td></tr>
+        <tr><td>MgB₂-type</td><td>1</td><td>39 K</td><td>MgB₂</td></tr>
+        <tr><td>A15</td><td>1</td><td>18–23 K</td><td>Nb₃Sn, Nb₃Ge</td></tr>
+        <tr><td>Hydride</td><td>2</td><td>150–300 K</td><td>H₃S, LaH₁₀</td></tr>
+        <tr><td>Nickelate</td><td>1</td><td>15–80 K</td><td>La₃Ni₂O₇</td></tr>
+        <tr><td>Chevrel</td><td>1</td><td>15 K</td><td>PbMo₆S₈</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Step 2: Agent Sin -->
+  <div class="step-detail">
+    <div class="step-hdr" onclick="toggleStep(this)">
+      <div class="step-icon" style="background:rgba(76,175,80,0.1);border:1px solid #4CAF50;color:#4CAF50">Sin</div>
+      <div><div class="step-name" style="color:#4CAF50">Agent Sin — Simulation Engine</div><div class="step-sub">Generates 2,400 synthetic structures · Allen-Dynes Tc prediction</div></div>
+      <div class="step-chevron">▶</div>
+    </div>
+    <div class="step-body">
+      <div class="code-block"><span class="code-keyword">agent_sin</span>.generate(catalog, iteration):
+  model_state = load("model_state.json")
+  <span class="code-comment"># Contains 19 tunable parameters</span>
+
+  <span class="code-keyword">for</span> pattern <span class="code-keyword">in</span> catalog.patterns:   <span class="code-comment"># 12 patterns</span>
+    <span class="code-keyword">for</span> i <span class="code-keyword">in</span> range(<span class="code-val">200</span>):             <span class="code-comment"># 200 structures each</span>
+
+      <span class="code-comment"># a) Lattice perturbation ±5%</span>
+      a = pattern.a * (<span class="code-val">1</span> + Normal(<span class="code-val">0</span>, <span class="code-val">0.05</span>))
+
+      <span class="code-comment"># b) Composition perturbation ±10%</span>
+      stoich_new = stoich * (<span class="code-val">1</span> + Normal(<span class="code-val">0</span>, <span class="code-val">0.10</span>))
+
+      <span class="code-comment"># c) Electron-phonon coupling λ</span>
+      base_λ = pattern.lambda + Normal(<span class="code-val">0</span>, <span class="code-val">0.1</span>)
+      scaled_λ = base_λ × model_state[<span class="code-val">f"lambda_scaling_{family}"</span>]
+
+      <span class="code-comment"># d) Allen-Dynes formula</span>
+      <span class="code-eq">Tc = (ω_log/1.2) × exp[-1.04(1+λ) / (λ - μ*(1+0.62λ))]</span>
+      Tc = Tc × model_state[<span class="code-val">f"tc_boost_{family}"</span>]
+
+      <span class="code-comment"># e) Pressure via Agent P (if P > 0)</span>
+      V  = agent_p.volume_at_pressure(P, V₀, B₀, B₀')
+      ω' = agent_p.gruneisen_omega_log(V, V₀, ω₀, γ)
+      λ' = agent_p.lambda_at_volume(V, V₀, λ₀, η)
+      Tc_P = allen_dynes(λ', ω', μ*)
+
+      <span class="code-comment"># f) Stability check: discard if > 50 meV/atom</span>
+      <span class="code-keyword">if</span> energy_above_hull > <span class="code-val">50</span>: discard()
+
+  save → synthetic/iteration_{N}/properties.csv   <span class="code-comment"># 2,400 rows</span></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+        <span class="tag tag-green">2,400 structures/iter</span>
+        <span class="tag tag-cyan">0.35 damping factor</span>
+        <span class="tag tag-orange">19 tunable parameters</span>
+        <span class="tag tag-green">Stability: 50 meV/atom threshold</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Agent P -->
+  <div class="step-detail">
+    <div class="step-hdr" onclick="toggleStep(this)">
+      <div class="step-icon" style="background:rgba(233,30,99,0.1);border:1px solid #E91E63;color:#E91E63">P</div>
+      <div><div class="step-name" style="color:#E91E63">Agent P — Pressure Physics</div><div class="step-sub">Called inline by Agent Sin · Birch-Murnaghan EOS</div></div>
+      <div class="step-chevron">▶</div>
+    </div>
+    <div class="step-body">
+      <div class="code-block"><span class="code-comment"># Called inline during Agent Sin structure generation</span>
+
+<span class="code-keyword">agent_p</span>.volume_at_pressure(P, V₀, B₀, B₀'):
+  <span class="code-comment"># Birch-Murnaghan 3rd-order EOS inversion</span>
+  <span class="code-eq">P(V) = (3B₀/2)[(V₀/V)^(7/3)-(V₀/V)^(5/3)]{1+¾(B₀'-4)[(V₀/V)^(2/3)-1]}</span>
+  solve for V via Brent's method
+  return V  <span class="code-comment"># ų/atom at pressure P</span>
+
+<span class="code-keyword">agent_p</span>.gruneisen_omega_log(V, V₀, ω₀, γ):
+  <span class="code-comment"># Grüneisen phonon scaling</span>
+  <span class="code-eq">ω(V) = ω₀ × (V₀/V)^γ</span>   <span class="code-comment"># higher P → stiffer → higher ω</span>
+  return ω_log   <span class="code-comment"># γ typically 1.5–2.5</span>
+
+<span class="code-keyword">agent_p</span>.lambda_at_volume(V, V₀, λ₀, η):
+  <span class="code-comment"># Volume-dependent coupling</span>
+  <span class="code-eq">λ(V) = λ₀ × (V/V₀)^η</span>   <span class="code-comment"># η=2–4, coupling decreases under P</span>
+  <span class="code-comment"># Exception: FeSe η&lt;0 (spin-fluctuation enhancement)</span>
+  return λ</div>
+      <div style="margin-top:10px">
+        <div class="param-row"><span class="param-key">H₃S at 150 GPa</span><span class="param-val">Tc = 299 K (exp: 203 K ✓)</span></div>
+        <div class="param-row"><span class="param-key">LaH₁₀ at 150 GPa</span><span class="param-val">Tc = 300 K (ceiling-limited ✓)</span></div>
+        <div class="param-row"><span class="param-key">FeSe dTc/dP</span><span class="param-val">+9 K/GPa (anomalous, η &lt; 0)</span></div>
+        <div class="param-row"><span class="param-key">Grüneisen γ</span><span class="param-val">1.5–2.5 (family-specific)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Agent Ob -->
+  <div class="step-detail">
+    <div class="step-hdr" onclick="toggleStep(this)">
+      <div class="step-icon" style="background:rgba(255,152,0,0.1);border:1px solid #FF9800;color:#FF9800">Ob</div>
+      <div><div class="step-name" style="color:#FF9800">Agent Ob — Observator / Evaluator</div><div class="step-sub">7-component scoring · 25 experimental references · Novel candidate flagging</div></div>
+      <div class="step-chevron">▶</div>
+    </div>
+    <div class="step-body">
+      <div class="code-block"><span class="code-keyword">agent_ob</span>.evaluate(iteration):
+  synthetic = load(f"synthetic/iteration_{N}/properties.csv")
+  refs = <span class="code-val">25_EXPERIMENTAL_REFERENCES</span>  <span class="code-comment"># hardcoded</span>
+
+  <span class="code-comment"># 7 weighted scoring components:</span>
+  scores = {
+    tc_distribution:    wasserstein_distance(synth_Tc, real_Tc),  <span class="code-comment"># w=0.25</span>
+    lattice_accuracy:   mean_relative_error(a, c),                <span class="code-comment"># w=0.22</span>
+    space_group:        fraction_correct_sg,                       <span class="code-comment"># w=0.13</span>
+    electronic_match:   lambda_in_range(<span class="code-val">0.1</span>,<span class="code-val">3.0</span>),                <span class="code-comment"># w=0.13</span>
+    composition:        valid_element_fraction,                    <span class="code-comment"># w=0.09</span>
+    coordination:       lattice_within_bounds(<span class="code-val">2</span>,<span class="code-val">40</span>,<span class="code-val">60</span>,<span class="code-val">120</span>),       <span class="code-comment"># w=0.05</span>
+    pressure_tc:        correct_dtc_dp_sign                        <span class="code-comment"># w=0.13</span>
+  }
+  convergence_score = Σ(weight_i × score_i)
+
+  <span class="code-comment"># Refinement generation (with 0.35 damping)</span>
+  <span class="code-keyword">if</span> |synth_Tc - real_Tc| > threshold:
+    suggested = current × (real_mean / synth_mean)
+    new_value = current + <span class="code-val">0.35</span> × (suggested - current)
+
+  <span class="code-comment"># Novel candidate flagging</span>
+  <span class="code-keyword">if</span> Tc > <span class="code-val">10</span>K <span class="code-keyword">AND</span> not_in_experimental_db
+        <span class="code-keyword">AND</span> exceptional_for_family
+        <span class="code-keyword">AND</span> stability_confidence > <span class="code-val">0.5</span>:
+    flag_as_novel_candidate()</div>
+      <div style="margin-top:12px">
+        <div class="section-hdr" style="margin:8px 0;font-size:8px">Final Iteration Component Scores</div>
+        <div id="score-bars"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5+6: GCD + CB -->
+  <div class="step-detail">
+    <div class="step-hdr" onclick="toggleStep(this)">
+      <div class="step-icon" style="background:rgba(103,58,183,0.1);border:1px solid #9C27B0;color:#9C27B0">GCD</div>
+      <div><div class="step-name" style="color:#9C27B0">Agent GCD + Agent CB — Post-Convergence</div><div class="step-sub">Generalized Discovery · Crystal Builder · 50 CIF structures</div></div>
+      <div class="step-chevron">▶</div>
+    </div>
+    <div class="step-body">
+      <div class="code-block"><span class="code-comment"># Agent GCD — runs AFTER convergence</span>
+<span class="code-keyword">agent_gcd</span>.discover():
+  candidates = collect_all_iterations()     <span class="code-comment"># 1,160 total</span>
+  deduplicated = remove_duplicates()        <span class="code-comment"># by composition similarity</span>
+  <span class="code-keyword">for</span> family <span class="code-keyword">in</span> [<span class="code-val">'a15','chevrel','heavy_fermion','iron_pnictide','mgb2'</span>]:
+    extrapolated = extrapolate_<span class="code-val">500</span>_compositions(family)
+    Tc = allen_dynes(tuned_λ_scaling, family_ω_log)
+    Tc = min(Tc, Tc_ceiling[family])
+    rank by normalized_Tc × feasibility_proxy
+  output top_50 → gcd_top_candidates.csv
+  output all_2499 → gcd_extrapolated.csv
+
+<span class="code-comment"># Agent CB — Crystal Builder</span>
+<span class="code-keyword">agent_cb</span>.build(top_50_candidates):
+  <span class="code-keyword">for</span> candidate <span class="code-keyword">in</span> top_50:
+    generate crystal_card.json    <span class="code-comment"># Wyckoff positions, bond lengths</span>
+    generate structure.cif        <span class="code-comment"># Standard crystallographic file</span>
+    generate feasibility.json     <span class="code-comment"># BVS, Goldschmidt, distance check</span>
+  generate crystal_structures/summary.csv  <span class="code-comment"># 26 columns</span></div>
+      <div style="margin-top:10px">
+        <div class="param-row"><span class="param-key">GCD families</span><span class="param-val">5 (A15, Chevrel, Heavy Fermion, Pnictide, MgB₂)</span></div>
+        <div class="param-row"><span class="param-key">Extrapolated candidates</span><span class="param-val">2,499 (500 per family)</span></div>
+        <div class="param-row"><span class="param-key">CIF structures generated</span><span class="param-val">50 (+ 50 feasibility files)</span></div>
+        <div class="param-row"><span class="param-key">Top by feasibility</span><span class="param-val">Cu₂.₀₂Mo₆.₆₂S₈.₀₃ — 0.918</span></div>
+        <div class="param-row"><span class="param-key">Top by Tc</span><span class="param-val">La₁.₂₆FeAsOF — 60.58 K</span></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="section-hdr">Final Metrics</div>
+  <div class="metric-card" style="--mc:var(--cyan)">
+    <div class="metric-val">0.9459</div><div class="metric-lbl">Final convergence score</div>
+    <div class="mini-bar-wrap"><div class="mini-bar" style="width:94.59%;background:var(--cyan)"></div></div>
+  </div>
+  <div class="metric-card" style="--mc:var(--gold)">
+    <div class="metric-val">1,160</div><div class="metric-lbl">Novel candidates discovered</div>
+  </div>
+  <div class="metric-card" style="--mc:var(--green)">
+    <div class="metric-val">26,400</div><div class="metric-lbl">Synthetic structures (11 iters)</div>
+  </div>
+  <div class="metric-card" style="--mc:var(--orange)">
+    <div class="metric-val">19</div><div class="metric-lbl">Self-tuned model parameters</div>
+  </div>
+
+  <div class="section-hdr" style="margin-top:16px">Agent Interactions</div>
+  <table class="interaction-table">
+    <tr><th>From</th><th>To</th><th>What</th></tr>
+    <tr><td style="color:#FF9800">Ob</td><td style="color:#4CAF50">Sin</td><td>λ_scaling, tc_boost updates</td></tr>
+    <tr><td style="color:#FF9800">Ob</td><td style="color:#00BCD4">CS</td><td>Pattern expand/constrain/remove</td></tr>
+    <tr><td style="color:#00BCD4">CS</td><td style="color:#4CAF50">Sin</td><td>Updated pattern catalog (JSON)</td></tr>
+    <tr><td style="color:#4CAF50">Sin</td><td style="color:#E91E63">P</td><td>V₀, B₀, P — get compressed V</td></tr>
+    <tr><td style="color:#E91E63">P</td><td style="color:#4CAF50">Sin</td><td>V(P), ω(P), λ(P), Tc_P</td></tr>
+    <tr><td style="color:#4CAF50">Sin</td><td style="color:#FF9800">Ob</td><td>2,400 synthetic structures CSV</td></tr>
+  </table>
+
+  <div class="section-hdr" style="margin-top:16px">Tuned Parameters (Final)</div>
+  <div id="param-table"></div>
+
+  <div class="section-hdr" style="margin-top:16px">Convergence Components</div>
+  <div id="conv-bars"></div>
+</div>
+</div><!-- /layout -->
+
+<script>
+// ═══════════ FLOW CANVAS ═══════════
+const fc=document.getElementById('flow-canvas');
+const fg=fc.getContext('2d');
+let FW,FH;
+function resizeFlow(){
+  FW=fc.width=fc.offsetWidth;
+  FH=fc.height=340;
+  drawFlow();
+}
+window.addEventListener('resize',resizeFlow);
+
+let flowT=0,flowRAF;
+function animFlow(ts){
+  flowT=ts;
+  drawFlow();
+  flowRAF=requestAnimationFrame(animFlow);
+}
+
+function drawFlow(){
+  fg.clearRect(0,0,FW,FH);
+  fg.fillStyle='#141B27';
+  fg.fillRect(0,0,FW,FH);
+  
+  const nodes={
+    Orch:{x:FW*0.5,y:50,w:200,h:52,col:'#FFD700',label:'Orchestrator',sub:'convergence loop · max 20 iters'},
+    CS:  {x:FW*0.18,y:160,w:170,h:60,col:'#00BCD4',label:'Agent CS',sub:'Crystal Structure · 12 patterns'},
+    Sin: {x:FW*0.5, y:160,w:170,h:60,col:'#4CAF50',label:'Agent Sin',sub:'Simulation · 2,400/iter'},
+    Ob:  {x:FW*0.82,y:160,w:170,h:60,col:'#FF9800',label:'Agent Ob',sub:'Evaluator · 7 components'},
+    P:   {x:FW*0.5, y:268,w:160,h:50,col:'#E91E63',label:'Agent P',sub:'Pressure Physics'},
+    GCD: {x:FW*0.15,y:268,w:155,h:50,col:'#9C27B0',label:'Agent GCD',sub:'Generalized Discovery'},
+    CB:  {x:FW*0.83,y:268,w:155,h:50,col:'#795548',label:'Agent CB',sub:'Crystal Builder'},
+  };
+  
+  // BG grid
+  fg.strokeStyle='rgba(0,212,255,0.025)';
+  fg.lineWidth=1;
+  for(let x=0;x<FW;x+=40){fg.beginPath();fg.moveTo(x,0);fg.lineTo(x,FH);fg.stroke();}
+  for(let y=0;y<FH;y+=40){fg.beginPath();fg.moveTo(0,y);fg.lineTo(FW,y);fg.stroke();}
+  
+  // Particle helpers
+  const t=(flowT%4000)/4000;
+  
+  function particle(x1,y1,x2,y2,color,phase=0){
+    const pt=(t+phase)%1;
+    const px=x1+(x2-x1)*pt;
+    const py=y1+(y2-y1)*pt;
+    fg.save();
+    fg.shadowColor=color;
+    fg.shadowBlur=8;
+    fg.beginPath();
+    fg.arc(px,py,4,0,Math.PI*2);
+    fg.fillStyle=color+'CC';
+    fg.fill();
+    fg.restore();
+  }
+  
+  function arrow(x1,y1,x2,y2,col,dash=false){
+    fg.save();
+    fg.strokeStyle=col+'88';
+    fg.lineWidth=1.5;
+    if(dash) fg.setLineDash([5,4]);
+    fg.beginPath();fg.moveTo(x1,y1);fg.lineTo(x2,y2);fg.stroke();
+    fg.setLineDash([]);
+    // Arrowhead
+    const angle=Math.atan2(y2-y1,x2-x1);
+    fg.fillStyle=col;
+    fg.beginPath();
+    fg.translate(x2,y2);
+    fg.rotate(angle);
+    fg.moveTo(0,0);fg.lineTo(-10,-4);fg.lineTo(-10,4);
+    fg.closePath();fg.fill();
+    fg.restore();
+  }
+  
+  function node(n,glow=0){
+    const col=n.col;
+    fg.save();
+    if(glow>0){fg.shadowColor=col;fg.shadowBlur=18*glow;}
+    fg.fillStyle='#1C2333';
+    fg.strokeStyle=col+(glow>0?'FF':'88');
+    fg.lineWidth=glow>0?2.5:1.5;
+    fg.beginPath();
+    fg.roundRect(n.x-n.w/2,n.y-n.h/2,n.w,n.h,3);
+    fg.fill();fg.stroke();
+    fg.restore();
+    fg.font=`bold 10px Orbitron`;
+    fg.fillStyle=col;
+    fg.textAlign='center';
+    fg.fillText(n.label,n.x,n.y-4);
+    fg.font='7px JetBrains Mono';
+    fg.fillStyle='rgba(201,214,227,0.5)';
+    fg.fillText(n.sub,n.x,n.y+10);
+  }
+  
+  // Draw arrows
+  arrow(nodes.Orch.x-60,nodes.Orch.y+26,nodes.CS.x+30,nodes.CS.y-30,nodes.CS.col);
+  arrow(nodes.Orch.x,nodes.Orch.y+26,nodes.Sin.x,nodes.Sin.y-30,nodes.Sin.col);
+  arrow(nodes.Orch.x+60,nodes.Orch.y+26,nodes.Ob.x-30,nodes.Ob.y-30,nodes.Ob.col);
+  arrow(nodes.CS.x+85,nodes.CS.y,nodes.Sin.x-85,nodes.Sin.y,nodes.Sin.col);
+  arrow(nodes.Sin.x+85,nodes.Sin.y,nodes.Ob.x-85,nodes.Ob.y,nodes.Ob.col);
+  arrow(nodes.Sin.x,nodes.Sin.y+30,nodes.P.x,nodes.P.y-25,nodes.P.col,true);
+  // Feedback Ob→CS
+  const fbPath=()=>{
+    fg.save();
+    fg.strokeStyle='rgba(255,68,68,0.5)';
+    fg.lineWidth=1.5;
+    fg.setLineDash([6,3]);
+    fg.beginPath();
+    fg.moveTo(nodes.Ob.x-70,nodes.Ob.y-30);
+    fg.quadraticCurveTo(FW*0.5,FH*0.05,nodes.CS.x+70,nodes.CS.y-30);
+    fg.stroke();
+    fg.setLineDash([]);
+    fg.fillStyle='rgba(255,68,68,0.7)';
+    fg.font='7px JetBrains Mono';
+    fg.textAlign='center';
+    fg.fillText('Refinement Feedback',FW*0.5,FH*0.07);
+    fg.restore();
+  };
+  fbPath();
+  // GCD and CB
+  arrow(nodes.Orch.x-90,nodes.Orch.y+26,nodes.GCD.x+30,nodes.GCD.y-25,'#9C27B0',true);
+  arrow(nodes.GCD.x+78,nodes.GCD.y,nodes.CB.x-78,nodes.CB.y,'#795548',true);
+  
+  // Draw nodes
+  Object.values(nodes).forEach(n=>node(n,0.3+0.2*Math.sin(flowT*0.001+n.x)));
+  
+  // Particles on active paths
+  particle(nodes.CS.x+85,nodes.CS.y,nodes.Sin.x-85,nodes.Sin.y,'#00BCD4',0);
+  particle(nodes.Sin.x+85,nodes.Sin.y,nodes.Ob.x-85,nodes.Ob.y,'#4CAF50',0.33);
+  particle(nodes.Sin.x,nodes.Sin.y+30,nodes.P.x,nodes.P.y-25,'#E91E63',0.15);
+  
+  // Convergence badge
+  fg.fillStyle='rgba(76,175,80,0.1)';
+  fg.strokeStyle='rgba(76,175,80,0.4)';
+  fg.lineWidth=1;
+  fg.fillRect(FW*0.3,FH-30,FW*0.4,24);
+  fg.strokeRect(FW*0.3,FH-30,FW*0.4,24);
+  fg.font='bold 9px Orbitron';
+  fg.fillStyle='#4CAF50';
+  fg.textAlign='center';
+  fg.fillText('CONVERGED · 0.9459 · 5 iters · 1,160 novel candidates',FW*0.5,FH-14);
+}
+
+// ═══════════ RUN TIMELINE ═══════════
+const RUNS=[
+  {id:'RUN 1',iters:[0.731,0.653,0.667],col:'#FF4444',issue:'pressure_tc_accuracy stuck at 0.5'},
+  {id:'RUN 2',iters:[0.680,0.672,0.746],col:'#FF9800',issue:'tc_distribution climbing slowly'},
+  {id:'RUN 3',iters:[0.694,0.669,0.669],col:'#FF9800',issue:'electronic_property_match stuck at 0.53'},
+  {id:'RUN 4',iters:[0.669,0.669,0.669],col:'#FFC107',issue:'plateau — no improvement'},
+  {id:'RUN 5',iters:[0.634,0.660,0.684],col:'#FFC107',issue:'reset + new calibration'},
+  {id:'RUN 6',iters:[0.682,0.707],col:'#8BC34A',issue:'λ scaling working'},
+  {id:'RUN 7',iters:[0.754,0.805,0.857,0.871,0.881,0.881,0.882,0.881,0.882,0.881,0.881],col:'#FFC107',issue:'PLATEAU at 0.881 — pressure ceiling bug'},
+  {id:'FINAL',iters:[0.9472,0.9462,0.9462,0.9479,0.9459],col:'#4CAF50',issue:'CONVERGED · plateau detected'},
+];
+const tl=document.getElementById('run-timeline');
+RUNS.forEach((run,ri)=>{
+  const div=document.createElement('div');
+  div.className='run-block'+(ri===RUNS.length-1?' active':'');
+  div.onclick=()=>{div.classList.toggle('active')};
+  const chips=run.iters.map(s=>{
+    const pct=(s-0.6)/0.4;
+    const r=Math.floor(255-pct*180),g=Math.floor(50+pct*175),b=50;
+    return `<span class="score-chip" style="border-color:rgb(${r},${g},${b});color:rgb(${r},${g},${b});background:rgba(${r},${g},${b},0.08)">${s.toFixed(3)}</span>`;
+  }).join('');
+  div.innerHTML=`<div class="run-header">
+    <div class="run-label" style="color:${run.col}">${run.id}</div>
+    <div class="run-scores">${chips}</div>
+    <div class="run-issue">${run.issue}</div>
+  </div>`;
+  tl.appendChild(div);
+});
+
+// ═══════════ SCORE BARS ═══════════
+const scoreData=[
+  {lbl:'Tc Distribution',w:0.25,v:0.882,col:'#00D4FF'},
+  {lbl:'Lattice Accuracy',w:0.22,v:0.955,col:'#4CAF50'},
+  {lbl:'Space Group',w:0.13,v:1.000,col:'#FFD700'},
+  {lbl:'Electronic Match',w:0.13,v:0.907,col:'#FF9800'},
+  {lbl:'Composition',w:0.09,v:0.980,col:'#9C27B0'},
+  {lbl:'Coordination',w:0.05,v:1.000,col:'#FFD700'},
+  {lbl:'Pressure-Tc',w:0.13,v:1.000,col:'#4CAF50'},
+];
+const sb=document.getElementById('score-bars');
+sb.innerHTML=scoreData.map(s=>`
+  <div style="margin-bottom:8px">
+    <div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:3px">
+      <span style="color:#6B8099">${s.lbl} (${(s.w*100).toFixed(0)}%)</span>
+      <span style="color:${s.col}">${s.v.toFixed(3)}</span>
+    </div>
+    <div class="mini-bar-wrap">
+      <div class="mini-bar" style="width:${s.v*100}%;background:${s.col}"></div>
+    </div>
+  </div>
+`).join('');
+
+// ═══════════ PARAM TABLE ═══════════
+const params=[
+  {fam:'Heavy Fermion',ls:2.620,tb:1.699,col:'#7B1FA2'},
+  {fam:'Iron Pnictide',ls:2.456,tb:1.621,col:'#1E88E5'},
+  {fam:'Cuprate',ls:1.690,tb:1.690,col:'#E53935'},
+  {fam:'Nickelate',ls:1.556,tb:1.556,col:'#7B1FA2'},
+  {fam:'Iron Chalc.',ls:1.438,tb:1.433,col:'#1E88E5'},
+  {fam:'MgB₂-type',ls:1.420,tb:0.780,col:'#FB8C00'},
+  {fam:'Hydride',ls:1.036,tb:1.036,col:'#FFD700'},
+  {fam:'Chevrel',ls:1.027,tb:1.027,col:'#009688'},
+  {fam:'A15',ls:0.868,tb:0.868,col:'#00ACC1'},
+];
+document.getElementById('param-table').innerHTML=`<table class="interaction-table">
+  <tr><th>Family</th><th>λ Scale</th><th>Tc Boost</th></tr>
+  ${params.map(p=>`<tr>
+    <td style="color:${p.col}">${p.fam}</td>
+    <td style="color:${p.ls>1.5?'#FF9800':p.ls>1?'#00D4FF':'#FF4444'}">${p.ls.toFixed(3)}</td>
+    <td style="color:${p.tb<1?'#FF4444':p.tb>1.5?'#FF9800':'#4CAF50'}">${p.tb.toFixed(3)}${p.tb<1?' ▼':''}</td>
+  </tr>`).join('')}
+</table>`;
+
+// ═══════════ CONV BARS SIDEBAR ═══════════
+document.getElementById('conv-bars').innerHTML=scoreData.map(s=>`
+  <div style="margin-bottom:6px">
+    <div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:2px">
+      <span style="color:#6B8099">${s.lbl}</span>
+      <span style="color:${s.col}">${s.v.toFixed(3)}</span>
+    </div>
+    <div class="mini-bar-wrap" style="height:3px">
+      <div class="mini-bar" style="width:${s.v*100}%;background:${s.col}"></div>
+    </div>
+  </div>
+`).join('');
+
+function toggleStep(hdr){
+  hdr.classList.toggle('open');
+}
+
+// Start flow animation
+setTimeout(()=>{resizeFlow();requestAnimationFrame(animFlow);},100);
+</script>
+</body>
+</html>

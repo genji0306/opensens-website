@@ -1,12 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronRight, Activity } from 'lucide-react';
+import { Menu, X, ChevronRight, ChevronDown, Activity, Bot, Server, Atom, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/utils';
 
+const projectItems = [
+  { name: 'Agent Swarm', path: '/projects/swarm', icon: <Bot size={16} />, accent: 'text-cyan-500' },
+  { name: 'DAMD', path: '/projects/damd', icon: <Server size={16} />, accent: 'text-emerald-500' },
+  { name: 'Academic Explorer', path: '/projects/explorer', icon: <Atom size={16} />, accent: 'text-violet-500' },
+  { name: 'Parallax', path: '/projects/parallax', icon: <MessageSquare size={16} />, accent: 'text-amber-500' },
+];
+
 const navItems = [
   { name: 'Home', path: '/' },
-  { name: 'Project Demo', path: '/demo' },
+  { name: 'Projects', path: '/projects', hasDropdown: true },
+  { name: 'Demo', path: '/demo' },
   { name: 'Mall', path: '/mall' },
   { name: 'Darklab', path: '/darklab' },
   { name: 'Contact', path: '/#contact' },
@@ -15,6 +23,9 @@ const navItems = [
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [projectsOpen, setProjectsOpen] = useState(false);
+  const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -25,6 +36,22 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setProjectsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Close dropdown on route change
+  useEffect(() => {
+    setProjectsOpen(false);
+    setIsOpen(false);
+  }, [location.pathname]);
+
   const handleContactClick = (e: React.MouseEvent) => {
     if (location.pathname === '/') {
       e.preventDefault();
@@ -32,12 +59,14 @@ export default function Navbar() {
     }
   };
 
+  const isProjectRoute = location.pathname.startsWith('/projects');
+
   return (
     <nav
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b',
-        scrolled 
-          ? 'bg-white/80 backdrop-blur-lg border-brand-border py-3 shadow-sm' 
+        scrolled
+          ? 'bg-white/80 backdrop-blur-lg border-brand-border py-3 shadow-sm'
           : 'bg-transparent border-transparent py-5'
       )}
     >
@@ -57,17 +86,64 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-8">
             <div className="flex items-center gap-6">
               {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  onClick={item.name === 'Contact' ? handleContactClick : undefined}
-                  className={cn(
-                    'text-sm font-medium transition-colors hover:text-brand-accent',
-                    location.pathname === item.path ? 'text-brand-accent' : 'text-brand-text/70'
-                  )}
-                >
-                  {item.name}
-                </Link>
+                item.hasDropdown ? (
+                  <div key={item.name} ref={dropdownRef} className="relative">
+                    <button
+                      onClick={() => setProjectsOpen(!projectsOpen)}
+                      className={cn(
+                        'text-sm font-medium transition-colors hover:text-brand-accent flex items-center gap-1',
+                        isProjectRoute ? 'text-brand-accent' : 'text-brand-text/70'
+                      )}
+                    >
+                      {item.name}
+                      <ChevronDown size={14} className={cn('transition-transform', projectsOpen && 'rotate-180')} />
+                    </button>
+
+                    <AnimatePresence>
+                      {projectsOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 8 }}
+                          transition={{ duration: 0.15 }}
+                          className="absolute top-full left-0 mt-3 w-64 bg-white rounded-2xl border border-brand-border shadow-xl overflow-hidden"
+                        >
+                          <div className="p-2">
+                            <Link
+                              to="/projects"
+                              className="block px-4 py-3 text-sm font-semibold text-brand-text hover:bg-brand-bg rounded-xl transition-colors"
+                            >
+                              All Projects
+                            </Link>
+                            <div className="h-[1px] bg-brand-border my-1" />
+                            {projectItems.map((proj) => (
+                              <Link
+                                key={proj.name}
+                                to={proj.path}
+                                className="flex items-center gap-3 px-4 py-3 text-sm text-brand-text/70 hover:text-brand-text hover:bg-brand-bg rounded-xl transition-colors"
+                              >
+                                <span className={proj.accent}>{proj.icon}</span>
+                                {proj.name}
+                              </Link>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    onClick={item.name === 'Contact' ? handleContactClick : undefined}
+                    className={cn(
+                      'text-sm font-medium transition-colors hover:text-brand-accent',
+                      location.pathname === item.path ? 'text-brand-accent' : 'text-brand-text/70'
+                    )}
+                  >
+                    {item.name}
+                  </Link>
+                )
               ))}
             </div>
             <div className="h-6 w-[1px] bg-brand-border" />
@@ -106,17 +182,58 @@ export default function Navbar() {
           >
             <div className="px-4 pt-2 pb-6 space-y-1">
               {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.path}
-                  onClick={(e) => {
-                    setIsOpen(false);
-                    if (item.name === 'Contact') handleContactClick(e);
-                  }}
-                  className="block px-3 py-4 text-base font-medium text-brand-text/70 hover:text-brand-accent hover:bg-brand-bg rounded-xl transition-all"
-                >
-                  {item.name}
-                </Link>
+                item.hasDropdown ? (
+                  <div key={item.name}>
+                    <button
+                      onClick={() => setMobileProjectsOpen(!mobileProjectsOpen)}
+                      className="w-full flex items-center justify-between px-3 py-4 text-base font-medium text-brand-text/70 hover:text-brand-accent hover:bg-brand-bg rounded-xl transition-all"
+                    >
+                      Projects
+                      <ChevronDown size={16} className={cn('transition-transform', mobileProjectsOpen && 'rotate-180')} />
+                    </button>
+                    <AnimatePresence>
+                      {mobileProjectsOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="pl-4 space-y-1 overflow-hidden"
+                        >
+                          <Link
+                            to="/projects"
+                            onClick={() => setIsOpen(false)}
+                            className="block px-3 py-3 text-sm font-semibold text-brand-text/70 hover:text-brand-accent rounded-xl"
+                          >
+                            All Projects
+                          </Link>
+                          {projectItems.map((proj) => (
+                            <Link
+                              key={proj.name}
+                              to={proj.path}
+                              onClick={() => setIsOpen(false)}
+                              className="flex items-center gap-3 px-3 py-3 text-sm text-brand-text/60 hover:text-brand-accent rounded-xl"
+                            >
+                              <span className={proj.accent}>{proj.icon}</span>
+                              {proj.name}
+                            </Link>
+                          ))}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : (
+                  <Link
+                    key={item.name}
+                    to={item.path}
+                    onClick={(e) => {
+                      setIsOpen(false);
+                      if (item.name === 'Contact') handleContactClick(e);
+                    }}
+                    className="block px-3 py-4 text-base font-medium text-brand-text/70 hover:text-brand-accent hover:bg-brand-bg rounded-xl transition-all"
+                  >
+                    {item.name}
+                  </Link>
+                )
               ))}
               <div className="pt-4 flex flex-col gap-3">
                 <Link

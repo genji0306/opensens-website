@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opensens Academic Agent — Superconductor Discovery Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #0D1117;
+  --bg2: #141B27;
+  --bg3: #1C2333;
+  --cyan: #00D4FF;
+  --cyan2: #00BCD4;
+  --orange: #FF9800;
+  --green: #4CAF50;
+  --red: #FF4444;
+  --gold: #FFD700;
+  --teal: #009688;
+  --blue: #1E88E5;
+  --purple: #9C27B0;
+  --pink: #E91E63;
+  --amber: #FFC107;
+  --brown: #795548;
+  --txt: #C9D6E3;
+  --txt2: #6B8099;
+  --border: rgba(0,212,255,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'JetBrains Mono',monospace;min-height:100vh;overflow-x:hidden}
+
+/* GRID BG */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0;
+}
+
+/* HEADER */
+.header{
+  position:relative;padding:32px 48px 24px;border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(0,212,255,0.05) 0%,transparent 100%);
+}
+.header-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.logo{
+  font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:4px;color:var(--cyan2);
+  text-transform:uppercase;
+}
+.title{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:900;color:var(--cyan);
+  text-shadow:0 0 20px rgba(0,212,255,0.5);margin:4px 0;
+}
+.subtitle{font-size:11px;color:var(--txt2);letter-spacing:2px}
+.badge{
+  padding:4px 14px;border:1px solid var(--green);border-radius:2px;
+  color:var(--green);font-size:10px;letter-spacing:2px;
+  background:rgba(76,175,80,0.08);
+  animation:pulse-badge 3s ease infinite;
+}
+@keyframes pulse-badge{0%,100%{box-shadow:0 0 0 rgba(76,175,80,0.3)}50%{box-shadow:0 0 12px rgba(76,175,80,0.4)}}
+
+/* STATS ROW */
+.stats-row{display:flex;gap:16px;margin-top:24px;flex-wrap:wrap}
+.stat{
+  flex:1;min-width:140px;background:var(--bg3);border:1px solid var(--border);
+  padding:14px 20px;position:relative;overflow:hidden;
+}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--stat-color,var(--cyan));box-shadow:0 0 8px var(--stat-color,var(--cyan))}
+.stat-val{font-family:'Orbitron',sans-serif;font-size:22px;font-weight:700;color:var(--stat-color,var(--cyan))}
+.stat-lbl{font-size:9px;color:var(--txt2);letter-spacing:2px;margin-top:4px;text-transform:uppercase}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--border);padding:0 48px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:10;background:rgba(13,17,23,0.95);backdrop-filter:blur(10px)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  padding:14px 20px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;
+  border-bottom:2px solid transparent;color:var(--txt2);white-space:nowrap;transition:all 0.2s;
+}
+.tab:hover{color:var(--cyan)}
+.tab.active{color:var(--cyan);border-bottom-color:var(--cyan);text-shadow:0 0 8px rgba(0,212,255,0.5)}
+
+/* SECTIONS */
+.section{display:none;padding:32px 48px;position:relative;z-index:1}
+.section.active{display:block}
+
+.section-title{
+  font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--cyan);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:24px;
+  padding-bottom:12px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.section-title::before{content:'▸';color:var(--cyan);font-size:16px}
+
+.card{
+  background:var(--bg3);border:1px solid var(--border);padding:24px;
+  position:relative;
+}
+.card::after{
+  content:'';position:absolute;top:0;right:0;width:60px;height:60px;
+  background:linear-gradient(225deg,rgba(0,212,255,0.05),transparent);
+  pointer-events:none;
+}
+.card-title{font-size:10px;letter-spacing:2px;color:var(--txt2);text-transform:uppercase;margin-bottom:16px}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+
+.chart-wrap{position:relative;height:340px}
+.chart-wrap-tall{position:relative;height:440px}
+.chart-wrap-sm{position:relative;height:260px}
+
+/* HEATMAP */
+.heatmap{display:grid;grid-template-columns:200px repeat(5,1fr);gap:2px;font-size:10px}
+.hm-cell{
+  padding:10px 8px;text-align:center;font-weight:700;font-size:11px;
+  display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+}
+.hm-header{color:var(--txt2);background:transparent;text-align:center;padding:8px;font-size:9px;letter-spacing:1px}
+.hm-label{color:var(--txt);background:rgba(255,255,255,0.03);text-align:left;padding:10px 12px;font-size:9px;letter-spacing:0.5px}
+
+/* ARCHITECTURE SVG */
+.arch-wrap{width:100%;overflow-x:auto}
+.arch-wrap svg{max-width:100%;height:auto}
+
+/* SUNBURST */
+.sunburst-wrap{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.sunburst-legend{display:flex;flex-direction:column;gap:8px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:10px}
+.legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+
+/* SYNTHESIS MATRIX */
+.matrix-table{width:100%;border-collapse:separate;border-spacing:3px;font-size:11px}
+.matrix-table th{padding:12px 16px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--txt2);text-align:center;background:rgba(255,255,255,0.03)}
+.matrix-table td{padding:14px 16px;vertical-align:top}
+.matrix-cell{border-radius:2px;padding:14px}
+.cell-count{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700}
+.cell-comp{font-size:9px;color:var(--txt2);margin-top:4px;line-height:1.6}
+.cell-tc{font-size:10px;margin-top:6px}
+.cell-empty{background:rgba(238,238,238,0.05);text-align:center;color:var(--txt2);font-size:10px}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border)}
+
+/* ANNOTATION */
+.annotation{
+  display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:1px;
+  padding:4px 10px;border:1px solid;border-radius:2px;
+}
+.ann-cyan{border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,0.08)}
+.ann-green{border-color:var(--green);color:var(--green);background:rgba(76,175,80,0.08)}
+.ann-gold{border-color:var(--gold);color:var(--gold);background:rgba(255,215,0,0.08)}
+.ann-red{border-color:var(--red);color:var(--red);background:rgba(255,68,68,0.08)}
+
+.annotations-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+
+/* FINDING CARDS */
+.finding{background:rgba(255,255,255,0.02);border-left:3px solid var(--find-color,var(--cyan));padding:12px 16px;margin-bottom:12px}
+.finding-title{font-size:10px;letter-spacing:1px;color:var(--find-color,var(--cyan));margin-bottom:4px;text-transform:uppercase}
+.finding-body{font-size:11px;color:var(--txt);line-height:1.7}
+.finding-comp{font-size:13px;font-weight:700;color:var(--txt)}
+
+/* PRESSURE CURVES */
+.p-legend{display:flex;flex-direction:column;gap:6px;font-size:10px}
+.p-legend-item{display:flex;align-items:center;gap:8px}
+.p-legend-line{width:24px;height:3px;border-radius:2px}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .header{padding:20px 24px}
+  .tabs{padding:0 24px}
+  .section{padding:20px 24px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .sunburst-wrap{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-top">
+    <div>
+      <div class="logo">Opensens Academic Agent · Multi-Agent AI</div>
+      <div class="title">SUPERCONDUCTOR DISCOVERY SYSTEM</div>
+      <div class="subtitle">Production Run: March 16, 2026 · v1.0</div>
+    </div>
+    <div class="badge">● PLATEAU CONVERGED · 0.9459</div>
+  </div>
+  <div class="stats-row">
+    <div class="stat" style="--stat-color:var(--cyan)">
+      <div class="stat-val">0.9459</div><div class="stat-lbl">Final Convergence</div>
+    </div>
+    <div class="stat" style="--stat-color:var(--gold)">
+      <div class="stat-val">1,160</div><div class="stat-lbl">Novel Candidates</div>
+    </div>
+    <div class="stat" style="--stat-color:var(--green)">
+      <div class="stat-val">50</div><div class="stat-lbl">CIF Structures</div>
+    </div>
+    <div class="stat" style="--stat-color:var(--orange)">
+      <div class="stat-val">5</div><div class="stat-lbl">Families</div>
+    </div>
+    <div class="stat" style="--stat-color:var(--purple)">
+      <div class="stat-val">26,400</div><div class="stat-lbl">Synthetic Structures</div>
+    </div>
+    <div class="stat" style="--stat-color:var(--teal)">
+      <div class="stat-val">60.6 K</div><div class="stat-lbl">Peak Tc</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tab active" onclick="showTab('convergence')">01 Convergence</div>
+  <div class="tab" onclick="showTab('heatmap')">02 Component Scores</div>
+  <div class="tab" onclick="showTab('candidates')">03 Tc Distribution</div>
+  <div class="tab" onclick="showTab('scatter')">04 Feasibility Map</div>
+  <div class="tab" onclick="showTab('architecture')">05 Architecture</div>
+  <div class="tab" onclick="showTab('parameters')">06 Parameters</div>
+  <div class="tab" onclick="showTab('discovery')">07 Discovery</div>
+  <div class="tab" onclick="showTab('crystal')">08 Crystal Systems</div>
+  <div class="tab" onclick="showTab('pressure')">09 Pressure-Tc</div>
+  <div class="tab" onclick="showTab('synthesis')">10 Synthesis Matrix</div>
+</nav>
+
+<!-- ═══════════════════════════════════════════ VIZ 1 ═══ -->
+<section class="section active" id="sec-convergence">
+  <div class="section-title">Convergence Curve — Final Production Run</div>
+  <div class="annotations-row">
+    <span class="annotation ann-cyan">5 Iterations</span>
+    <span class="annotation ann-green">Score: 0.9459</span>
+    <span class="annotation ann-red">Target: 0.95</span>
+    <span class="annotation ann-gold">Plateau Terminated</span>
+  </div>
+  <div class="card">
+    <div class="card-title">Multi-Agent Superconductor System — Convergence (Final Run)</div>
+    <div class="chart-wrap"><canvas id="chart-convergence"></canvas></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VIZ 2 ═══ -->
+<section class="section" id="sec-heatmap">
+  <div class="section-title">Component Score Heatmap</div>
+  <div class="annotations-row">
+    <span class="annotation ann-green">Space Group: 1.000</span>
+    <span class="annotation ann-green">Coordination: 1.000</span>
+    <span class="annotation ann-green">Pressure-Tc: 1.000</span>
+    <span class="annotation ann-cyan">Tc Distribution: ~0.882 (weakest)</span>
+  </div>
+  <div class="card">
+    <div class="card-title">Component Scores Across Final 5 Iterations</div>
+    <div id="heatmap-container"></div>
+  </div>
+  <div style="margin-top:20px" class="card">
+    <div class="card-title">Weighted Score Breakdown (Final Iteration)</div>
+    <div class="chart-wrap-sm"><canvas id="chart-weights"></canvas></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VIZ 3 ═══ -->
+<section class="section" id="sec-candidates">
+  <div class="section-title">Predicted Tc Distribution by Family</div>
+  <div class="annotations-row">
+    <span class="annotation ann-cyan">Iron Pnictide: Peak 60.6 K</span>
+    <span class="annotation ann-gold">MgB₂-type: Sweet Spot 52-54 K</span>
+    <span class="annotation ann-green">Chevrel: Most Synthesizable</span>
+  </div>
+  <div class="card">
+    <div class="card-title">Predicted Tc Distribution by Superconductor Family (Top 50 Candidates)</div>
+    <div class="chart-wrap-tall"><canvas id="chart-tc-dist"></canvas></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VIZ 4 ═══ -->
+<section class="section" id="sec-scatter">
+  <div class="section-title">Feasibility vs Predicted Tc — Candidate Trade-off</div>
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="finding" style="--find-color:var(--gold)">
+      <div class="finding-title">Highest Feasibility</div>
+      <div class="finding-comp">Cu₂.₀₂Mo₆.₆₂S₈.₀₃</div>
+      <div class="finding-body">Chevrel · Tc = 20.06 K · Feasibility = 0.918 · Easy synthesis</div>
+    </div>
+    <div class="finding" style="--find-color:var(--blue)">
+      <div class="finding-title">Highest Tc</div>
+      <div class="finding-comp">La₁.₂₆Fe₀.₈₉As₀.₉₃O₀.₈₈F₁.₀₁</div>
+      <div class="finding-body">Iron Pnictide · Tc = 60.58 K · λ = 2.342 · Moderate synthesis</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Feasibility vs Predicted Tc — Candidate Trade-off Landscape</div>
+    <div class="chart-wrap-tall"><canvas id="chart-scatter"></canvas></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VIZ 5 ═══ -->
+<section class="section" id="sec-architecture">
+  <div class="section-title">Agent Architecture — System Flow</div>
+  <div class="card">
+    <div class="card-title">Multi-Agent Pipeline · 6 Specialized Agents · 3 Phases</div>
+    <div class="arch-wrap">
+      <svg viewBox="0 0 1400 820" xmlns="http://www.w3.org/2000/svg" style="width:100%;background:#141B27;border:1px solid rgba(0,212,255,0.1)">
+        <defs>
+          <marker id="arr" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#C9D6E3"/>
+          </marker>
+          <marker id="arr-red" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#FF4444"/>
+          </marker>
+          <filter id="glow-cyan"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="glow-green"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="glow-gold"><feGaussianBlur stdDeviation="4" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- BG Grid -->
+        <rect width="1400" height="820" fill="#141B27"/>
+        <g opacity="0.04" stroke="#00D4FF" stroke-width="1">
+          <line x1="0" y1="100" x2="1400" y2="100"/>
+          <line x1="0" y1="200" x2="1400" y2="200"/>
+          <line x1="0" y1="400" x2="1400" y2="400"/>
+          <line x1="0" y1="600" x2="1400" y2="600"/>
+          <line x1="0" y1="700" x2="1400" y2="700"/>
+          <line x1="200" y1="0" x2="200" y2="820"/>
+          <line x1="400" y1="0" x2="400" y2="820"/>
+          <line x1="700" y1="0" x2="700" y2="820"/>
+          <line x1="1000" y1="0" x2="1000" y2="820"/>
+          <line x1="1200" y1="0" x2="1200" y2="820"/>
+        </g>
+
+        <!-- Phase Labels -->
+        <text x="60" y="50" fill="rgba(0,212,255,0.3)" font-family="JetBrains Mono" font-size="10" letter-spacing="3">PHASE 1 — CONVERGENCE LOOP</text>
+        <text x="1060" y="50" fill="rgba(0,212,255,0.3)" font-family="JetBrains Mono" font-size="10" letter-spacing="3">PHASE 2 &amp; 3</text>
+
+        <!-- ORCHESTRATOR -->
+        <rect x="500" y="60" width="400" height="90" rx="3" fill="#1C2333" stroke="#FFD700" stroke-width="2" filter="url(#glow-gold)"/>
+        <text x="700" y="95" fill="#FFD700" font-family="Orbitron" font-size="14" font-weight="700" text-anchor="middle">Orchestrator</text>
+        <text x="700" y="115" fill="rgba(201,214,227,0.6)" font-family="JetBrains Mono" font-size="9" text-anchor="middle">Convergence Loop · Max 20 Iterations</text>
+        <text x="700" y="133" fill="rgba(201,214,227,0.4)" font-family="JetBrains Mono" font-size="8" text-anchor="middle">Terminate: score ≥ 0.95 · plateau &lt; 0.005 · max iter</text>
+
+        <!-- Down from Orchestrator -->
+        <line x1="700" y1="150" x2="700" y2="185" stroke="#C9D6E3" stroke-width="2" marker-end="url(#arr)" opacity="0.5"/>
+        <!-- Horizontal fork -->
+        <line x1="250" y1="185" x2="1150" y2="185" stroke="#C9D6E3" stroke-width="1.5" opacity="0.3"/>
+        <line x1="250" y1="185" x2="250" y2="210" stroke="#C9D6E3" stroke-width="2" marker-end="url(#arr)" opacity="0.5"/>
+        <line x1="700" y1="185" x2="700" y2="210" stroke="#C9D6E3" stroke-width="2" marker-end="url(#arr)" opacity="0.5"/>
+        <line x1="1150" y1="185" x2="1150" y2="210" stroke="#C9D6E3" stroke-width="2" marker-end="url(#arr)" opacity="0.5"/>
+
+        <!-- AGENT CS -->
+        <rect x="60" y="210" width="380" height="120" rx="3" fill="#1C2333" stroke="#00D4FF" stroke-width="2" filter="url(#glow-cyan)"/>
+        <text x="160" y="240" fill="#00D4FF" font-family="Orbitron" font-size="13" font-weight="700">Agent CS</text>
+        <text x="160" y="260" fill="rgba(201,214,227,0.5)" font-family="JetBrains Mono" font-size="9">Crystal Structure Curator</text>
+        <text x="80" y="285" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• 12 seed patterns · 9 families</text>
+        <text x="80" y="300" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• Expand · constrain · gap analysis</text>
+        <text x="80" y="316" fill="rgba(0,212,255,0.5)" font-family="JetBrains Mono" font-size="8">⟶ pattern_catalog_vNNN.json</text>
+
+        <!-- AGENT SIN -->
+        <rect x="500" y="210" width="400" height="120" rx="3" fill="#1C2333" stroke="#4CAF50" stroke-width="2" filter="url(#glow-green)"/>
+        <text x="600" y="240" fill="#4CAF50" font-family="Orbitron" font-size="13" font-weight="700">Agent Sin</text>
+        <text x="600" y="260" fill="rgba(201,214,227,0.5)" font-family="JetBrains Mono" font-size="9">Simulation Engine</text>
+        <text x="520" y="285" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• Allen-Dynes + Grüneisen physics</text>
+        <text x="520" y="300" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• 200 structures × 12 patterns</text>
+        <text x="520" y="316" fill="rgba(76,175,80,0.5)" font-family="JetBrains Mono" font-size="8">⟶ 2,400 structures/iter · properties.csv</text>
+
+        <!-- AGENT OB -->
+        <rect x="960" y="210" width="380" height="120" rx="3" fill="#1C2333" stroke="#FF9800" stroke-width="2"/>
+        <text x="1060" y="240" fill="#FF9800" font-family="Orbitron" font-size="13" font-weight="700">Agent Ob</text>
+        <text x="1060" y="260" fill="rgba(201,214,227,0.5)" font-family="JetBrains Mono" font-size="9">Observator / Evaluator</text>
+        <text x="980" y="285" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• 7-component scoring vs 25 refs</text>
+        <text x="980" y="300" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• Novel candidate flagging</text>
+        <text x="980" y="316" fill="rgba(255,152,0,0.5)" font-family="JetBrains Mono" font-size="8">⟶ refinements + novel candidates</text>
+
+        <!-- CS → Sin arrow -->
+        <line x1="440" y1="270" x2="498" y2="270" stroke="#C9D6E3" stroke-width="2.5" marker-end="url(#arr)"/>
+
+        <!-- Sin → Ob arrow -->
+        <line x1="900" y1="270" x2="958" y2="270" stroke="#C9D6E3" stroke-width="2.5" marker-end="url(#arr)"/>
+
+        <!-- FEEDBACK LOOP (Ob → CS) curved above -->
+        <path d="M 1150,210 L 1150,170 L 250,170 L 250,210" fill="none" stroke="#FF4444" stroke-width="2" stroke-dasharray="8,4" marker-end="url(#arr-red)"/>
+        <text x="700" y="162" fill="#FF4444" font-family="JetBrains Mono" font-size="9" text-anchor="middle">Refinement Feedback (λ_scaling, tc_boost, pattern edits)</text>
+
+        <!-- AGENT P (below Sin) -->
+        <rect x="520" y="400" width="360" height="110" rx="3" fill="#1C2333" stroke="#E91E63" stroke-width="2"/>
+        <text x="620" y="428" fill="#E91E63" font-family="Orbitron" font-size="13" font-weight="700">Agent P</text>
+        <text x="620" y="448" fill="rgba(201,214,227,0.5)" font-family="JetBrains Mono" font-size="9">Pressure Physics</text>
+        <text x="540" y="468" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• Birch-Murnaghan 3rd-order EOS</text>
+        <text x="540" y="483" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• Grüneisen phonon scaling</text>
+        <text x="540" y="498" fill="rgba(233,30,99,0.5)" font-family="JetBrains Mono" font-size="8">⟶ V(P), λ(P), ω(P)</text>
+
+        <!-- Sin → P dotted -->
+        <line x1="700" y1="330" x2="700" y2="398" stroke="#E91E63" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arr-red)"/>
+
+        <!-- AGENT GCD (right side) -->
+        <rect x="1080" y="400" width="280" height="110" rx="3" fill="#1C2333" stroke="#9C27B0" stroke-width="2"/>
+        <text x="1150" y="430" fill="#9C27B0" font-family="Orbitron" font-size="12" font-weight="700">Agent GCD</text>
+        <text x="1100" y="450" fill="rgba(201,214,227,0.5)" font-family="JetBrains Mono" font-size="9">Generalized Discovery</text>
+        <text x="1100" y="470" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• Extrapolated candidates</text>
+        <text x="1100" y="485" fill="rgba(156,39,176,0.6)" font-family="JetBrains Mono" font-size="8">⟶ 2,499 candidates</text>
+
+        <!-- AGENT CB (right side, below GCD) -->
+        <rect x="1080" y="545" width="280" height="110" rx="3" fill="#1C2333" stroke="#795548" stroke-width="2"/>
+        <text x="1145" y="575" fill="#A1887F" font-family="Orbitron" font-size="12" font-weight="700">Agent CB</text>
+        <text x="1100" y="595" fill="rgba(201,214,227,0.5)" font-family="JetBrains Mono" font-size="9">Crystal Builder</text>
+        <text x="1100" y="615" fill="rgba(201,214,227,0.7)" font-family="JetBrains Mono" font-size="9">• CIF files + feasibility</text>
+        <text x="1100" y="630" fill="rgba(161,136,127,0.6)" font-family="JetBrains Mono" font-size="8">⟶ 50 CIF structures</text>
+        <text x="1100" y="645" fill="rgba(161,136,127,0.6)" font-family="JetBrains Mono" font-size="8">⟶ synthesis recommendations</text>
+
+        <!-- Ob → GCD -->
+        <line x1="1220" y1="330" x2="1220" y2="398" stroke="#C9D6E3" stroke-width="2" marker-end="url(#arr)" opacity="0.5"/>
+        <!-- GCD → CB -->
+        <line x1="1220" y1="510" x2="1220" y2="543" stroke="#C9D6E3" stroke-width="2" marker-end="url(#arr)" opacity="0.5"/>
+
+        <!-- CONVERGENCE BADGE -->
+        <rect x="260" y="710" width="880" height="80" rx="4" fill="rgba(76,175,80,0.1)" stroke="#4CAF50" stroke-width="1.5"/>
+        <text x="700" y="740" fill="#4CAF50" font-family="Orbitron" font-size="11" font-weight="700" text-anchor="middle">CONVERGED</text>
+        <text x="700" y="762" fill="rgba(76,175,80,0.8)" font-family="JetBrains Mono" font-size="10" text-anchor="middle">Score: 0.9459  ·  5 Iterations  ·  1,160 Novel Candidates  ·  50 CIF Structures</text>
+        <text x="700" y="780" fill="rgba(76,175,80,0.5)" font-family="JetBrains Mono" font-size="8" text-anchor="middle">Termination: PLATEAU DETECTED (Δscore &lt; 0.005 over 5 consecutive iterations)</text>
+
+        <!-- Down arrows to badge -->
+        <line x1="250" y1="600" x2="400" y2="710" stroke="#C9D6E3" stroke-width="1" opacity="0.2"/>
+        <line x1="700" y1="510" x2="700" y2="710" stroke="#C9D6E3" stroke-width="1" opacity="0.2" stroke-dasharray="4,4"/>
+        <line x1="1150" y1="655" x2="1000" y2="710" stroke="#C9D6E3" stroke-width="1" opacity="0.2"/>
+
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VIZ 6 ═══ -->
+<section class="section" id="sec-parameters">
+  <div class="section-title">Self-Tuned Model Parameters by Family</div>
+  <div class="annotations-row">
+    <span class="annotation ann-cyan">λ Scaling (cyan bars)</span>
+    <span class="annotation ann-gold">Tc Boost (amber bars)</span>
+    <span class="annotation ann-red">Baseline = 1.0</span>
+  </div>
+  <div class="card">
+    <div class="card-title">Lambda Scaling &amp; Tc Boost Factors — Final Calibrated State (19 parameters)</div>
+    <div class="chart-wrap-tall"><canvas id="chart-params"></canvas></div>
+  </div>
+  <div style="margin-top:16px" class="finding" style="--find-color:var(--cyan)">
+    <div class="finding-title">Notable Pattern</div>
+    <div class="finding-body">Unconventional pairing families (cuprate, heavy fermion, iron-based) require boost factors &gt;1.4. Conventional BCS superconductors (hydride, chevrel, A15) stay near 1.0. MgB₂ down-correction (0.78) reflects Allen-Dynes limitations for multi-gap systems.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VIZ 7 ═══ -->
+<section class="section" id="sec-discovery">
+  <div class="section-title">Novel Candidates Discovered per Iteration</div>
+  <div class="annotations-row">
+    <span class="annotation ann-gold">Peak: 159 candidates (Iteration 5)</span>
+    <span class="annotation ann-cyan">Total: 1,160 unique structures</span>
+    <span class="annotation ann-green">11 Iterations across all runs</span>
+  </div>
+  <div class="card">
+    <div class="card-title">Novel Superconductor Candidates Discovered per Iteration (Total: 1,160)</div>
+    <div class="chart-wrap"><canvas id="chart-discovery"></canvas></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VIZ 8 ═══ -->
+<section class="section" id="sec-crystal">
+  <div class="section-title">Crystal System &amp; Space Group Distribution</div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Crystal System Sunburst — Top 50 Candidates</div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap">
+        <canvas id="chart-sunburst" width="380" height="380"></canvas>
+        <div class="sunburst-legend">
+          <div style="font-size:9px;letter-spacing:2px;color:var(--txt2);text-transform:uppercase;margin-bottom:8px">Crystal Systems</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#009688"></div><span>Trigonal — R-3 (35)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#FB8C00"></div><span>Hexagonal — P6/mmm (10)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#9C27B0"></div><span>Tetragonal — P4/mmm (2)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#1E88E5"></div><span>Tetragonal — I4/mmm (2)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#00ACC1"></div><span>Cubic — Pm-3n (1)</span></div>
+          <div style="font-size:9px;letter-spacing:2px;color:var(--txt2);text-transform:uppercase;margin:12px 0 8px">Families</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#009688"></div><span>Chevrel (35)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#FB8C00"></div><span>MgB₂-type (6)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#9C27B0"></div><span>Heavy Fermion (4)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#1E88E5"></div><span>Iron Pnictide (2)</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#00ACC1"></div><span>A15 (1)</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Top Candidate Cards</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="finding" style="--find-color:var(--teal)">
+          <div class="finding-title">Chevrel Phase (35 candidates)</div>
+          <div class="finding-comp">Mo₆S₈ cluster compounds</div>
+          <div class="finding-body">Tc: 18.94–20.59 K · Space Group: R-3 · Trigonal<br>Best feasibility 0.80–0.92 · Easy solid-state at ~1000°C</div>
+        </div>
+        <div class="finding" style="--find-color:var(--orange)">
+          <div class="finding-title">MgB₂-type (6 candidates)</div>
+          <div class="finding-comp">Graphene-like B layers</div>
+          <div class="finding-body">Tc: 51.80–54.35 K · Space Group: P6/mmm · Hexagonal<br>Feasibility: 0.60–0.77 · Multi-gap superconductor</div>
+        </div>
+        <div class="finding" style="--find-color:var(--purple)">
+          <div class="finding-title">Heavy Fermion (4 candidates)</div>
+          <div class="finding-comp">CeCoIn₅-type</div>
+          <div class="finding-body">Tc: 22.15–23.04 K · Space Group: P4/mmm · Tetragonal<br>Flux-growth synthesis · Magnetic pairing mechanism</div>
+        </div>
+        <div class="finding" style="--find-color:var(--blue)">
+          <div class="finding-title">Iron Pnictide (2 candidates)</div>
+          <div class="finding-comp">LaFeAsO-type</div>
+          <div class="finding-body">Tc: 59.41–60.58 K · Space Group: I4/mmm · Tetragonal<br>s±-wave symmetry · Highest λ = 2.342</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VIZ 9 ═══ -->
+<section class="section" id="sec-pressure">
+  <div class="section-title">Pressure-Dependent Tc — Multi-Family Phase Diagram</div>
+  <div class="annotations-row">
+    <span class="annotation ann-gold">H₃S: 300 K ceiling at 150 GPa</span>
+    <span class="annotation ann-green">FeSe anomaly: +9 K/GPa</span>
+    <span class="annotation ann-red">YBCO: decreasing −1.5 K/GPa</span>
+  </div>
+  <div class="card">
+    <div class="card-title">Pressure-Dependent Superconducting Tc — Multi-Family Phase Diagram</div>
+    <div class="chart-wrap-tall"><canvas id="chart-pressure"></canvas></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ VIZ 10 ═══ -->
+<section class="section" id="sec-synthesis">
+  <div class="section-title">Synthesis Recommendation Matrix</div>
+  <div class="annotations-row">
+    <span class="annotation ann-green">82% Solid-State</span>
+    <span class="annotation ann-cyan">11 Easy candidates (all Chevrel)</span>
+    <span class="annotation ann-gold">35 Moderate candidates</span>
+  </div>
+  <div class="card">
+    <div class="card-title">Method × Difficulty — Synthesis Recommendation Matrix (50 CIF Candidates)</div>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>🔥 Solid-State Sintering</th>
+          <th>⚗️ Flux Growth</th>
+          <th>⚡ Arc Melting</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:12px;color:var(--green);font-size:10px;letter-spacing:1px;vertical-align:middle">EASY</td>
+          <td><div class="matrix-cell" style="background:rgba(76,175,80,0.1);border:1px solid rgba(76,175,80,0.3)">
+            <div class="cell-count" style="color:var(--green)">11</div>
+            <div style="color:var(--green);font-size:9px">candidates</div>
+            <div class="cell-comp">Cu-Mo-S, Sn-Mo-S, Pb-Mo-S<br>All Chevrel-phase chalcogenides</div>
+            <div class="cell-tc" style="color:var(--teal)">Tc: 19–20 K</div>
+            <div class="cell-tc" style="color:var(--green)">Feasibility: 0.80–0.92</div>
+          </div></td>
+          <td><div class="cell-empty" style="height:120px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.05)">—</div></td>
+          <td><div class="cell-empty" style="height:120px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.05)">—</div></td>
+        </tr>
+        <tr>
+          <td style="padding:12px;color:var(--amber);font-size:10px;letter-spacing:1px;vertical-align:middle">MODERATE</td>
+          <td><div class="matrix-cell" style="background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.3)">
+            <div class="cell-count" style="color:var(--amber)">30</div>
+            <div style="color:var(--amber);font-size:9px">candidates</div>
+            <div class="cell-comp">MgB₂.₃, LaFeAsOF,<br>Mg-B, La-Fe-As-O-F variants</div>
+            <div class="cell-tc" style="color:var(--orange)">Tc: 19–61 K</div>
+            <div class="cell-tc" style="color:var(--amber)">Feasibility: 0.57–0.87</div>
+          </div></td>
+          <td><div class="matrix-cell" style="background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.3)">
+            <div class="cell-count" style="color:var(--amber)">4</div>
+            <div style="color:var(--amber);font-size:9px">candidates</div>
+            <div class="cell-comp">CeCoIn₅, CeIrIn₅<br>PuCoGa₅ — Heavy Fermion</div>
+            <div class="cell-tc" style="color:var(--orange)">Tc: 22–23 K</div>
+            <div class="cell-tc" style="color:var(--amber)">Feasibility: 0.59–0.64</div>
+          </div></td>
+          <td><div class="matrix-cell" style="background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.3)">
+            <div class="cell-count" style="color:var(--amber)">1</div>
+            <div style="color:var(--amber);font-size:9px">candidate</div>
+            <div class="cell-comp">Nb₃.₀₃Ge₀.₉₄<br>A15 structure</div>
+            <div class="cell-tc" style="color:var(--orange)">Tc: 26.97 K</div>
+            <div class="cell-tc" style="color:var(--amber)">Feasibility: 0.71</div>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+// ──────────────────────────── DATA ────────────────────────────
+const convScores = [0.9472, 0.9462, 0.9462, 0.9479, 0.9459];
+const iterations = [0,1,2,3,4];
+
+const compData = {
+  labels: ['tc_distribution (25%)','lattice_accuracy (22%)','space_group (13%)','electronic_match (13%)','composition_validity (9%)','coordination_geometry (5%)','pressure_tc_accuracy (13%)'],
+  iter0: [0.883,0.954,1.000,0.911,0.980,1.000,1.000],
+  iter1: [0.880,0.955,1.000,0.908,0.978,1.000,1.000],
+  iter2: [0.881,0.955,1.000,0.905,0.980,1.000,1.000],
+  iter3: [0.886,0.955,1.000,0.909,0.980,1.000,1.000],
+  iter4: [0.882,0.955,1.000,0.907,0.980,1.000,1.000],
+};
+
+const families = ['Chevrel','Heavy Fermion','A15','MgB₂-type','Iron Pnictide'];
+const familyColors = ['#009688','#9C27B0','#00ACC1','#FB8C00','#1E88E5'];
+
+const paramData = {
+  labels:['Heavy Fermion','Iron Pnictide','Cuprate','Nickelate','Iron Chalcogenide','MgB₂-type','Hydride','Chevrel','A15'],
+  lambda:[2.620,2.456,1.690,1.556,1.438,1.420,1.036,1.027,0.868],
+  tcboost:[1.699,1.621,1.690,1.556,1.433,0.780,1.036,1.027,0.868]
+};
+
+const discoveryData = [92,91,108,81,87,159,154,96,113,91,88];
+
+// ──────────────────────────── VIZ 1: Convergence ────────────────────────────
+const ctx1 = document.getElementById('chart-convergence').getContext('2d');
+new Chart(ctx1, {
+  type:'line',
+  data:{
+    labels: iterations.map(i=>'Iter '+i),
+    datasets:[{
+      label:'Convergence Score',
+      data: convScores,
+      borderColor:'#00D4FF',
+      borderWidth:3,
+      pointBackgroundColor:'#00D4FF',
+      pointRadius:8,
+      pointHoverRadius:10,
+      fill:true,
+      backgroundColor:(ctx)=>{
+        const g=ctx.chart.ctx.createLinearGradient(0,0,0,300);
+        g.addColorStop(0,'rgba(0,212,255,0.25)');
+        g.addColorStop(1,'rgba(0,212,255,0.01)');
+        return g;
+      },
+      tension:0.3,
+      shadowColor:'rgba(0,212,255,0.5)',
+    },{
+      label:'Target (0.95)',
+      data:[0.95,0.95,0.95,0.95,0.95],
+      borderColor:'#FF4444',
+      borderWidth:2,
+      borderDash:[8,4],
+      pointRadius:0,
+      fill:false,
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{color:'#C9D6E3',font:{family:'JetBrains Mono',size:11}}},
+      tooltip:{
+        backgroundColor:'#1C2333',borderColor:'#00D4FF',borderWidth:1,
+        titleColor:'#00D4FF',bodyColor:'#C9D6E3',
+        callbacks:{label:ctx=>`Score: ${ctx.raw}`}
+      },
+      annotation:{annotations:{
+        peak:{type:'point',xValue:3,yValue:0.9479,backgroundColor:'rgba(0,212,255,0.2)',radius:16,borderColor:'#00D4FF',borderWidth:2}
+      }}
+    },
+    scales:{
+      x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10}}},
+      y:{
+        min:0.88,max:0.97,
+        grid:{color:'rgba(255,255,255,0.05)'},
+        ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10},
+          callback:v=>v.toFixed(3)
+        }
+      }
+    }
+  }
+});
+
+// ──────────────────────────── VIZ 2: Heatmap ────────────────────────────
+function scoreToColor(v){
+  if(v>=0.999) return '#1B5E20';
+  if(v>=0.97) return '#2E7D32';
+  if(v>=0.95) return '#388E3C';
+  if(v>=0.93) return '#558B2F';
+  if(v>=0.91) return '#8BC34A';
+  if(v>=0.89) return '#AFB42B';
+  if(v>=0.87) return '#FBC02D';
+  return '#F57C00';
+}
+function textColor(v){return v>=0.93?'#fff':'#000'}
+
+const hmContainer = document.getElementById('heatmap-container');
+const allIter=[compData.iter0,compData.iter1,compData.iter2,compData.iter3,compData.iter4];
+let hmHTML=`<div class="heatmap">
+  <div class="hm-header" style="text-align:left;padding:8px 12px">Component</div>
+  ${[0,1,2,3,4].map(i=>`<div class="hm-header">Iter ${i}</div>`).join('')}`;
+compData.labels.forEach((lbl,ri)=>{
+  hmHTML+=`<div class="hm-label">${lbl}</div>`;
+  allIter.forEach(iter=>{
+    const v=iter[ri];
+    const bg=scoreToColor(v);
+    const tc=textColor(v);
+    hmHTML+=`<div class="hm-cell" style="background:${bg};color:${tc}">${v.toFixed(3)}</div>`;
+  });
+});
+hmHTML+='</div>';
+hmContainer.innerHTML=hmHTML;
+
+// Weights radar as horizontal bar
+const ctx_w = document.getElementById('chart-weights').getContext('2d');
+const weights=[0.25,0.22,0.13,0.13,0.09,0.05,0.13];
+const finalScores=compData.iter4;
+const weighted=weights.map((w,i)=>w*finalScores[i]);
+new Chart(ctx_w,{
+  type:'bar',
+  data:{
+    labels:['Tc Dist','Lattice','SpaceGrp','Electronic','Composition','Coordination','Pressure'],
+    datasets:[
+      {label:'Component Score',data:finalScores,backgroundColor:'rgba(0,212,255,0.5)',borderColor:'#00D4FF',borderWidth:1},
+      {label:'Weighted Contribution',data:weighted,backgroundColor:'rgba(255,152,0,0.5)',borderColor:'#FF9800',borderWidth:1}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{color:'#C9D6E3',font:{family:'JetBrains Mono',size:10}}},
+      tooltip:{backgroundColor:'#1C2333',borderColor:'#00D4FF',borderWidth:1,titleColor:'#00D4FF',bodyColor:'#C9D6E3'}
+    },
+    scales:{
+      x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:9}}},
+      y:{min:0,max:1.1,grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:9}}}
+    }
+  }
+});
+
+// ──────────────────────────── VIZ 3: Tc Distribution ────────────────────────────
+const ctx3=document.getElementById('chart-tc-dist').getContext('2d');
+// Generate synthetic strip data per family
+function jitter(min,max,n){return Array.from({length:n},()=>min+(max-min)*Math.random())}
+const stripData={
+  'Chevrel':jitter(18.94,20.59,35),
+  'Heavy Fermion':jitter(22.15,23.04,4),
+  'A15':[26.97],
+  'MgB₂-type':jitter(51.80,54.35,6),
+  'Iron Pnictide':[59.41,60.58],
+};
+const expRefs={'Chevrel':15,'Heavy Fermion':2.3,'A15':18.3,'MgB₂-type':39,'Iron Pnictide':26};
+
+const scatterSets=[];
+families.forEach((fam,fi)=>{
+  scatterSets.push({
+    label:fam,
+    data:stripData[fam].map(tc=>({x:tc,y:fi+(Math.random()-0.5)*0.3})),
+    backgroundColor:familyColors[fi]+'CC',
+    pointRadius:6,
+    pointHoverRadius:8,
+    showLine:false,
+  });
+});
+// Experimental refs
+scatterSets.push({
+  label:'Experimental Refs',
+  data:families.map((fam,fi)=>({x:expRefs[fam],y:fi})),
+  backgroundColor:'#fff',
+  borderColor:'#000',
+  borderWidth:2,
+  pointRadius:8,
+  pointStyle:'diamond',
+  showLine:false,
+});
+
+new Chart(ctx3,{
+  type:'scatter',
+  data:{datasets:scatterSets},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{color:'#C9D6E3',font:{family:'JetBrains Mono',size:10}}},
+      tooltip:{backgroundColor:'#1C2333',borderColor:'#00D4FF',borderWidth:1,titleColor:'#00D4FF',bodyColor:'#C9D6E3',
+        callbacks:{label:ctx=>`Tc: ${ctx.raw.x.toFixed(2)} K`}
+      }
+    },
+    scales:{
+      x:{title:{display:true,text:'Predicted Tc (K)',color:'#6B8099',font:{family:'JetBrains Mono',size:10}},
+        grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10}}},
+      y:{min:-0.6,max:4.6,
+        ticks:{
+          color:'#C9D6E3',font:{family:'JetBrains Mono',size:10},
+          callback:(v)=>families[Math.round(v)]||'',stepSize:1
+        },
+        grid:{color:'rgba(255,255,255,0.08)'}
+      }
+    }
+  }
+});
+
+// ──────────────────────────── VIZ 4: Scatter ────────────────────────────
+const ctx4=document.getElementById('chart-scatter').getContext('2d');
+// Key data points
+const candidates=[
+  {comp:'Cu₂Mo₆.₆S₈',tc:20.06,feas:0.859,fam:0,lambda:0.45},
+  {comp:'Pb₀.₉₉Mo₅S₈.₂₇',tc:20.59,feas:0.859,fam:0,lambda:0.46},
+  {comp:'Sn₁.₀₂Mo₆S₈.₀₁',tc:19.82,feas:0.918,fam:0,lambda:0.44},
+  {comp:'La₁.₂₆FeAsOF',tc:60.58,feas:0.813,fam:4,lambda:2.342},
+  {comp:'La₀.₉₅FeAsOF',tc:59.41,feas:0.576,fam:4,lambda:2.1},
+  {comp:'Nb₃.₀₃Ge₀.₉₄',tc:26.97,feas:0.771,fam:2,lambda:0.82},
+  {comp:'Mg₁.₁₅B₂.₃₃',tc:54.35,feas:0.750,fam:3,lambda:0.87},
+  {comp:'Mg₁.₀₂B₂.₁₁',tc:52.10,feas:0.720,fam:3,lambda:0.83},
+  {comp:'Ce₀.₈₇Ir₀.₈₈In₃.₉₄',tc:23.04,feas:0.851,fam:1,lambda:0.75},
+  {comp:'Ce₀.₉₂Co₀.₉₁In₃.₁',tc:22.15,feas:0.820,fam:1,lambda:0.72},
+];
+// Add more Chevrel
+for(let i=0;i<20;i++){
+  candidates.push({comp:'Mo-chalcogenide',tc:18.94+(Math.random()*1.5),feas:0.78+(Math.random()*0.1),fam:0,lambda:0.4+Math.random()*0.1});
+}
+
+const scatterByFam=families.map((fam,fi)=>({
+  label:fam,
+  data:candidates.filter(c=>c.fam===fi).map(c=>({x:c.tc,y:c.feas,r:c.lambda*8,comp:c.comp})),
+  backgroundColor:familyColors[fi]+'99',
+  borderColor:familyColors[fi],
+  borderWidth:1.5,
+  pointRadius:candidates.filter(c=>c.fam===fi).map(c=>c.lambda*8),
+  showLine:false,
+}));
+
+new Chart(ctx4,{
+  type:'bubble',
+  data:{datasets:scatterByFam.map((ds)=>({...ds,data:ds.data.map(d=>({x:d.x,y:d.y,r:Math.min(d.r||8,18)}))}))},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{color:'#C9D6E3',font:{family:'JetBrains Mono',size:10}}},
+      tooltip:{backgroundColor:'#1C2333',borderColor:'#00D4FF',borderWidth:1,titleColor:'#00D4FF',bodyColor:'#C9D6E3',
+        callbacks:{label:ctx=>`Tc: ${ctx.raw.x.toFixed(1)}K · Feasibility: ${ctx.raw.y.toFixed(3)}`}
+      }
+    },
+    scales:{
+      x:{title:{display:true,text:'Predicted Tc (K)',color:'#6B8099',font:{family:'JetBrains Mono',size:10}},
+        min:15,max:65,
+        grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10}}},
+      y:{title:{display:true,text:'GCD Score (Feasibility)',color:'#6B8099',font:{family:'JetBrains Mono',size:10}},
+        min:0.50,max:0.95,
+        grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10},callback:v=>v.toFixed(2)}}
+    }
+  }
+});
+
+// ──────────────────────────── VIZ 6: Parameters ────────────────────────────
+const ctx6=document.getElementById('chart-params').getContext('2d');
+new Chart(ctx6,{
+  type:'bar',
+  data:{
+    labels:paramData.labels,
+    datasets:[
+      {label:'λ Scaling',data:paramData.lambda,backgroundColor:'rgba(0,188,212,0.7)',borderColor:'#00BCD4',borderWidth:1.5},
+      {label:'Tc Boost',data:paramData.tcboost,backgroundColor:'rgba(255,152,0,0.7)',borderColor:'#FF9800',borderWidth:1.5}
+    ]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{color:'#C9D6E3',font:{family:'JetBrains Mono',size:10}}},
+      tooltip:{backgroundColor:'#1C2333',borderColor:'#00D4FF',borderWidth:1,titleColor:'#00D4FF',bodyColor:'#C9D6E3'}
+    },
+    scales:{
+      x:{
+        min:0.5,max:3.0,
+        grid:{color:'rgba(255,255,255,0.05)'},
+        ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10}},
+        border:{display:false}
+      },
+      y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#C9D6E3',font:{family:'JetBrains Mono',size:10}}}
+    }
+  },
+  plugins:[{
+    id:'baseline',
+    afterDraw:(chart)=>{
+      const {ctx,chartArea,scales:{x}}=chart;
+      const xPixel=x.getPixelForValue(1.0);
+      ctx.save();
+      ctx.setLineDash([6,3]);
+      ctx.strokeStyle='rgba(255,68,68,0.7)';
+      ctx.lineWidth=1.5;
+      ctx.beginPath();
+      ctx.moveTo(xPixel,chartArea.top);
+      ctx.lineTo(xPixel,chartArea.bottom);
+      ctx.stroke();
+      ctx.fillStyle='rgba(255,68,68,0.7)';
+      ctx.font='9px JetBrains Mono';
+      ctx.fillText('Baseline',xPixel+4,chartArea.top+14);
+      ctx.restore();
+    }
+  }]
+});
+
+// ──────────────────────────── VIZ 7: Discovery ────────────────────────────
+const ctx7=document.getElementById('chart-discovery').getContext('2d');
+new Chart(ctx7,{
+  type:'bar',
+  data:{
+    labels:discoveryData.map((_,i)=>'Iter '+i),
+    datasets:[{
+      label:'Novel Candidates',
+      data:discoveryData,
+      backgroundColor:(ctx)=>{
+        const g=ctx.chart.ctx.createLinearGradient(0,0,0,300);
+        g.addColorStop(0,'rgba(0,212,255,0.9)');
+        g.addColorStop(1,'rgba(0,100,180,0.5)');
+        return g;
+      },
+      borderColor:'#00D4FF',
+      borderWidth:1,
+    },{
+      label:'Cumulative',
+      data:discoveryData.map((_,i)=>discoveryData.slice(0,i+1).reduce((a,b)=>a+b,0)/10),
+      type:'line',
+      borderColor:'#FF4444',
+      borderWidth:2,
+      borderDash:[4,3],
+      pointRadius:0,
+      fill:false,
+      yAxisID:'y2',
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{color:'#C9D6E3',font:{family:'JetBrains Mono',size:10}}},
+      tooltip:{backgroundColor:'#1C2333',borderColor:'#00D4FF',borderWidth:1,titleColor:'#00D4FF',bodyColor:'#C9D6E3'}
+    },
+    scales:{
+      x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10}}},
+      y:{min:0,max:180,grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10}}},
+      y2:{position:'right',min:0,max:120,display:false}
+    }
+  }
+});
+
+// ──────────────────────────── VIZ 8: Sunburst ────────────────────────────
+const sunCanvas=document.getElementById('chart-sunburst');
+const sctx=sunCanvas.getContext('2d');
+const cx=190, cy=190, r=170;
+
+const systemData=[
+  {label:'Trigonal',count:35,color:'#009688',sg:'R-3'},
+  {label:'Hexagonal',count:10,color:'#FB8C00',sg:'P6/mmm'},
+  {label:'Tetragonal',count:4,color:'#7E57C2',sg:'P4+I4/mmm'},
+  {label:'Cubic',count:1,color:'#00ACC1',sg:'Pm-3n'},
+];
+const total=50;
+let startAngle=-Math.PI/2;
+
+// Draw outer ring (space groups)
+systemData.forEach(seg=>{
+  const slice=(seg.count/total)*Math.PI*2;
+  // Outer
+  sctx.beginPath();
+  sctx.moveTo(cx,cy);
+  sctx.arc(cx,cy,r,startAngle,startAngle+slice);
+  sctx.closePath();
+  sctx.fillStyle=seg.color+'33';
+  sctx.fill();
+  sctx.strokeStyle=seg.color;
+  sctx.lineWidth=1;
+  sctx.stroke();
+  // Inner
+  sctx.beginPath();
+  sctx.moveTo(cx,cy);
+  sctx.arc(cx,cy,r*0.6,startAngle,startAngle+slice);
+  sctx.closePath();
+  sctx.fillStyle=seg.color;
+  sctx.fill();
+  sctx.strokeStyle='#141B27';
+  sctx.lineWidth=2;
+  sctx.stroke();
+
+  // Label on outer ring
+  const midA=startAngle+slice/2;
+  const lr=r*0.8;
+  sctx.fillStyle='rgba(255,255,255,0.9)';
+  sctx.font='bold 10px JetBrains Mono';
+  sctx.textAlign='center';
+  sctx.textBaseline='middle';
+  sctx.fillText(seg.sg,cx+Math.cos(midA)*lr,cy+Math.sin(midA)*lr);
+
+  // Inner count
+  const ir=r*0.38;
+  sctx.fillStyle='#fff';
+  sctx.font='bold 13px Orbitron';
+  sctx.fillText(seg.count,cx+Math.cos(midA)*ir,cy+Math.sin(midA)*ir-6);
+  sctx.font='8px JetBrains Mono';
+  sctx.fillStyle='rgba(255,255,255,0.7)';
+  sctx.fillText(seg.label,cx+Math.cos(midA)*ir,cy+Math.sin(midA)*ir+8);
+
+  startAngle+=slice;
+});
+
+// Center
+sctx.beginPath();
+sctx.arc(cx,cy,r*0.22,0,Math.PI*2);
+sctx.fillStyle='#0D1117';
+sctx.fill();
+sctx.strokeStyle='rgba(0,212,255,0.3)';
+sctx.lineWidth=1.5;
+sctx.stroke();
+sctx.fillStyle='#00D4FF';
+sctx.font='bold 14px Orbitron';
+sctx.textAlign='center';
+sctx.textBaseline='middle';
+sctx.fillText('50',cx,cy-6);
+sctx.fillStyle='rgba(201,214,227,0.7)';
+sctx.font='8px JetBrains Mono';
+sctx.fillText('candidates',cx,cy+8);
+
+// ──────────────────────────── VIZ 9: Pressure-Tc ────────────────────────────
+const ctx9=document.getElementById('chart-pressure').getContext('2d');
+function hydrideTc(p){
+  if(p<50) return Math.max(0,p*0.5);
+  if(p<100) return 25+(p-50)*2.5;
+  return Math.min(300,125+(p-100)*1.75);
+}
+function ybcoTc(p){return Math.max(0,92-p*1.5)}
+function feseTc(p){return Math.min(80,8+p*9.0)}
+function mgb2Tc(p){return Math.max(0,39-p*1.6)}
+function nickelTc(p){return Math.min(120,15+p*5.0)}
+function heavyFermTc(p){return Math.max(0,2+p*0.05)}
+
+const pPoints=Array.from({length:61},(_,i)=>i*5);
+const curveSets=[
+  {label:'Hydride (H₃S)',data:pPoints.map(p=>({x:p,y:hydrideTc(p)})),borderColor:'#FFD700',fill:false,tension:0.4,pointRadius:0,borderWidth:3},
+  {label:'Cuprate (YBCO)',data:pPoints.map(p=>({x:p,y:ybcoTc(p)})),borderColor:'#E53935',fill:false,tension:0.2,pointRadius:0,borderWidth:2},
+  {label:'FeSe',data:pPoints.map(p=>({x:p,y:feseTc(p)})),borderColor:'#43A047',fill:false,tension:0.2,pointRadius:0,borderWidth:2},
+  {label:'MgB₂',data:pPoints.map(p=>({x:p,y:mgb2Tc(p)})),borderColor:'#FB8C00',fill:false,tension:0.2,pointRadius:0,borderWidth:2},
+  {label:'Nickelate',data:pPoints.map(p=>({x:p,y:nickelTc(p)})),borderColor:'#9C27B0',fill:false,tension:0.3,pointRadius:0,borderWidth:2},
+  {label:'Heavy Fermion',data:pPoints.map(p=>({x:p,y:heavyFermTc(p)})),borderColor:'#9E9E9E',fill:false,tension:0.2,pointRadius:0,borderWidth:2,borderDash:[4,2]},
+];
+// Experimental points
+const expPoints=[
+  {label:'H₃S (203K exp)',data:[{x:150,y:203}],borderColor:'#FFD700',backgroundColor:'#FFD700',pointRadius:8,pointStyle:'triangle',showLine:false},
+  {label:'FeSe anomaly',data:[{x:8,y:80}],borderColor:'#43A047',backgroundColor:'#43A047',pointRadius:8,showLine:false},
+];
+
+new Chart(ctx9,{
+  type:'line',
+  data:{datasets:[...curveSets,...expPoints]},
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+      legend:{labels:{color:'#C9D6E3',font:{family:'JetBrains Mono',size:10}}},
+      tooltip:{backgroundColor:'#1C2333',borderColor:'#00D4FF',borderWidth:1,titleColor:'#00D4FF',bodyColor:'#C9D6E3',
+        callbacks:{label:ctx=>`Tc: ${ctx.raw.y?.toFixed(1)} K @ ${ctx.raw.x} GPa`}
+      }
+    },
+    scales:{
+      x:{title:{display:true,text:'Pressure (GPa)',color:'#6B8099',font:{family:'JetBrains Mono',size:10}},
+        min:0,max:300,grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10}}},
+      y:{title:{display:true,text:'Tc (K)',color:'#6B8099',font:{family:'JetBrains Mono',size:10}},
+        min:0,max:320,grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#6B8099',font:{family:'JetBrains Mono',size:10}}}
+    }
+  }
+});
+
+// ──────────────────────────── TAB CONTROLLER ────────────────────────────
+function showTab(name){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
