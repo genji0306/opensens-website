@@ -1,0 +1,212 @@
+{
+  "datacenters": [
+    {
+      "name": "VNPT-IDC Hanoi",
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "lat": 21.0285,
+      "lon": 105.8542,
+      "capacity_mw": 5,
+      "tier": "colocation"
+    },
+    {
+      "name": "Viettel IDC Hanoi",
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "lat": 21.0045,
+      "lon": 105.844,
+      "capacity_mw": 10,
+      "tier": "colocation"
+    },
+    {
+      "name": "FPT Data Center Hanoi",
+      "city": "Hoa Lac",
+      "country": "Vietnam",
+      "lat": 21.013,
+      "lon": 105.525,
+      "capacity_mw": 3,
+      "tier": "colocation"
+    },
+    {
+      "name": "CMC Data Center Hanoi",
+      "city": "Hanoi",
+      "country": "Vietnam",
+      "lat": 21.0035,
+      "lon": 105.82,
+      "capacity_mw": 4,
+      "tier": "colocation"
+    },
+    {
+      "name": "VNPT-IDC HCMC",
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "lat": 10.7769,
+      "lon": 106.7009,
+      "capacity_mw": 8,
+      "tier": "colocation"
+    },
+    {
+      "name": "Viettel IDC HCMC",
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "lat": 10.85,
+      "lon": 106.63,
+      "capacity_mw": 12,
+      "tier": "colocation"
+    },
+    {
+      "name": "NTT HCMC1",
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "lat": 10.8,
+      "lon": 106.65,
+      "capacity_mw": 6,
+      "tier": "colocation"
+    },
+    {
+      "name": "AWS Local Zone HCMC",
+      "city": "Ho Chi Minh City",
+      "country": "Vietnam",
+      "lat": 10.823,
+      "lon": 106.6297,
+      "capacity_mw": null,
+      "tier": "hyperscale"
+    },
+    {
+      "name": "Equinix SG1",
+      "city": "Singapore",
+      "country": "Singapore",
+      "lat": 1.329,
+      "lon": 103.85,
+      "capacity_mw": 25,
+      "tier": "colocation"
+    },
+    {
+      "name": "Digital Realty SIN10",
+      "city": "Singapore",
+      "country": "Singapore",
+      "lat": 1.34,
+      "lon": 103.71,
+      "capacity_mw": 30,
+      "tier": "colocation"
+    },
+    {
+      "name": "AWS ap-southeast-1",
+      "city": "Singapore",
+      "country": "Singapore",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "capacity_mw": 100,
+      "tier": "hyperscale"
+    },
+    {
+      "name": "Google Cloud SG",
+      "city": "Singapore",
+      "country": "Singapore",
+      "lat": 1.333,
+      "lon": 103.745,
+      "capacity_mw": 80,
+      "tier": "hyperscale"
+    },
+    {
+      "name": "Azure SEA",
+      "city": "Singapore",
+      "country": "Singapore",
+      "lat": 1.29,
+      "lon": 103.851,
+      "capacity_mw": 60,
+      "tier": "hyperscale"
+    },
+    {
+      "name": "TRUE IDC Bangkok",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "lat": 13.7563,
+      "lon": 100.5018,
+      "capacity_mw": 15,
+      "tier": "colocation"
+    },
+    {
+      "name": "AWS ap-southeast-7",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "lat": 13.73,
+      "lon": 100.52,
+      "capacity_mw": null,
+      "tier": "hyperscale"
+    },
+    {
+      "name": "AIMS Data Centre",
+      "city": "Kuala Lumpur",
+      "country": "Malaysia",
+      "lat": 3.139,
+      "lon": 101.6869,
+      "capacity_mw": 10,
+      "tier": "colocation"
+    },
+    {
+      "name": "YTL DC Johor",
+      "city": "Johor",
+      "country": "Malaysia",
+      "lat": 1.4927,
+      "lon": 103.7414,
+      "capacity_mw": 500,
+      "tier": "hyperscale"
+    },
+    {
+      "name": "DCI Indonesia Jakarta",
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "lat": -6.2088,
+      "lon": 106.8456,
+      "capacity_mw": 20,
+      "tier": "colocation"
+    },
+    {
+      "name": "NeutraDC Jakarta",
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "lat": -6.26,
+      "lon": 106.78,
+      "capacity_mw": 15,
+      "tier": "colocation"
+    }
+  ],
+  "cables": [
+    {
+      "name": "APG Landing Da Nang",
+      "landing_lat": null,
+      "landing_lon": null,
+      "capacity_tbps": null,
+      "length_km": null
+    },
+    {
+      "name": "AAG Landing Vung Tau",
+      "landing_lat": null,
+      "landing_lon": null,
+      "capacity_tbps": null,
+      "length_km": null
+    },
+    {
+      "name": "SMW3 Landing Da Nang",
+      "landing_lat": null,
+      "landing_lon": null,
+      "capacity_tbps": null,
+      "length_km": null
+    },
+    {
+      "name": "ADC Landing Quy Nhon",
+      "landing_lat": null,
+      "landing_lon": null,
+      "capacity_tbps": null,
+      "length_km": null
+    },
+    {
+      "name": "SJC Landing Singapore",
+      "landing_lat": null,
+      "landing_lon": null,
+      "capacity_tbps": null,
+      "length_km": null
+    }
+  ]
+}

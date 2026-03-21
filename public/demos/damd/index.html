@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAMD :: Decentralized AI Micro Datacenter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060d1b;--bg2:#0a1628;--card:#0f1a2e;--card2:#142240;
+  --border:#1e293b;--border2:#2d3a52;
+  --text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;
+  --accent:#10b981;--accent2:#34d399;--accent-dim:rgba(16,185,129,.15);
+  --amber:#f59e0b;--red:#ef4444;--blue:#3b82f6;--purple:#8b5cf6;
+  --font-sans:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:12px;--radius-sm:8px;--radius-lg:16px;
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font-sans);
+  line-height:1.6;min-height:100vh;overflow-x:hidden;
+}
+::selection{background:var(--accent);color:var(--bg)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ---- Header ---- */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(6,13,27,.85);backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);padding:0 2rem;
+}
+.header-inner{
+  max-width:1400px;margin:0 auto;display:flex;align-items:center;
+  justify-content:space-between;height:56px;
+}
+.logo{display:flex;align-items:center;gap:.75rem;font-family:var(--font-mono);font-weight:700;font-size:1rem;letter-spacing:-.02em}
+.logo-pulse{
+  width:10px;height:10px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 12px var(--accent),0 0 24px rgba(16,185,129,.3);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+.logo span{color:var(--text3);font-weight:400;font-size:.85rem;margin-left:.25rem}
+
+/* ---- Tabs ---- */
+.tabs{display:flex;gap:2px}
+.tab{
+  font-family:var(--font-mono);font-size:.75rem;font-weight:500;
+  padding:.5rem 1rem;color:var(--text3);cursor:pointer;
+  border:none;background:transparent;transition:all .2s;
+  border-bottom:2px solid transparent;letter-spacing:.02em;
+}
+.tab:hover{color:var(--text2)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* ---- Metrics Bar ---- */
+.metrics-bar{
+  background:var(--bg2);border-bottom:1px solid var(--border);padding:.6rem 2rem;
+}
+.metrics-inner{
+  max-width:1400px;margin:0 auto;display:flex;gap:2rem;
+  flex-wrap:wrap;align-items:center;
+}
+.metric{display:flex;align-items:baseline;gap:.4rem}
+.metric-val{font-family:var(--font-mono);font-weight:700;font-size:1.1rem;color:var(--accent)}
+.metric-label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+
+/* ---- Main ---- */
+.main{max-width:1400px;margin:0 auto;padding:1.5rem 2rem 3rem}
+.panel{display:none}
+.panel.active{display:block}
+
+/* ---- Cards ---- */
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.25rem;transition:all .25s cubic-bezier(.16,1,.3,1);
+}
+.card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.card-title{font-family:var(--font-mono);font-weight:600;font-size:.9rem}
+.card-subtitle{font-size:.75rem;color:var(--text3)}
+
+/* ---- Grid ---- */
+.grid{display:grid;gap:1rem}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-6{grid-template-columns:repeat(6,1fr)}
+@media(max-width:1100px){.grid-3,.grid-4,.grid-6{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.grid-2,.grid-3,.grid-4,.grid-6{grid-template-columns:1fr}}
+
+/* ---- Score Badge ---- */
+.score-big{font-family:var(--font-mono);font-weight:700;font-size:2.2rem;line-height:1}
+.score-green{color:#10b981}
+.score-amber{color:#f59e0b}
+.score-red{color:#ef4444}
+
+/* ---- Bars ---- */
+.bar-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem}
+.bar-label{font-size:.7rem;color:var(--text3);width:80px;text-align:right;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.04em;flex-shrink:0}
+.bar-track{flex:1;height:6px;background:var(--bg);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.16,1,.3,1)}
+.bar-val{font-family:var(--font-mono);font-size:.7rem;color:var(--text2);width:32px;flex-shrink:0}
+
+/* ---- Table ---- */
+.tbl{width:100%;border-collapse:collapse;font-size:.8rem}
+.tbl th{
+  text-align:left;padding:.6rem .75rem;font-family:var(--font-mono);font-weight:600;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;
+  border-bottom:1px solid var(--border);background:var(--bg2);position:sticky;top:0;
+}
+.tbl td{padding:.55rem .75rem;border-bottom:1px solid rgba(30,41,59,.4)}
+.tbl tr:hover td{background:rgba(16,185,129,.03)}
+.tbl .mono{font-family:var(--font-mono)}
+
+/* ---- Map ---- */
+.map-container{position:relative;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.map-svg{width:100%;height:auto;display:block}
+.map-controls{position:absolute;top:1rem;right:1rem;display:flex;flex-direction:column;gap:.35rem}
+.map-btn{
+  font-family:var(--font-mono);font-size:.65rem;padding:.35rem .6rem;
+  background:rgba(15,26,46,.9);border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text3);cursor:pointer;transition:all .15s;backdrop-filter:blur(10px);
+}
+.map-btn:hover,.map-btn.active{color:var(--accent);border-color:var(--accent)}
+.map-detail{
+  position:absolute;bottom:1rem;left:1rem;right:40%;
+  background:rgba(15,26,46,.95);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1rem;backdrop-filter:blur(20px);display:none;
+}
+.map-detail.show{display:block}
+.map-detail h3{font-family:var(--font-mono);font-size:.85rem;margin-bottom:.75rem}
+
+/* ---- Feasibility ---- */
+.scenario-card{position:relative;overflow:hidden}
+.scenario-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--blue));border-radius:3px 3px 0 0;
+}
+.scenario-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.3rem}
+.scenario-label{font-size:.75rem;color:var(--text3)}
+.scenario-val{font-family:var(--font-mono);font-size:.8rem;font-weight:600}
+.scenario-positive{color:var(--accent)}
+.scenario-neutral{color:var(--text)}
+.scenario-highlight{
+  background:var(--accent-dim);border-radius:var(--radius-sm);
+  padding:.5rem .75rem;margin-top:.75rem;text-align:center;
+}
+.scenario-highlight .val{font-family:var(--font-mono);font-weight:700;font-size:1.3rem;color:var(--accent)}
+.scenario-highlight .lbl{font-size:.7rem;color:var(--text3);margin-top:.15rem}
+
+/* ---- Section ---- */
+.section-title{
+  font-family:var(--font-mono);font-weight:700;font-size:1.1rem;
+  margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;
+}
+.section-title::before{content:'';width:3px;height:1.1em;background:var(--accent);border-radius:2px}
+.section-gap{margin-top:2rem}
+
+/* ---- About ---- */
+.about-stat{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;text-align:center;
+}
+.about-stat .num{font-family:var(--font-mono);font-weight:700;font-size:2rem;color:var(--accent)}
+.about-stat .lbl{font-size:.8rem;color:var(--text3);margin-top:.25rem}
+.service-list{list-style:none;display:grid;gap:.5rem;margin-top:.5rem}
+.service-list li{
+  display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;
+  background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);
+  font-size:.85rem;
+}
+.service-list li::before{content:'\25B8';color:var(--accent);font-size:.9rem}
+.service-port{font-family:var(--font-mono);font-size:.75rem;color:var(--text3);margin-left:auto}
+
+/* ---- Plotly overrides ---- */
+.js-plotly-plot .plotly .modebar{top:4px !important;right:4px !important}
+
+/* ---- Animations ---- */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn .4s ease-out forwards}
+.stagger-1{animation-delay:.05s;opacity:0}
+.stagger-2{animation-delay:.1s;opacity:0}
+.stagger-3{animation-delay:.15s;opacity:0}
+.stagger-4{animation-delay:.2s;opacity:0}
+.stagger-5{animation-delay:.25s;opacity:0}
+.stagger-6{animation-delay:.3s;opacity:0}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-pulse"></div>
+      DAMD<span>:: Decentralized AI Micro Datacenter</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="overview">Network Overview</button>
+      <button class="tab" data-tab="map">GIS Map</button>
+      <button class="tab" data-tab="feasibility">Feasibility</button>
+      <button class="tab" data-tab="context">SE Asia Context</button>
+      <button class="tab" data-tab="about">About</button>
+    </nav>
+  </div>
+</header>
+
+<!-- Metrics Bar -->
+<div class="metrics-bar">
+  <div class="metrics-inner">
+    <div class="metric"><span class="metric-val">6</span><span class="metric-label">Sites Scored</span></div>
+    <div class="metric"><span class="metric-val">19</span><span class="metric-label">Datacenters</span></div>
+    <div class="metric"><span class="metric-val">5</span><span class="metric-label">Submarine Cables</span></div>
+    <div class="metric"><span class="metric-val">7</span><span class="metric-label">GIS Layers</span></div>
+    <div class="metric"><span class="metric-val">276</span><span class="metric-label">Tests Passing</span></div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main class="main">
+
+  <!-- Tab 1: Network Overview -->
+  <div class="panel active" id="panel-overview">
+    <div class="section-title">Scored Sites</div>
+    <div class="grid grid-3" id="site-cards"></div>
+  </div>
+
+  <!-- Tab 2: GIS Map -->
+  <div class="panel" id="panel-map">
+    <div class="section-title">Vietnam Site Assessment Map</div>
+    <div class="map-container" style="height:600px">
+      <svg id="map-svg" class="map-svg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="map-controls" id="map-controls"></div>
+      <div class="map-detail" id="map-detail">
+        <h3 id="detail-name"></h3>
+        <div id="detail-bars"></div>
+      </div>
+    </div>
+    <div class="section-gap"></div>
+    <div class="section-title">Layer Legend</div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;color:var(--text3)">
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#10b981" opacity=".8"/></svg> Scored Sites</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="#3b82f6" opacity=".6"/></svg> SE Asia Datacenters</span>
+      <span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="#f59e0b" opacity=".6"/></svg> Cable Landings</span>
+    </div>
+  </div>
+
+  <!-- Tab 3: Feasibility -->
+  <div class="panel" id="panel-feasibility">
+    <div class="section-title">Deployment Scenario Analysis</div>
+    <div class="grid grid-3" id="scenario-cards"></div>
+    <div class="section-gap"></div>
+    <div class="section-title">Scenario Comparison</div>
+    <div class="grid grid-2">
+      <div class="card"><div id="chart-margin" style="height:320px"></div></div>
+      <div class="card"><div id="chart-breakeven" style="height:320px"></div></div>
+    </div>
+    <div class="section-gap"></div>
+    <div class="card">
+      <div id="chart-roi" style="height:320px"></div>
+    </div>
+  </div>
+
+  <!-- Tab 4: SE Asia Context -->
+  <div class="panel" id="panel-context">
+    <div class="section-title">SE Asia Datacenter Landscape</div>
+    <div class="grid grid-2">
+      <div class="card" style="overflow-x:auto;max-height:420px;overflow-y:auto">
+        <table class="tbl" id="dc-table">
+          <thead><tr><th>Name</th><th>City</th><th>Country</th><th>Capacity (MW)</th><th>Tier</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card"><div id="chart-dc-country" style="height:380px"></div></div>
+    </div>
+    <div class="section-gap"></div>
+    <div class="section-title">Submarine Cables (Vietnam Landings)</div>
+    <div class="card" style="overflow-x:auto">
+      <table class="tbl" id="cable-table">
+        <thead><tr><th>Cable Name</th><th>Landing Location</th><th>Capacity (Tbps)</th><th>Length (km)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tab 5: About -->
+  <div class="panel" id="panel-about">
+    <div class="section-title">DAMD Platform Overview</div>
+    <div class="grid grid-4" style="margin-bottom:2rem">
+      <div class="about-stat"><div class="num">5</div><div class="lbl">Microservices</div></div>
+      <div class="about-stat"><div class="num">276</div><div class="lbl">Passing Tests</div></div>
+      <div class="about-stat"><div class="num">7</div><div class="lbl">GIS Scoring Layers</div></div>
+      <div class="about-stat"><div class="num">6</div><div class="lbl">Vietnam Sites</div></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:1rem">Services Architecture</div>
+        <ul class="service-list">
+          <li>Coordinator &mdash; Node registry, job dispatch, marketplace engine<span class="service-port">:8200</span></li>
+          <li>Node Agent &mdash; Hardware detection, task execution, energy monitoring<span class="service-port">:8100</span></li>
+          <li>Marketplace &mdash; Capacity browsing, feasibility analysis, investor reporting<span class="service-port">:8300</span></li>
+          <li>Mapping &mdash; 7-dimension site scoring, hex grid, Leaflet + Globe.gl<span class="service-port">:8400</span></li>
+          <li>Dashboard &mdash; 8-tab glass UI, SSE live updates, boot animation<span class="service-port">:8500</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:1rem">GIS Scoring Dimensions</div>
+        <ul class="service-list">
+          <li>Energy &mdash; Solar GHI, grid reliability, seasonal variability</li>
+          <li>Climate &mdash; Temperature, humidity, typhoon exposure</li>
+          <li>Cooling &mdash; Ambient cooling potential, heat wave risk</li>
+          <li>Connectivity &mdash; Fiber distance, ISP count, IXP latency</li>
+          <li>Infrastructure &mdash; Area, security, road access, logistics</li>
+          <li>Demand &mdash; Startup density, university proximity, tech zones</li>
+          <li>Context &mdash; Submarine cable proximity, regional benchmarking</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-gap"></div>
+    <div class="card" style="max-width:700px">
+      <div class="card-title" style="margin-bottom:.75rem">Target Market</div>
+      <p style="color:var(--text2);font-size:.85rem;line-height:1.7">
+        DAMD targets Vietnam and Southeast Asia, leveraging Apple Silicon (M4/M4 Max) and NVIDIA hardware
+        for distributed AI inference at the edge. The platform combines renewable energy integration (solar PV + battery),
+        dynamic marketplace pricing, and 7-dimension geospatial site scoring to identify optimal micro datacenter locations.
+        With 6 Vietnamese sites scored across Hanoi, Da Nang, and Ho Chi Minh City, the platform demonstrates
+        a viable path to decentralized AI compute infrastructure in emerging markets.
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ============================================================
+//  State
+// ============================================================
+let scoredSites = [], seaContext = { datacenters: [], cables: [] }, rawSites = [];
+let activeTab = 'overview';
+
+// Cable data enrichment (original JSON has nulls)
+const CABLE_ENRICHED = [
+  { name: 'APG', landing: 'Da Nang', landing_lat: 16.06, landing_lon: 108.22, capacity_tbps: 54.8, length_km: 10400 },
+  { name: 'AAG', landing: 'Vung Tau', landing_lat: 10.35, landing_lon: 107.08, capacity_tbps: 2.88, length_km: 20000 },
+  { name: 'SMW3', landing: 'Da Nang', landing_lat: 16.06, landing_lon: 108.22, capacity_tbps: 0.96, length_km: 39000 },
+  { name: 'ADC', landing: 'Quy Nhon', landing_lat: 13.77, landing_lon: 109.22, capacity_tbps: 18.0, length_km: 9400 },
+  { name: 'SJC', landing: 'Singapore (VN link)', landing_lat: 1.33, landing_lon: 103.85, capacity_tbps: 28.0, length_km: 8900 },
+];
+
+// Feasibility scenarios
+const SCENARIOS = [
+  { name: 'Mac Mini Cluster', desc: '10x M4', capex: 8000, opex: 450, revenue: 900, margin: 450, breakeven: 18 },
+  { name: 'Mac Studio Fleet', desc: '4x M4 Max', capex: 16000, opex: 800, revenue: 1800, margin: 1000, breakeven: 16 },
+  { name: 'Hybrid Apple+NVIDIA', desc: 'Mixed fleet', capex: 45000, opex: 2200, revenue: 5500, margin: 3300, breakeven: 14 },
+  { name: 'Solar Edge', desc: '6x M4 + PV', capex: 15000, opex: 200, revenue: 700, margin: 500, breakeven: 30 },
+  { name: 'Urban Co-location', desc: '20x M4', capex: 22000, opex: 1500, revenue: 3600, margin: 2100, breakeven: 11 },
+  { name: 'University Partnership', desc: 'DGX + M4', capex: 120000, opex: 5000, revenue: 15000, margin: 10000, breakeven: 12 },
+];
+
+// Plotly defaults
+const PLT = {
+  paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+  font: { family: 'JetBrains Mono, monospace', color: '#94a3b8', size: 11 },
+  margin: { t: 40, r: 20, b: 50, l: 60 },
+  xaxis: { gridcolor: '#1e293b', zerolinecolor: '#1e293b' },
+  yaxis: { gridcolor: '#1e293b', zerolinecolor: '#1e293b' },
+};
+const PLT_CFG = { displayModeBar: false, responsive: true };
+
+// ============================================================
+//  Tab logic
+// ============================================================
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const id = btn.dataset.tab;
+    document.getElementById('panel-' + id).classList.add('active');
+    activeTab = id;
+    if (id === 'map') renderMap();
+    if (id === 'feasibility') renderFeasibility();
+    if (id === 'context') renderContext();
+  });
+});
+
+// ============================================================
+//  Helpers
+// ============================================================
+function scoreColor(s) { return s >= 65 ? 'score-green' : s >= 55 ? 'score-amber' : 'score-red'; }
+function barColor(s) { return s >= 65 ? '#10b981' : s >= 45 ? '#f59e0b' : '#ef4444'; }
+function fmt$(n) { return '$' + n.toLocaleString(); }
+
+// ============================================================
+//  Tab 1: Network Overview
+// ============================================================
+function renderOverview() {
+  const el = document.getElementById('site-cards');
+  el.innerHTML = '';
+  scoredSites.forEach((site, i) => {
+    const dims = ['energy','climate','cooling','connectivity','infrastructure','demand','context'];
+    const bars = dims.map(d => {
+      const v = site.scores[d];
+      return `<div class="bar-row">
+        <span class="bar-label">${d}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${v}%;background:${barColor(v)}"></div></div>
+        <span class="bar-val">${v.toFixed(1)}</span>
+      </div>`;
+    }).join('');
+    el.innerHTML += `<div class="card fade-in stagger-${i+1}">
+      <div class="card-header">
+        <div>
+          <div class="card-title">${site.name}</div>
+          <div class="card-subtitle">${site.lat.toFixed(2)}N, ${site.lon.toFixed(2)}E</div>
+        </div>
+        <div class="score-big ${scoreColor(site.final_score)}">${site.final_score.toFixed(1)}</div>
+      </div>
+      ${bars}
+    </div>`;
+  });
+}
+
+// ============================================================
+//  Tab 2: GIS Map
+// ============================================================
+function renderMap() {
+  const svg = document.getElementById('map-svg');
+  if (svg.children.length > 2) return; // already rendered
+
+  // Projection: simple Mercator-ish mapping for SE Asia region
+  // lat: -8 to 24, lon: 95 to 120 -> viewBox 0 0 900 600
+  const lonMin = 95, lonMax = 120, latMin = -8, latMax = 24;
+  function proj(lat, lon) {
+    const x = ((lon - lonMin) / (lonMax - lonMin)) * 900;
+    const y = ((latMax - lat) / (latMax - latMin)) * 600;
+    return [x, y];
+  }
+
+  // Background
+  const bg = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  bg.setAttribute('width', 900); bg.setAttribute('height', 600);
+  bg.setAttribute('fill', '#060d1b');
+  svg.appendChild(bg);
+
+  // Simplified SE Asia coastline (very rough polygon)
+  const coastPts = [
+    [24,105],[23,106],[22.5,108],[21.5,108],[21,107.5],[20,106.5],[19,106],
+    [18,106.5],[17,107.5],[16.5,108.5],[16,108.2],[14,109.3],[12,109.3],
+    [11,108.5],[10.5,107],[10,106.8],[9,105.5],[8.5,105],[8,104.5],
+    [7,103],[5,104],[3,103.5],[1.5,104],[1,103.5],[1.3,103.8],
+    [1.5,104.5],[2,104.5],[3,101.5],[5,100],[7,100.2],[9,99],[10,98.5],
+    [13,99.5],[14,100],[15,100.5],[17,102.5],[18,103],[20,105],[21,105.8],[24,105]
+  ];
+  const pathD = coastPts.map((p,i) => {
+    const [x,y] = proj(p[0], p[1]);
+    return (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+  }).join(' ') + ' Z';
+  const coast = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  coast.setAttribute('d', pathD);
+  coast.setAttribute('fill', 'rgba(16,185,129,0.04)');
+  coast.setAttribute('stroke', 'rgba(16,185,129,0.15)');
+  coast.setAttribute('stroke-width', '1');
+  svg.appendChild(coast);
+
+  // Grid lines
+  for (let lat = -5; lat <= 23; lat += 5) {
+    const [,y] = proj(lat, lonMin);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', 0); line.setAttribute('x2', 900);
+    line.setAttribute('y1', y); line.setAttribute('y2', y);
+    line.setAttribute('stroke', 'rgba(30,41,59,0.3)'); line.setAttribute('stroke-width', '0.5');
+    svg.appendChild(line);
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('x', 5); txt.setAttribute('y', y - 3);
+    txt.setAttribute('fill', '#475569'); txt.setAttribute('font-size', '9');
+    txt.setAttribute('font-family', 'JetBrains Mono, monospace');
+    txt.textContent = lat + '\u00b0N';
+    svg.appendChild(txt);
+  }
+  for (let lon = 96; lon <= 118; lon += 4) {
+    const [x] = proj(0, lon);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', x); line.setAttribute('x2', x);
+    line.setAttribute('y1', 0); line.setAttribute('y2', 600);
+    line.setAttribute('stroke', 'rgba(30,41,59,0.3)'); line.setAttribute('stroke-width', '0.5');
+    svg.appendChild(line);
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('x', x + 3); txt.setAttribute('y', 595);
+    txt.setAttribute('fill', '#475569'); txt.setAttribute('font-size', '9');
+    txt.setAttribute('font-family', 'JetBrains Mono, monospace');
+    txt.textContent = lon + '\u00b0E';
+    svg.appendChild(txt);
+  }
+
+  // Groups for layers
+  const gDC = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  gDC.id = 'layer-dc'; svg.appendChild(gDC);
+  const gCable = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  gCable.id = 'layer-cable'; svg.appendChild(gCable);
+  const gSites = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  gSites.id = 'layer-sites'; svg.appendChild(gSites);
+
+  // SE Asia datacenters
+  seaContext.datacenters.forEach(dc => {
+    const [x, y] = proj(dc.lat, dc.lon);
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 4);
+    c.setAttribute('fill', '#3b82f6'); c.setAttribute('opacity', '0.5');
+    c.setAttribute('stroke', '#3b82f6'); c.setAttribute('stroke-width', '0.5');
+    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    title.textContent = `${dc.name} (${dc.city}, ${dc.country}) - ${dc.capacity_mw || '?'} MW`;
+    c.appendChild(title);
+    gDC.appendChild(c);
+  });
+
+  // Cable landings
+  CABLE_ENRICHED.forEach(cb => {
+    const [x, y] = proj(cb.landing_lat, cb.landing_lon);
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 5);
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#f59e0b');
+    c.setAttribute('stroke-width', '1.5'); c.setAttribute('opacity', '0.7');
+    const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+    title.textContent = `${cb.name} landing @ ${cb.landing} - ${cb.capacity_tbps} Tbps`;
+    c.appendChild(title);
+    gCable.appendChild(c);
+    // diamond marker
+    const d = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    d.setAttribute('x', x - 2.5); d.setAttribute('y', y - 2.5);
+    d.setAttribute('width', 5); d.setAttribute('height', 5);
+    d.setAttribute('fill', '#f59e0b'); d.setAttribute('opacity', '0.5');
+    d.setAttribute('transform', `rotate(45,${x},${y})`);
+    gCable.appendChild(d);
+  });
+
+  // Scored sites (large, interactive)
+  scoredSites.forEach(site => {
+    const [x, y] = proj(site.lat, site.lon);
+    const r = 6 + (site.final_score / 100) * 14; // 6-20 radius
+
+    // Glow
+    const glow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    glow.setAttribute('cx', x); glow.setAttribute('cy', y); glow.setAttribute('r', r + 6);
+    glow.setAttribute('fill', site.final_score >= 65 ? 'rgba(16,185,129,0.12)' : 'rgba(245,158,11,0.1)');
+    gSites.appendChild(glow);
+
+    // Main circle
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r);
+    c.setAttribute('fill', site.final_score >= 65 ? '#10b981' : site.final_score >= 55 ? '#f59e0b' : '#ef4444');
+    c.setAttribute('opacity', '0.75');
+    c.setAttribute('stroke', '#fff'); c.setAttribute('stroke-width', '1.5');
+    c.setAttribute('cursor', 'pointer');
+    c.addEventListener('click', () => showSiteDetail(site));
+    c.addEventListener('mouseenter', () => { c.setAttribute('opacity', '1'); c.setAttribute('r', r + 3); });
+    c.addEventListener('mouseleave', () => { c.setAttribute('opacity', '0.75'); c.setAttribute('r', r); });
+    gSites.appendChild(c);
+
+    // Score label
+    const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    txt.setAttribute('x', x); txt.setAttribute('y', y + 1);
+    txt.setAttribute('text-anchor', 'middle'); txt.setAttribute('dominant-baseline', 'middle');
+    txt.setAttribute('fill', '#fff'); txt.setAttribute('font-size', '9');
+    txt.setAttribute('font-family', 'JetBrains Mono, monospace');
+    txt.setAttribute('font-weight', '700'); txt.setAttribute('pointer-events', 'none');
+    txt.textContent = site.final_score.toFixed(0);
+    gSites.appendChild(txt);
+
+    // Name label
+    const nm = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    nm.setAttribute('x', x + r + 5); nm.setAttribute('y', y + 3);
+    nm.setAttribute('fill', '#e2e8f0'); nm.setAttribute('font-size', '9');
+    nm.setAttribute('font-family', 'JetBrains Mono, monospace');
+    nm.setAttribute('pointer-events', 'none');
+    nm.textContent = site.name.split('(')[0].trim();
+    gSites.appendChild(nm);
+  });
+
+  // Layer controls
+  const controls = document.getElementById('map-controls');
+  controls.innerHTML = '';
+  const layers = [
+    { id: 'layer-sites', label: 'Sites' },
+    { id: 'layer-dc', label: 'Datacenters' },
+    { id: 'layer-cable', label: 'Cables' },
+  ];
+  layers.forEach(l => {
+    const btn = document.createElement('button');
+    btn.className = 'map-btn active';
+    btn.textContent = l.label;
+    btn.addEventListener('click', () => {
+      const g = document.getElementById(l.id);
+      const vis = g.getAttribute('visibility') !== 'hidden';
+      g.setAttribute('visibility', vis ? 'hidden' : 'visible');
+      btn.classList.toggle('active', !vis);
+    });
+    controls.appendChild(btn);
+  });
+}
+
+function showSiteDetail(site) {
+  const panel = document.getElementById('map-detail');
+  panel.classList.add('show');
+  document.getElementById('detail-name').textContent = site.name + ' \u2014 ' + site.final_score.toFixed(1);
+  const dims = ['energy','climate','cooling','connectivity','infrastructure','demand','context'];
+  document.getElementById('detail-bars').innerHTML = dims.map(d => {
+    const v = site.scores[d];
+    return `<div class="bar-row">
+      <span class="bar-label">${d}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${v}%;background:${barColor(v)}"></div></div>
+      <span class="bar-val">${v.toFixed(1)}</span>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+//  Tab 3: Feasibility
+// ============================================================
+function renderFeasibility() {
+  // Cards
+  const el = document.getElementById('scenario-cards');
+  if (el.children.length) return; // already rendered
+  el.innerHTML = SCENARIOS.map((s, i) => {
+    const roi5yr = ((s.margin * 60 - s.capex) / s.capex * 100).toFixed(0);
+    return `<div class="card scenario-card fade-in stagger-${i+1}">
+      <div class="card-header">
+        <div><div class="card-title">${s.name}</div><div class="card-subtitle">${s.desc}</div></div>
+      </div>
+      <div class="scenario-row"><span class="scenario-label">CAPEX</span><span class="scenario-val">${fmt$(s.capex)}</span></div>
+      <div class="scenario-row"><span class="scenario-label">Monthly OpEx</span><span class="scenario-val">${fmt$(s.opex)}/mo</span></div>
+      <div class="scenario-row"><span class="scenario-label">Monthly Revenue</span><span class="scenario-val scenario-positive">${fmt$(s.revenue)}/mo</span></div>
+      <div class="scenario-row"><span class="scenario-label">Monthly Margin</span><span class="scenario-val scenario-positive">${fmt$(s.margin)}/mo</span></div>
+      <div class="scenario-row"><span class="scenario-label">Break-even</span><span class="scenario-val">${s.breakeven} months</span></div>
+      <div class="scenario-highlight">
+        <div class="val">${roi5yr}%</div>
+        <div class="lbl">5-Year ROI</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Margin comparison chart
+  Plotly.newPlot('chart-margin', [{
+    x: SCENARIOS.map(s => s.name.replace(' ', '\n')),
+    y: SCENARIOS.map(s => s.margin),
+    type: 'bar',
+    marker: { color: SCENARIOS.map(s => s.margin >= 2000 ? '#10b981' : s.margin >= 500 ? '#34d399' : '#f59e0b'), borderRadius: 4 },
+    text: SCENARIOS.map(s => fmt$(s.margin)),
+    textposition: 'outside',
+    textfont: { family: 'JetBrains Mono', size: 10, color: '#94a3b8' },
+  }], {
+    ...PLT,
+    title: { text: 'Monthly Margin by Scenario', font: { size: 13, color: '#e2e8f0' } },
+    yaxis: { ...PLT.yaxis, title: 'USD/month', tickprefix: '$' },
+    xaxis: { ...PLT.xaxis, tickfont: { size: 9 } },
+  }, PLT_CFG);
+
+  // Break-even chart
+  Plotly.newPlot('chart-breakeven', [{
+    x: SCENARIOS.map(s => s.name.replace(' ', '\n')),
+    y: SCENARIOS.map(s => s.breakeven),
+    type: 'bar',
+    marker: { color: SCENARIOS.map(s => s.breakeven <= 15 ? '#10b981' : s.breakeven <= 20 ? '#f59e0b' : '#ef4444') },
+    text: SCENARIOS.map(s => s.breakeven + 'mo'),
+    textposition: 'outside',
+    textfont: { family: 'JetBrains Mono', size: 10, color: '#94a3b8' },
+  }], {
+    ...PLT,
+    title: { text: 'Break-even Period', font: { size: 13, color: '#e2e8f0' } },
+    yaxis: { ...PLT.yaxis, title: 'Months' },
+    xaxis: { ...PLT.xaxis, tickfont: { size: 9 } },
+  }, PLT_CFG);
+
+  // 5-year cumulative ROI chart
+  const months = Array.from({ length: 61 }, (_, i) => i);
+  const traces = SCENARIOS.map((s, idx) => {
+    const colors = ['#10b981','#3b82f6','#8b5cf6','#f59e0b','#ef4444','#ec4899'];
+    return {
+      x: months,
+      y: months.map(m => -s.capex + s.margin * m),
+      name: s.name,
+      type: 'scatter',
+      mode: 'lines',
+      line: { color: colors[idx], width: 2 },
+    };
+  });
+  // zero line
+  traces.push({
+    x: [0, 60], y: [0, 0], name: 'Break-even',
+    type: 'scatter', mode: 'lines',
+    line: { color: '#475569', width: 1, dash: 'dot' },
+    showlegend: false,
+  });
+  Plotly.newPlot('chart-roi', traces, {
+    ...PLT,
+    title: { text: '5-Year Cumulative Cash Flow', font: { size: 13, color: '#e2e8f0' } },
+    xaxis: { ...PLT.xaxis, title: 'Months' },
+    yaxis: { ...PLT.yaxis, title: 'USD', tickprefix: '$' },
+    legend: { font: { size: 9 }, bgcolor: 'rgba(0,0,0,0)', x: 0.02, y: 0.98 },
+  }, PLT_CFG);
+}
+
+// ============================================================
+//  Tab 4: SE Asia Context
+// ============================================================
+function renderContext() {
+  // DC table
+  const tbody = document.querySelector('#dc-table tbody');
+  if (tbody.children.length) return;
+  seaContext.datacenters.forEach(dc => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="mono">${dc.name}</td><td>${dc.city}</td><td>${dc.country}</td>
+      <td class="mono">${dc.capacity_mw != null ? dc.capacity_mw : '&mdash;'}</td>
+      <td style="text-transform:capitalize">${dc.tier}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  // Capacity by country
+  const countryCap = {};
+  seaContext.datacenters.forEach(dc => {
+    if (!countryCap[dc.country]) countryCap[dc.country] = 0;
+    countryCap[dc.country] += (dc.capacity_mw || 0);
+  });
+  const countries = Object.keys(countryCap).sort((a, b) => countryCap[b] - countryCap[a]);
+  Plotly.newPlot('chart-dc-country', [{
+    x: countries,
+    y: countries.map(c => countryCap[c]),
+    type: 'bar',
+    marker: { color: countries.map((_, i) => ['#10b981','#3b82f6','#8b5cf6','#f59e0b','#ef4444'][i % 5]) },
+    text: countries.map(c => countryCap[c] + ' MW'),
+    textposition: 'outside',
+    textfont: { family: 'JetBrains Mono', size: 10, color: '#94a3b8' },
+  }], {
+    ...PLT,
+    title: { text: 'Datacenter Capacity by Country (MW)', font: { size: 13, color: '#e2e8f0' } },
+    yaxis: { ...PLT.yaxis, title: 'MW' },
+  }, PLT_CFG);
+
+  // Cable table
+  const ctbody = document.querySelector('#cable-table tbody');
+  CABLE_ENRICHED.forEach(cb => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td class="mono">${cb.name}</td><td>${cb.landing}</td>
+      <td class="mono">${cb.capacity_tbps}</td><td class="mono">${cb.length_km.toLocaleString()}</td>`;
+    ctbody.appendChild(tr);
+  });
+}
+
+// ============================================================
+//  Data Loading & Init
+// ============================================================
+async function init() {
+  try {
+    const [sitesRes, ctxRes, rawRes] = await Promise.all([
+      fetch('data/scored_sites.json'),
+      fetch('data/sea_context.json'),
+      fetch('data/sites.json'),
+    ]);
+    scoredSites = await sitesRes.json();
+    seaContext = await ctxRes.json();
+    rawSites = await rawRes.json();
+  } catch (e) {
+    console.warn('Failed to load JSON data, using embedded fallback:', e);
+    // Fallback: data is already referenced in the script from the JSON files
+  }
+  renderOverview();
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OAE Demo — Opensens Academic Explorer</title>
+<meta name="description" content="Interactive demo of the Opensens Academic Explorer multi-agent material discovery platform.">
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  :root {
+    --navy: #0B1528;
+    --teal: #2A9D8F;
+    --gold: #E9C46A;
+    --red: #E63946;
+    --text: #E6EDF3;
+    --text-dim: #8b949e;
+    --border: #1e293b;
+    --card: #0f1a2e;
+    --bg: #060d1b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* Header */
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(90deg, var(--navy) 0%, #0d1420 100%);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header .pulse {
+    width: 8px; height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--teal);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .header .title {
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .header .subtitle {
+    margin-left: auto;
+    font-size: 10px;
+    color: #484f58;
+    letter-spacing: 2px;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 2px;
+    padding: 8px 24px;
+    background: var(--navy);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tab:hover { background: #161b22; color: var(--text); }
+  .tab.active { background: var(--teal); color: white; }
+
+  /* Layout */
+  .content { padding: 24px; max-width: 1400px; margin: 0 auto; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .card-header {
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  /* Metrics bar */
+  .metrics {
+    display: flex;
+    gap: 24px;
+    padding: 16px 24px;
+    background: var(--navy);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .metric { text-align: center; min-width: 80px; }
+  .metric .value { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: var(--teal); }
+  .metric .label { font-size: 9px; color: var(--text-dim); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .data-table th {
+    text-align: left; padding: 8px 10px;
+    background: #161b22; color: var(--teal);
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 6px 10px; border-bottom: 1px solid #161b2244;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  }
+  .data-table tr:hover td { background: #161b2280; }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .tag-teal { background: #2A9D8F20; color: var(--teal); border: 1px solid #2A9D8F40; }
+  .tag-gold { background: #E9C46A20; color: var(--gold); border: 1px solid #E9C46A40; }
+  .tag-red { background: #E6394620; color: var(--red); border: 1px solid #E6394640; }
+
+  /* Section visibility */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* 3D viewer */
+  #viewer-3d { width: 100%; height: 400px; position: relative; background: #000; border-radius: 8px; overflow: hidden; }
+
+  /* Progress bars */
+  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+
+  /* Sensor cards */
+  .sensor-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .sensor-card:hover { border-color: var(--teal); }
+  .sensor-card .sensor-name { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .sensor-card .sensor-type { font-size: 10px; color: var(--text-dim); }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="pulse"></div>
+  <span class="title">OAE :: Academic Explorer Demo</span>
+  <span class="subtitle">Multi-Agent Material Discovery Platform &middot; v2 Beta</span>
+</div>
+
+<!-- Metrics -->
+<div class="metrics" id="metrics-bar"></div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab active" data-tab="convergence">Convergence</button>
+  <button class="tab" data-tab="candidates">Candidates</button>
+  <button class="tab" data-tab="crystal">Crystal Viewer</button>
+  <button class="tab" data-tab="sensor">Sensor Discovery</button>
+  <button class="tab" data-tab="about">About</button>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+  <!-- Convergence Tab -->
+  <div class="section active" id="tab-convergence">
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-header">Convergence Trajectory</div>
+        <div id="chart-convergence" style="height:350px"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">Component Scores — Iteration <span id="selected-iter" class="mono" style="color:var(--gold)">0</span></div>
+        <div id="chart-components" style="height:350px"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">Score Heatmap — All Iterations</div>
+      <div id="chart-heatmap" style="height:280px"></div>
+    </div>
+  </div>
+
+  <!-- Candidates Tab -->
+  <div class="section" id="tab-candidates">
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-header">Tc Distribution by Family</div>
+        <div id="chart-tc-family" style="height:350px"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">Tc vs Electron-Phonon Coupling</div>
+        <div id="chart-tc-lambda" style="height:350px"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">Top 50 GCD-Ranked Candidates</div>
+      <div style="overflow-x:auto">
+        <table class="data-table" id="candidates-table">
+          <thead><tr><th>ID</th><th>Composition</th><th>System</th><th>Space Group</th><th>Family</th><th>Tc (K)</th><th>Lambda</th><th>GCD Score</th><th>Stability</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crystal Viewer Tab -->
+  <div class="section" id="tab-crystal">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">3D Structure Viewer</div>
+        <div id="viewer-3d"></div>
+        <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap" id="crystal-selector"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">Crystal Card</div>
+        <div id="crystal-info" style="font-size:12px; line-height:1.8"></div>
+        <div style="margin-top:16px">
+          <div class="card-header">Atom Sites</div>
+          <div style="overflow-x:auto">
+            <table class="data-table" id="sites-table">
+              <thead><tr><th>Label</th><th>Element</th><th>x</th><th>y</th><th>z</th><th>Occ.</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sensor Tab -->
+  <div class="section" id="tab-sensor">
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-header">Environmental Scan — Glucose on Au</div>
+        <div id="chart-env" style="height:350px"></div>
+      </div>
+      <div class="card">
+        <div class="card-header">Sensor Pattern Catalog (8 Types)</div>
+        <div id="sensor-list" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; max-height:350px; overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Tab -->
+  <div class="section" id="tab-about">
+    <div class="card" style="max-width:700px">
+      <h3 style="color:var(--teal); margin-bottom:16px">Opensens Academic Explorer</h3>
+      <p style="font-size:13px; line-height:1.8; color:var(--text-dim); margin-bottom:16px">
+        OAE is a universal multi-agent material discovery and sensor interaction prediction platform.
+        It uses an AlphaFold-inspired iterative refinement loop with 11 specialized AI agents
+        to discover novel crystal structures, predict superconductor candidates, and model biosensor interactions.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px">
+        <div><span style="color:var(--teal); font-weight:700">11</span> <span style="font-size:11px; color:var(--text-dim)">AI Agents</span></div>
+        <div><span style="color:var(--teal); font-weight:700">791</span> <span style="font-size:11px; color:var(--text-dim)">Tests Passing</span></div>
+        <div><span style="color:var(--teal); font-weight:700">2,781</span> <span style="font-size:11px; color:var(--text-dim)">RTAP Candidates</span></div>
+        <div><span style="color:var(--teal); font-weight:700">102</span> <span style="font-size:11px; color:var(--text-dim)">Crystal Structures</span></div>
+      </div>
+      <p style="font-size:11px; color:#484f58">
+        This demo loads pre-computed results from real discovery runs. The full platform runs on the Darklab 4-device Mac mini cluster.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== State =====
+let convergenceData = [];
+let candidatesData = [];
+let crystalCards = [];
+let sensorCatalog = {};
+let glucoseEnv = {};
+let viewer3d = null;
+
+const plotlyLayout = {
+  paper_bgcolor: '#0f1a2e',
+  plot_bgcolor: '#0f1a2e',
+  font: { family: 'Inter, sans-serif', color: '#8b949e', size: 11 },
+  margin: { t: 20, r: 20, b: 40, l: 50 },
+  xaxis: { gridcolor: '#1e293b', zerolinecolor: '#1e293b' },
+  yaxis: { gridcolor: '#1e293b', zerolinecolor: '#1e293b' },
+};
+
+const COMPONENT_COLORS = {
+  tc_distribution: '#E63946',
+  lattice_accuracy: '#4361ee',
+  space_group_correctness: '#2A9D8F',
+  electronic_property_match: '#E9C46A',
+  composition_validity: '#f77f00',
+  coordination_geometry: '#6c757d',
+  pressure_tc_accuracy: '#43aa8b',
+};
+
+// ===== Tabs =====
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ===== Data Loading =====
+async function loadData() {
+  const [convRes, candRes, crystRes, sensorRes, envRes] = await Promise.all([
+    fetch('data/convergence_history.json'),
+    fetch('data/candidates.json'),
+    fetch('data/crystal_cards.json'),
+    fetch('data/sensor_catalog.json'),
+    fetch('data/glucose_env_scan.json'),
+  ]);
+  convergenceData = await convRes.json();
+  candidatesData = await candRes.json();
+  crystalCards = await crystRes.json();
+  sensorCatalog = await sensorRes.json();
+  glucoseEnv = await envRes.json();
+
+  renderMetrics();
+  renderConvergence();
+  renderCandidates();
+  renderCrystalViewer();
+  renderSensors();
+}
+
+// ===== Metrics Bar =====
+function renderMetrics() {
+  const lastScore = convergenceData.length > 0
+    ? convergenceData[convergenceData.length - 1].convergence_score
+    : 0;
+  const metrics = [
+    { value: convergenceData.length, label: 'Iterations' },
+    { value: lastScore.toFixed(4), label: 'Final Score' },
+    { value: candidatesData.length, label: 'Candidates' },
+    { value: crystalCards.length, label: 'Structures' },
+    { value: sensorCatalog.num_patterns || 0, label: 'Sensor Types' },
+    { value: '11', label: 'AI Agents' },
+  ];
+  document.getElementById('metrics-bar').innerHTML = metrics.map(m =>
+    `<div class="metric"><div class="value">${m.value}</div><div class="label">${m.label}</div></div>`
+  ).join('');
+}
+
+// ===== Convergence =====
+function renderConvergence() {
+  if (!convergenceData.length) return;
+
+  // Main convergence line
+  const iters = convergenceData.map(d => d.iteration);
+  const scores = convergenceData.map(d => d.convergence_score);
+
+  Plotly.newPlot('chart-convergence', [{
+    x: iters, y: scores,
+    type: 'scatter', mode: 'lines+markers',
+    line: { color: '#2A9D8F', width: 2 },
+    marker: { size: 6, color: '#2A9D8F' },
+    name: 'Composite Score',
+  }, {
+    x: [iters[0], iters[iters.length-1]], y: [0.95, 0.95],
+    type: 'scatter', mode: 'lines',
+    line: { color: '#E9C46A', dash: 'dash', width: 1 },
+    name: 'Target (0.95)',
+  }], {
+    ...plotlyLayout,
+    showlegend: true,
+    legend: { font: { size: 10 }, bgcolor: 'transparent' },
+    yaxis: { ...plotlyLayout.yaxis, range: [0, 1], title: 'Score' },
+    xaxis: { ...plotlyLayout.xaxis, title: 'Iteration' },
+  }, { responsive: true, displayModeBar: false });
+
+  // Click handler for component chart
+  document.getElementById('chart-convergence').on('plotly_click', function(data) {
+    const idx = data.points[0].pointIndex;
+    renderComponents(idx);
+  });
+  renderComponents(convergenceData.length - 1);
+
+  // Heatmap
+  const components = Object.keys(convergenceData[0].component_scores);
+  const zData = components.map(c => convergenceData.map(d => d.component_scores[c]));
+  Plotly.newPlot('chart-heatmap', [{
+    z: zData,
+    x: iters,
+    y: components.map(c => c.replace(/_/g, ' ')),
+    type: 'heatmap',
+    colorscale: [[0, '#0B1528'], [0.5, '#2A9D8F'], [1, '#E9C46A']],
+    showscale: true,
+    colorbar: { thickness: 12, len: 0.8, tickfont: { size: 9 } },
+  }], {
+    ...plotlyLayout,
+    yaxis: { ...plotlyLayout.yaxis, tickfont: { size: 9 } },
+    xaxis: { ...plotlyLayout.xaxis, title: 'Iteration' },
+  }, { responsive: true, displayModeBar: false });
+}
+
+function renderComponents(idx) {
+  const record = convergenceData[idx];
+  if (!record) return;
+  document.getElementById('selected-iter').textContent = record.iteration;
+
+  const comps = record.component_scores;
+  const names = Object.keys(comps);
+  const vals = Object.values(comps);
+  const colors = names.map(n => COMPONENT_COLORS[n] || '#888');
+
+  Plotly.newPlot('chart-components', [{
+    x: vals,
+    y: names.map(n => n.replace(/_/g, ' ')),
+    type: 'bar',
+    orientation: 'h',
+    marker: { color: colors },
+    text: vals.map(v => v.toFixed(3)),
+    textposition: 'outside',
+    textfont: { size: 10, color: '#8b949e' },
+  }], {
+    ...plotlyLayout,
+    xaxis: { ...plotlyLayout.xaxis, range: [0, 1.1], title: 'Score' },
+    yaxis: { ...plotlyLayout.yaxis, automargin: true },
+    margin: { ...plotlyLayout.margin, l: 160 },
+  }, { responsive: true, displayModeBar: false });
+}
+
+// ===== Candidates =====
+function renderCandidates() {
+  if (!candidatesData.length) return;
+
+  // Tc by family box plot
+  const families = [...new Set(candidatesData.map(c => c.family))];
+  const traces = families.map(f => ({
+    y: candidatesData.filter(c => c.family === f).map(c => c.Tc_K),
+    type: 'box',
+    name: f.replace(/_/g, ' '),
+    boxpoints: 'all',
+    jitter: 0.3,
+    marker: { size: 4 },
+  }));
+  Plotly.newPlot('chart-tc-family', traces, {
+    ...plotlyLayout,
+    showlegend: false,
+    yaxis: { ...plotlyLayout.yaxis, title: 'Predicted Tc (K)' },
+  }, { responsive: true, displayModeBar: false });
+
+  // Tc vs lambda scatter
+  Plotly.newPlot('chart-tc-lambda', [{
+    x: candidatesData.map(c => c.lambda),
+    y: candidatesData.map(c => c.Tc_K),
+    mode: 'markers',
+    type: 'scatter',
+    marker: {
+      size: 8,
+      color: candidatesData.map(c => c.gcd_score),
+      colorscale: [[0, '#E63946'], [0.5, '#E9C46A'], [1, '#2A9D8F']],
+      showscale: true,
+      colorbar: { title: 'GCD', thickness: 12, tickfont: { size: 9 } },
+    },
+    text: candidatesData.map(c => `${c.composition}<br>Family: ${c.family}<br>Score: ${c.gcd_score.toFixed(3)}`),
+    hoverinfo: 'text',
+  }], {
+    ...plotlyLayout,
+    xaxis: { ...plotlyLayout.xaxis, title: 'Electron-Phonon Coupling (lambda)' },
+    yaxis: { ...plotlyLayout.yaxis, title: 'Predicted Tc (K)' },
+  }, { responsive: true, displayModeBar: false });
+
+  // Table
+  const tbody = document.querySelector('#candidates-table tbody');
+  tbody.innerHTML = candidatesData.map(c => `<tr>
+    <td style="color:var(--text-dim)">${c.id.slice(0,8)}</td>
+    <td>${c.composition}</td>
+    <td>${c.crystal_system}</td>
+    <td><span class="mono">${c.space_group}</span></td>
+    <td><span class="tag tag-teal">${c.family}</span></td>
+    <td style="color:${c.Tc_K > 100 ? 'var(--gold)' : 'var(--text)'}">${c.Tc_K.toFixed(1)}</td>
+    <td class="mono">${c.lambda.toFixed(3)}</td>
+    <td class="mono" style="color:var(--teal)">${c.gcd_score.toFixed(3)}</td>
+    <td class="mono">${c.stability.toFixed(3)}</td>
+  </tr>`).join('');
+}
+
+// ===== Crystal Viewer =====
+function renderCrystalViewer() {
+  if (!crystalCards.length) return;
+
+  // Selector buttons
+  const selector = document.getElementById('crystal-selector');
+  selector.innerHTML = crystalCards.slice(0, 12).map((c, i) =>
+    `<button class="tab ${i===0?'active':''}" onclick="showCrystal(${i})" style="font-size:10px;padding:4px 10px">${c.composition.slice(0,12)}</button>`
+  ).join('');
+
+  showCrystal(0);
+}
+
+function showCrystal(idx) {
+  const card = crystalCards[idx];
+  if (!card) return;
+
+  // Update selector
+  document.querySelectorAll('#crystal-selector .tab').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+  });
+
+  // Info
+  const info = document.getElementById('crystal-info');
+  info.innerHTML = `
+    <div style="margin-bottom:12px"><strong style="color:var(--teal)">${card.composition}</strong></div>
+    <div><span style="color:var(--text-dim)">Space Group:</span> <span class="mono">${card.space_group}</span></div>
+    <div><span style="color:var(--text-dim)">Crystal System:</span> ${card.crystal_system}</div>
+    <div><span style="color:var(--text-dim)">Lattice:</span> <span class="mono">a=${card.lattice_params.a.toFixed(3)} b=${card.lattice_params.b.toFixed(3)} c=${card.lattice_params.c.toFixed(3)}</span></div>
+    ${card.predicted_Tc_K ? `<div><span style="color:var(--text-dim)">Predicted Tc:</span> <span class="mono" style="color:var(--gold)">${card.predicted_Tc_K.toFixed(1)} K</span></div>` : ''}
+    ${card.electron_phonon_lambda ? `<div><span style="color:var(--text-dim)">Lambda:</span> <span class="mono">${card.electron_phonon_lambda.toFixed(3)}</span></div>` : ''}
+  `;
+
+  // Sites table
+  const sites = card.sites || [];
+  document.querySelector('#sites-table tbody').innerHTML = sites.map(s =>
+    `<tr><td>${s.label||'-'}</td><td style="color:var(--teal)">${s.element}</td><td class="mono">${s.x.toFixed(4)}</td><td class="mono">${s.y.toFixed(4)}</td><td class="mono">${s.z.toFixed(4)}</td><td class="mono">${(s.occupancy||1).toFixed(2)}</td></tr>`
+  ).join('');
+
+  // 3D viewer
+  render3D(card);
+}
+
+const CPK = {H:'#FFFFFF',C:'#909090',N:'#3050F8',O:'#FF0D0D',F:'#90E050',S:'#FFFF30',P:'#FF8000',Cl:'#1FF01F',
+  Fe:'#E06633',Cu:'#C88033',Zn:'#7D80B0',Au:'#FFD123',Ag:'#C0C0C0',La:'#70D4FF',Sr:'#00FF00',Ba:'#00C900',
+  Ca:'#3DFF00',Ti:'#BFC2C7',Mo:'#54B5B5',Pb:'#575961',Ce:'#FFFFC7',Ir:'#175487',In:'#A67573',Y:'#94FFFF',
+  Nb:'#73C2C9',Bi:'#9E4FB5',Tl:'#A6544D',Hg:'#B8B8D0',Mg:'#8AFF00',Al:'#BFA6A6',Si:'#F0C8A0',K:'#8F40D4',
+  Na:'#AB5CF2',Li:'#CC80FF',Be:'#C2FF00',B:'#FFB5B5',Ga:'#C28F8F',Ge:'#668F8F',As:'#BD80E3',Se:'#FFA100',
+  Br:'#A62929',Rb:'#702EB0',Cs:'#57178F',Sc:'#E6E6E6',V:'#A6A6AB',Cr:'#8A99C7',Mn:'#9C7AC7',Co:'#F090A0',
+  Ni:'#50D050',Pd:'#006985',Pt:'#D0D0E0',Ru:'#248F8F',Rh:'#0A7D8C',Sn:'#668080',Sb:'#9E63B5',Te:'#D47A00',
+  I:'#940094',W:'#2194D6',Re:'#267DAB',Os:'#266696',Sm:'#856E9D',Gd:'#45FFC7',Tb:'#30FFC7',Dy:'#1FFFC7',
+  Ho:'#00FF9C',Er:'#00E675',Tm:'#00D452',Yb:'#00BF38',Lu:'#00AB24',Nd:'#C7FFC7',Pm:'#A3FFC7',Eu:'#61FFC7',
+  Pr:'#D9FFC7',Th:'#00BAFF',U:'#008FFF',Np:'#0080FF',Pu:'#006BFF'};
+
+function render3D(card) {
+  const el = document.getElementById('viewer-3d');
+  el.innerHTML = '';
+  viewer3d = $3Dmol.createViewer(el, { backgroundColor: '#060d1b' });
+
+  const sites = card.sites || [];
+  const lp = card.lattice_params;
+
+  sites.forEach(site => {
+    const elem = site.element.replace(/[0-9+\-]/g, '');
+    const color = CPK[elem] || '#FF1493';
+    const x = site.x * lp.a;
+    const y = site.y * (lp.b || lp.a);
+    const z = site.z * lp.c;
+    viewer3d.addSphere({
+      center: { x, y, z },
+      radius: 0.4,
+      color: color,
+    });
+    viewer3d.addLabel(elem, {
+      position: { x, y, z },
+      fontSize: 10,
+      fontColor: 'white',
+      backgroundColor: color,
+      backgroundOpacity: 0.6,
+      borderThickness: 0,
+    });
+  });
+
+  // Unit cell wireframe
+  const a = lp.a, b = lp.b || a, c = lp.c;
+  const edges = [
+    [[0,0,0],[a,0,0]], [[0,0,0],[0,b,0]], [[0,0,0],[0,0,c]],
+    [[a,0,0],[a,b,0]], [[a,0,0],[a,0,c]], [[0,b,0],[a,b,0]],
+    [[0,b,0],[0,b,c]], [[0,0,c],[a,0,c]], [[0,0,c],[0,b,c]],
+    [[a,b,0],[a,b,c]], [[a,0,c],[a,b,c]], [[0,b,c],[a,b,c]],
+  ];
+  edges.forEach(([s,e]) => {
+    viewer3d.addLine({
+      start: {x:s[0],y:s[1],z:s[2]},
+      end: {x:e[0],y:e[1],z:e[2]},
+      color: '#2A9D8F',
+      opacity: 0.3,
+    });
+  });
+
+  viewer3d.zoomTo();
+  viewer3d.render();
+  viewer3d.spin('y');
+}
+
+// ===== Sensors =====
+function renderSensors() {
+  // Catalog
+  const list = document.getElementById('sensor-list');
+  const patterns = sensorCatalog.patterns || [];
+  list.innerHTML = patterns.map(p => `
+    <div class="sensor-card">
+      <div class="sensor-name">${p.bioreceptor} / ${p.substrate_material}</div>
+      <div class="sensor-type">${p.target_analytes.join(', ')}</div>
+      <div style="margin-top:6px; font-size:10px; color:var(--text-dim)">
+        LOD: ${p.typical_LOD_range_uM[0]}-${p.typical_LOD_range_uM[1]} uM
+      </div>
+      <div style="margin-top:2px; font-size:9px; color:#484f58">
+        ${p.transduction} &middot; ${p.crystal_system} &middot; ${p.space_group}
+      </div>
+    </div>
+  `).join('');
+
+  // Environmental scan
+  if (glucoseEnv.scan_results) {
+    const phScan = glucoseEnv.scan_results.find(s => s.scan_type === 'ph');
+    const ionicScan = glucoseEnv.scan_results.find(s => s.scan_type === 'ionic_strength');
+    const traces = [];
+    if (phScan) {
+      traces.push({
+        x: phScan.parameter_values,
+        y: phScan.response_values,
+        name: 'pH Response',
+        type: 'scatter', mode: 'lines+markers',
+        line: { color: '#2A9D8F', width: 2 },
+        marker: { size: 5 },
+      });
+    }
+    if (ionicScan) {
+      traces.push({
+        x: ionicScan.parameter_values,
+        y: ionicScan.response_values,
+        name: 'Ionic Strength',
+        type: 'scatter', mode: 'lines+markers',
+        line: { color: '#E9C46A', width: 2 },
+        marker: { size: 5 },
+        xaxis: 'x2', yaxis: 'y2',
+      });
+    }
+    Plotly.newPlot('chart-env', traces, {
+      ...plotlyLayout,
+      showlegend: true,
+      legend: { font: { size: 10 }, bgcolor: 'transparent' },
+      xaxis: { ...plotlyLayout.xaxis, title: 'pH', domain: [0, 0.45] },
+      yaxis: { ...plotlyLayout.yaxis, title: 'Response' },
+      xaxis2: { ...plotlyLayout.xaxis, title: 'Ionic Strength (M)', domain: [0.55, 1], anchor: 'y2' },
+      yaxis2: { ...plotlyLayout.yaxis, title: 'Response', anchor: 'x2' },
+    }, { responsive: true, displayModeBar: false });
+  }
+}
+
+// ===== Init =====
+loadData().catch(err => console.error('Failed to load data:', err));
+</script>
+</body>
+</html>

@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Large media files (serve from CDN in production)
+public/media/videos/

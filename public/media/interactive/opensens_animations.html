@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opensens — Superconductor Discovery Animations</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0D1117;color:#C9D6E3;font-family:'JetBrains Mono',monospace;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.header{padding:28px 40px 20px;border-bottom:1px solid rgba(0,212,255,0.15);background:linear-gradient(180deg,rgba(0,212,255,0.05),transparent)}
+.logo{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:4px;color:#00BCD4;text-transform:uppercase}
+.title{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:900;color:#00D4FF;text-shadow:0 0 20px rgba(0,212,255,0.5);margin:4px 0}
+.subtitle{font-size:10px;color:#6B8099;letter-spacing:2px}
+.tabs{display:flex;gap:0;border-bottom:1px solid rgba(0,212,255,0.15);padding:0 40px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:10;background:rgba(13,17,23,0.97);backdrop-filter:blur(10px)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:14px 24px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-bottom:2px solid transparent;color:#6B8099;white-space:nowrap;transition:all 0.2s}
+.tab:hover{color:#00D4FF}
+.tab.active{color:#00D4FF;border-bottom-color:#00D4FF;text-shadow:0 0 8px rgba(0,212,255,0.5)}
+.section{display:none;padding:32px 40px;position:relative;z-index:1}
+.section.active{display:block}
+.section-title{font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;color:#00D4FF;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:'▸';font-size:14px}
+.section-desc{font-size:10px;color:#6B8099;margin-bottom:24px;letter-spacing:1px}
+.anim-wrap{width:100%;display:flex;justify-content:center;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.controls{display:flex;gap:10px;margin-bottom:16px;align-items:center}
+.btn{padding:8px 20px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:#00D4FF;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;cursor:pointer;text-transform:uppercase;transition:all 0.2s}
+.btn:hover{background:rgba(0,212,255,0.2);box-shadow:0 0 12px rgba(0,212,255,0.3)}
+.btn.active{background:rgba(0,212,255,0.25);box-shadow:0 0 8px rgba(0,212,255,0.4)}
+.status{font-size:10px;color:#6B8099;letter-spacing:1px;padding:6px 14px;border:1px solid rgba(255,255,255,0.1)}
+canvas{border:1px solid rgba(0,212,255,0.1);display:block}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:#0D1117}
+::-webkit-scrollbar-thumb{background:rgba(0,212,255,0.2)}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo">Opensens Academic Agent · Animations</div>
+  <div class="title">SUPERCONDUCTOR DISCOVERY — VISUALIZATIONS</div>
+  <div class="subtitle">4 Animated Views · Multi-Agent AI System · March 2026</div>
+</header>
+<nav class="tabs">
+  <div class="tab active" onclick="showAnim(0,this)">01 Convergence Evolution</div>
+  <div class="tab" onclick="showAnim(1,this)">02 Agent Interaction Loop</div>
+  <div class="tab" onclick="showAnim(2,this)">03 Tc Landscape</div>
+  <div class="tab" onclick="showAnim(3,this)">04 Candidate Discovery</div>
+</nav>
+
+<!-- ═══ ANIM 1: Convergence Evolution ═══ -->
+<section class="section active" id="anim-0">
+  <div class="section-title">Convergence Evolution</div>
+  <div class="section-desc">30-second loop · Full trajectory from early iterations to plateau · Score evolution with component radar</div>
+  <div class="controls">
+    <button class="btn active" id="btn1" onclick="toggleAnim(1)">⏸ Pause</button>
+    <button class="btn" onclick="resetAnim(1)">↺ Reset</button>
+    <div class="status" id="status1">Playing</div>
+  </div>
+  <div class="anim-wrap">
+    <canvas id="canvas1" width="960" height="520" style="max-width:100%"></canvas>
+  </div>
+</section>
+
+<!-- ═══ ANIM 2: Agent Interaction Loop ═══ -->
+<section class="section" id="anim-1">
+  <div class="section-title">Agent Interaction Loop</div>
+  <div class="section-desc">15-second cycle · CS → Sin → Ob data flow with refinement feedback</div>
+  <div class="controls">
+    <button class="btn active" id="btn2" onclick="toggleAnim(2)">⏸ Pause</button>
+    <button class="btn" onclick="resetAnim(2)">↺ Reset</button>
+    <div class="status" id="status2">Playing</div>
+  </div>
+  <div class="anim-wrap">
+    <canvas id="canvas2" width="800" height="560" style="max-width:100%"></canvas>
+  </div>
+</section>
+
+<!-- ═══ ANIM 3: Tc Landscape ═══ -->
+<section class="section" id="anim-2">
+  <div class="section-title">Tc Landscape Exploration</div>
+  <div class="section-desc">20-second sweep · Allen-Dynes surface with family clusters appearing sequentially</div>
+  <div class="controls">
+    <button class="btn active" id="btn3" onclick="toggleAnim(3)">⏸ Pause</button>
+    <button class="btn" onclick="resetAnim(3)">↺ Reset</button>
+    <div class="status" id="status3">Playing</div>
+  </div>
+  <div class="anim-wrap">
+    <canvas id="canvas3" width="960" height="520" style="max-width:100%"></canvas>
+  </div>
+</section>
+
+<!-- ═══ ANIM 4: Candidate Discovery Timeline ═══ -->
+<section class="section" id="anim-3">
+  <div class="section-title">Candidate Discovery Timeline</div>
+  <div class="section-desc">25-second progression · 1,160 candidates accumulating over 11 iterations</div>
+  <div class="controls">
+    <button class="btn active" id="btn4" onclick="toggleAnim(4)">⏸ Pause</button>
+    <button class="btn" onclick="resetAnim(4)">↺ Reset</button>
+    <div class="status" id="status4">Playing</div>
+  </div>
+  <div class="anim-wrap">
+    <canvas id="canvas4" width="960" height="560" style="max-width:100%"></canvas>
+  </div>
+</section>
+
+<script>
+// ═══════════════════════════════════════
+// ANIMATION 1 — Convergence Evolution
+// ═══════════════════════════════════════
+const allScores=[
+  0.731,0.653,0.667,0.680,0.695,0.710,0.721,0.735,0.748,0.760,
+  0.771,0.785,0.800,0.812,0.825,0.840,0.855,0.868,0.878,0.880,
+  0.881,0.882,0.880,0.882,0.880,
+  0.9472,0.9462,0.9462,0.9479,0.9459
+];
+const compLabels=['Tc Dist','Lattice','SpcGrp','Electron','Composit','Coord','Pressure'];
+const compWeights=[0.25,0.22,0.13,0.13,0.09,0.05,0.13];
+// Simulated component scores per 30 points
+function getCompScores(idx){
+  const t=idx/29;
+  return [
+    0.63+t*0.252, 0.78+t*0.175, 0.65+t*0.35, 0.75+t*0.157,
+    0.80+t*0.18, 0.85+t*0.15, 0.50+t*0.50
+  ].map((v,i)=>Math.min(1,v+(Math.random()-0.5)*0.02));
+}
+const c1=document.getElementById('canvas1');
+const g1=c1.getContext('2d');
+let anim1={t:0,playing:true,raf:null,startTime:null,speed:1};
+const DURATION1=30000;
+
+const milestones=[{idx:12,score:0.80,label:'0.80'},{idx:19,score:0.90,label:'0.90'},{idx:25,score:0.95,label:'PRESSURE FIX'}];
+let particles1=[];
+
+function drawAnim1(elapsed){
+  const progress=Math.min(elapsed/DURATION1,1);
+  const pointCount=Math.floor(progress*allScores.length);
+  const W=c1.width,H=c1.height;
+  
+  // Background
+  g1.fillStyle='#0D1117';
+  g1.fillRect(0,0,W,H);
+  
+  // Stars
+  if(!anim1.stars){
+    anim1.stars=Array.from({length:80},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5,s:Math.random()}));
+  }
+  anim1.stars.forEach(s=>{
+    const a=0.1+0.2*Math.sin(elapsed/3000+s.s*10);
+    g1.fillStyle=`rgba(201,214,227,${a})`;
+    g1.beginPath();
+    g1.arc(s.x,s.y,s.r,0,Math.PI*2);
+    g1.fill();
+    s.x-=0.02; if(s.x<0)s.x=W;
+  });
+  
+  // Title fade-in
+  const titleA=Math.min(1,elapsed/2000);
+  g1.font='bold 14px Orbitron';
+  g1.fillStyle=`rgba(0,212,255,${titleA})`;
+  g1.textAlign='center';
+  g1.fillText('SUPERCONDUCTOR AI — CONVERGENCE EVOLUTION',W/2,36);
+  
+  // Score counter
+  const currentScore=allScores[Math.max(0,pointCount-1)]||0.63;
+  const scoreA=Math.min(1,(elapsed-1500)/1000);
+  g1.font='bold 28px Orbitron';
+  const scoreColor=currentScore>=0.94?'#4CAF50':currentScore>=0.88?'#FFD700':'#00D4FF';
+  g1.fillStyle=`rgba(${scoreColor.slice(1).match(/../g).map(h=>parseInt(h,16)).join(',')},${scoreA})`;
+  g1.fillText(currentScore.toFixed(4),W/2,72);
+  g1.font='9px JetBrains Mono';
+  g1.fillStyle=`rgba(107,128,153,${scoreA})`;
+  g1.fillText('CONVERGENCE SCORE',W/2,86);
+  
+  // Chart area
+  const cx=60,cy=110,cw=620,ch=340;
+  const padB=40,padT=20;
+  const chartH=ch-padB-padT;
+  
+  // Axes
+  const axA=Math.min(1,(elapsed-2000)/1500);
+  g1.strokeStyle=`rgba(107,128,153,${axA})`;
+  g1.lineWidth=1.5;
+  g1.beginPath();
+  g1.moveTo(cx,cy+padT);g1.lineTo(cx,cy+ch-padB);
+  g1.lineTo(cx+cw,cy+ch-padB);
+  g1.stroke();
+  
+  // Y labels
+  [0.6,0.7,0.8,0.9,1.0].forEach(v=>{
+    const py=cy+padT+chartH*(1-(v-0.6)/0.4);
+    g1.strokeStyle=`rgba(255,255,255,0.05)`;
+    g1.lineWidth=1;
+    g1.beginPath();g1.moveTo(cx,py);g1.lineTo(cx+cw,py);g1.stroke();
+    g1.font='9px JetBrains Mono';
+    g1.fillStyle=`rgba(107,128,153,${axA})`;
+    g1.textAlign='right';
+    g1.fillText(v.toFixed(1),cx-8,py+3);
+  });
+  
+  // Target line 0.95
+  const ty=cy+padT+chartH*(1-(0.95-0.6)/0.4);
+  g1.strokeStyle=`rgba(255,68,68,${axA*0.8})`;
+  g1.setLineDash([6,4]);
+  g1.lineWidth=1.5;
+  g1.beginPath();g1.moveTo(cx,ty);g1.lineTo(cx+cw,ty);g1.stroke();
+  g1.setLineDash([]);
+  g1.font='9px JetBrains Mono';
+  g1.fillStyle=`rgba(255,68,68,${axA*0.8})`;
+  g1.textAlign='left';
+  g1.fillText('Target 0.95',cx+4,ty-4);
+  
+  // Convergence line
+  if(pointCount>1){
+    const pts=allScores.slice(0,pointCount);
+    const pw=cw/29;
+    
+    // Glow shadow
+    g1.save();
+    g1.shadowColor='#00D4FF';
+    g1.shadowBlur=8;
+    g1.strokeStyle='rgba(0,212,255,0.9)';
+    g1.lineWidth=2.5;
+    g1.beginPath();
+    pts.forEach((s,i)=>{
+      const x=cx+i*pw;
+      const y=cy+padT+chartH*(1-(s-0.6)/0.4);
+      i===0?g1.moveTo(x,y):g1.lineTo(x,y);
+    });
+    g1.stroke();
+    g1.restore();
+    
+    // Fill under curve
+    g1.beginPath();
+    pts.forEach((s,i)=>{
+      const x=cx+i*pw;
+      const y=cy+padT+chartH*(1-(s-0.6)/0.4);
+      i===0?g1.moveTo(x,y):g1.lineTo(x,y);
+    });
+    const lastX=cx+(pts.length-1)*pw;
+    g1.lineTo(lastX,cy+ch-padB);
+    g1.lineTo(cx,cy+ch-padB);
+    g1.closePath();
+    g1.fillStyle='rgba(0,212,255,0.07)';
+    g1.fill();
+    
+    // Dots
+    pts.forEach((s,i)=>{
+      const x=cx+i*pw;
+      const y=cy+padT+chartH*(1-(s-0.6)/0.4);
+      g1.beginPath();
+      g1.arc(x,y,3,0,Math.PI*2);
+      g1.fillStyle='#00D4FF';
+      g1.fill();
+    });
+    
+    // Milestone markers
+    milestones.forEach(m=>{
+      if(pointCount>m.idx+1){
+        const x=cx+m.idx*(cw/29);
+        const y=cy+padT+chartH*(1-(allScores[m.idx]-0.6)/0.4);
+        g1.beginPath();
+        g1.arc(x,y,7,0,Math.PI*2);
+        g1.strokeStyle='#FFD700';
+        g1.lineWidth=2;
+        g1.stroke();
+        g1.font='bold 9px JetBrains Mono';
+        g1.fillStyle='#FFD700';
+        g1.textAlign='center';
+        g1.fillText(m.label,x,y-14);
+      }
+    });
+    
+    // PRESSURE FIX annotation
+    if(pointCount>24){
+      const px=cx+24*(cw/29);
+      const py=cy+padT+chartH*(1-(allScores[24]-0.6)/0.4);
+      g1.font='bold 10px JetBrains Mono';
+      g1.fillStyle='#FF4444';
+      g1.textAlign='left';
+      g1.fillText('⚡ PRESSURE FIX APPLIED',px+8,py-20);
+      // Arrow
+      g1.beginPath();
+      g1.moveTo(px+6,py-12);g1.lineTo(px,py-2);
+      g1.strokeStyle='#FF4444';g1.lineWidth=1.5;
+      g1.stroke();
+    }
+    
+    // PLATEAU badge
+    if(pointCount>=30){
+      const bx=cx+cw-160,by=cy+padT+10;
+      g1.fillStyle='rgba(76,175,80,0.15)';
+      g1.strokeStyle='#4CAF50';
+      g1.lineWidth=1.5;
+      const badgeA=Math.min(1,(elapsed-28000)/1000);
+      g1.globalAlpha=badgeA;
+      g1.fillRect(bx,by,155,36);
+      g1.strokeRect(bx,by,155,36);
+      g1.font='bold 10px Orbitron';
+      g1.fillStyle='#4CAF50';
+      g1.textAlign='center';
+      g1.fillText('PLATEAU DETECTED',bx+78,by+14);
+      g1.font='9px JetBrains Mono';
+      g1.fillStyle='rgba(76,175,80,0.8)';
+      g1.fillText('Score: 0.9459',bx+78,by+28);
+      g1.globalAlpha=1;
+    }
+  }
+  
+  // X labels
+  [0,5,10,15,20,25,29].forEach(i=>{
+    const x=cx+i*(cw/29);
+    g1.font='8px JetBrains Mono';
+    g1.fillStyle='rgba(107,128,153,0.8)';
+    g1.textAlign='center';
+    g1.fillText(i,x,cy+ch-padB+14);
+  });
+  g1.font='9px JetBrains Mono';
+  g1.fillStyle='rgba(107,128,153,0.6)';
+  g1.textAlign='center';
+  g1.fillText('Iteration',cx+cw/2,cy+ch-padB+28);
+  
+  // RADAR (right side)
+  drawRadar1(g1,700,200,150,getCompScores(Math.max(0,pointCount-1)),elapsed);
+  
+  // Component bars
+  drawBars1(g1,700,380,250,getCompScores(Math.max(0,pointCount-1)));
+  
+  // Bottom stats (final)
+  if(pointCount>=30){
+    const statsA=Math.min(1,(elapsed-28500)/1500);
+    g1.globalAlpha=statsA;
+    const stats=[{v:'1,160',l:'candidates'},{v:'50',l:'structures'},{v:'5',l:'families'}];
+    stats.forEach((s,i)=>{
+      const sx=200+i*220;
+      g1.font='bold 20px Orbitron';
+      g1.fillStyle='#00D4FF';
+      g1.textAlign='center';
+      g1.fillText(s.v,sx,500);
+      g1.font='9px JetBrains Mono';
+      g1.fillStyle='rgba(107,128,153,0.8)';
+      g1.fillText(s.l,sx,516);
+    });
+    g1.globalAlpha=1;
+  }
+}
+
+function drawRadar1(ctx,cx,cy,r,scores,elapsed){
+  const n=7;
+  const radarA=Math.min(1,(elapsed-3000)/2000);
+  ctx.globalAlpha=radarA;
+  
+  // Grid rings
+  [0.25,0.5,0.75,1.0].forEach(f=>{
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const a=Math.PI*2*(i/n)-Math.PI/2;
+      const x=cx+Math.cos(a)*r*f;
+      const y=cy+Math.sin(a)*r*f;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle='rgba(255,255,255,0.08)';
+    ctx.lineWidth=1;
+    ctx.stroke();
+  });
+  
+  // Axes
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*(i/n)-Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+    ctx.strokeStyle='rgba(255,255,255,0.1)';
+    ctx.stroke();
+    // Label
+    ctx.font='8px JetBrains Mono';
+    ctx.fillStyle='rgba(107,128,153,0.9)';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    const lx=cx+Math.cos(a)*(r+18);
+    const ly=cy+Math.sin(a)*(r+14);
+    ctx.fillText(compLabels[i],lx,ly);
+  }
+  
+  // Data polygon
+  ctx.beginPath();
+  scores.forEach((s,i)=>{
+    const a=Math.PI*2*(i/n)-Math.PI/2;
+    const x=cx+Math.cos(a)*r*s;
+    const y=cy+Math.sin(a)*r*s;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle='rgba(0,212,255,0.15)';
+  ctx.fill();
+  ctx.strokeStyle='#00D4FF';
+  ctx.lineWidth=2;
+  ctx.stroke();
+  
+  ctx.textBaseline='alphabetic';
+  ctx.globalAlpha=1;
+}
+
+function drawBars1(ctx,x,y,w,scores){
+  const bh=12,gap=6;
+  const labels=['Tc','Lat','SG','El','Co','Coord','Press'];
+  const colors=['#00D4FF','#4CAF50','#FFD700','#FF9800','#9C27B0','#E91E63','#00BCD4'];
+  scores.forEach((s,i)=>{
+    const by=y+i*(bh+gap);
+    ctx.fillStyle='rgba(255,255,255,0.05)';
+    ctx.fillRect(x,by,w,bh);
+    ctx.fillStyle=colors[i]+'CC';
+    ctx.fillRect(x,by,w*s,bh);
+    ctx.font='8px JetBrains Mono';
+    ctx.fillStyle='rgba(107,128,153,0.7)';
+    ctx.textAlign='right';
+    ctx.fillText(labels[i],x-4,by+9);
+    ctx.fillStyle='rgba(201,214,227,0.7)';
+    ctx.textAlign='left';
+    ctx.fillText(s.toFixed(3),x+w*s+3,by+9);
+  });
+}
+
+// ═══════════════════════════════════════
+// ANIMATION 2 — Agent Interaction Loop
+// ═══════════════════════════════════════
+const c2=document.getElementById('canvas2');
+const g2=c2.getContext('2d');
+let anim2={playing:true,raf:null,startTime:null};
+const DURATION2=15000;
+
+function drawAnim2(elapsed){
+  const t=((elapsed%DURATION2)/DURATION2);
+  const W=c2.width,H=c2.height;
+  
+  g2.fillStyle='#0D1117';
+  g2.fillRect(0,0,W,H);
+  
+  // Title
+  g2.font='bold 12px Orbitron';
+  g2.fillStyle='rgba(0,212,255,0.8)';
+  g2.textAlign='center';
+  g2.fillText('AGENT INTERACTION LOOP — ONE ITERATION CYCLE',W/2,28);
+  g2.font='9px JetBrains Mono';
+  g2.fillStyle='rgba(107,128,153,0.6)';
+  g2.fillText(`Cycle: ${Math.floor(elapsed/DURATION2)+1} · Phase: ${(t*100).toFixed(0)}%`,W/2,44);
+  
+  // Agent positions
+  const agents={
+    CS:{x:140,y:240,label:'Agent CS',sub:'Crystal Structure',color:'#00D4FF',out:'pattern_catalog_vNNN.json'},
+    Sin:{x:400,y:240,label:'Agent Sin',sub:'Simulation Engine',color:'#4CAF50',out:'2,400 structures/iter'},
+    Ob:{x:660,y:240,label:'Agent Ob',sub:'Observator',color:'#FF9800',out:'refinements + candidates'},
+    P:{x:400,y:420,label:'Agent P',sub:'Pressure Physics',color:'#E91E63',out:'V(P), λ(P), ω(P)'},
+    GCD:{x:660,y:420,label:'GCD',sub:'Generalized Discovery',color:'#9C27B0',out:'2,499 candidates'},
+  };
+  
+  // Draw flow particles
+  function drawParticles(fromX,fromY,toX,toY,color,startT,endT,key){
+    if(t<startT||t>endT+0.03) return;
+    const localT=(t-startT)/(endT-startT);
+    const n=8;
+    for(let i=0;i<n;i++){
+      const pt=(localT+i/n)%1;
+      if(pt<0||pt>1) continue;
+      const x=fromX+(toX-fromX)*pt;
+      const y=fromY+(toY-fromY)*pt;
+      const a=1-Math.abs(pt-0.5)*2;
+      g2.beginPath();
+      g2.arc(x,y,3.5,0,Math.PI*2);
+      g2.fillStyle=color+Math.floor(a*255).toString(16).padStart(2,'0');
+      g2.fill();
+    }
+    // Arrow line
+    g2.strokeStyle=color+'66';
+    g2.lineWidth=1.5;
+    g2.beginPath();
+    g2.moveTo(fromX,fromY);g2.lineTo(toX,toY);
+    g2.stroke();
+  }
+  
+  // Agent glow timing
+  function agentGlow(key,startT,endT){
+    if(t>=startT&&t<=endT) return Math.sin((t-startT)/(endT-startT)*Math.PI)*0.8;
+    return 0;
+  }
+  
+  const csGlow=agentGlow('CS',0,0.15);
+  const sinGlow=agentGlow('Sin',0.25,0.50);
+  const obGlow=agentGlow('Ob',0.55,0.75);
+  const pGlow=agentGlow('P',0.30,0.45);
+  
+  // Draw agents
+  function drawAgent(ag,glow){
+    const W=160,H=70;
+    const ax=ag.x-W/2,ay=ag.y-H/2;
+    
+    g2.save();
+    if(glow>0){
+      g2.shadowColor=ag.color;
+      g2.shadowBlur=20*glow;
+    }
+    g2.fillStyle='#1C2333';
+    g2.strokeStyle=ag.color+(Math.floor(0.5+glow*0.5)*255).toString(16).padStart(2,'0');
+    g2.lineWidth=2+glow;
+    g2.beginPath();
+    g2.roundRect(ax,ay,W,H,4);
+    g2.fill();
+    g2.stroke();
+    g2.restore();
+    
+    g2.font='bold 11px Orbitron';
+    g2.fillStyle=ag.color;
+    g2.textAlign='center';
+    g2.fillText(ag.label,ag.x,ag.y-12);
+    g2.font='8px JetBrains Mono';
+    g2.fillStyle='rgba(201,214,227,0.6)';
+    g2.fillText(ag.sub,ag.x,ag.y+4);
+    
+    if(glow>0.3){
+      g2.font='7px JetBrains Mono';
+      g2.fillStyle=ag.color+'AA';
+      g2.fillText('⟶ '+ag.out,ag.x,ag.y+20);
+    }
+  }
+  
+  drawAgent(agents.CS,csGlow);
+  drawAgent(agents.Sin,sinGlow);
+  drawAgent(agents.Ob,obGlow);
+  drawAgent(agents.P,pGlow);
+  drawAgent(agents.GCD,0.1);
+  
+  // Particle flows
+  drawParticles(agents.CS.x+80,agents.CS.y,agents.Sin.x-80,agents.Sin.y,'#00D4FF',0.20,0.28);
+  drawParticles(agents.Sin.x+80,agents.Sin.y,agents.Ob.x-80,agents.Ob.y,'#4CAF50',0.48,0.56);
+  drawParticles(agents.Sin.x,agents.Sin.y+35,agents.P.x,agents.P.y-35,'#E91E63',0.28,0.38);
+  
+  // Feedback arc (Ob → CS)
+  if(t>0.72){
+    const feedA=Math.min(1,(t-0.72)/0.1);
+    g2.save();
+    g2.strokeStyle=`rgba(255,68,68,${feedA*0.8})`;
+    g2.setLineDash([8,4]);
+    g2.lineWidth=2;
+    g2.beginPath();
+    g2.moveTo(agents.Ob.x,agents.Ob.y-35);
+    g2.quadraticCurveTo(400,100,agents.CS.x,agents.CS.y-35);
+    g2.stroke();
+    g2.setLineDash([]);
+    
+    // Arrow head
+    g2.fillStyle=`rgba(255,68,68,${feedA})`;
+    g2.beginPath();
+    g2.moveTo(agents.CS.x-5,agents.CS.y-35);
+    g2.lineTo(agents.CS.x+8,agents.CS.y-42);
+    g2.lineTo(agents.CS.x+5,agents.CS.y-28);
+    g2.fill();
+    
+    g2.font='9px JetBrains Mono';
+    g2.fillStyle=`rgba(255,68,68,${feedA*0.9})`;
+    g2.textAlign='center';
+    g2.fillText('Refinement Feedback (λ_scaling, tc_boost, pattern edits)',400,108);
+    g2.restore();
+  }
+  
+  // Score counter
+  const scoreT=t>0.65?t:0;
+  if(scoreT>0){
+    const scoreA=Math.min(1,(t-0.65)/0.08);
+    const dispScore=t>0.80?'0.9459':'0.88 → 0.95';
+    g2.font='bold 16px Orbitron';
+    g2.fillStyle=t>0.80?'#4CAF50':'#FFD700';
+    g2.textAlign='center';
+    g2.globalAlpha=scoreA;
+    g2.fillText(dispScore,400,350);
+    g2.font='9px JetBrains Mono';
+    g2.fillStyle='rgba(107,128,153,0.7)';
+    g2.fillText('CONVERGENCE SCORE',400,366);
+    g2.globalAlpha=1;
+  }
+  
+  // Iteration counter
+  const iterA=Math.min(1,(t-0.87)/0.05);
+  if(t>0.87){
+    g2.globalAlpha=iterA;
+    g2.font='bold 14px Orbitron';
+    g2.fillStyle='rgba(0,212,255,0.8)';
+    g2.textAlign='center';
+    g2.fillText(`i = ${Math.floor(elapsed/DURATION2)} → ${Math.floor(elapsed/DURATION2)+1}`,400,490);
+    g2.globalAlpha=1;
+  }
+  
+  // P(V) formula flash
+  if(t>0.30&&t<0.45){
+    const fa=Math.sin((t-0.30)/0.15*Math.PI);
+    g2.font='italic 11px JetBrains Mono';
+    g2.fillStyle=`rgba(233,30,99,${fa*0.9})`;
+    g2.textAlign='center';
+    g2.fillText('P(V) = (3B₀/2)[(V₀/V)^(7/3)−(V₀/V)^(5/3)]{1+¾(B₀′−4)[(V₀/V)^(2/3)−1]}',400,490);
+  }
+  
+  // Card fan from CS
+  if(t>0.04&&t<0.20){
+    const fanA=Math.min(1,(t-0.04)/0.05);
+    const n=12;
+    for(let i=0;i<n;i++){
+      const ang=(i-5.5)*0.06;
+      const rx=agents.CS.x+Math.sin(ang)*50*fanA;
+      const ry=agents.CS.y-40-Math.cos(ang)*20*fanA;
+      g2.save();
+      g2.translate(rx,ry);
+      g2.rotate(ang);
+      g2.fillStyle='rgba(0,212,255,0.1)';
+      g2.strokeStyle='rgba(0,212,255,0.5)';
+      g2.lineWidth=1;
+      g2.fillRect(-12,-8,24,16);
+      g2.strokeRect(-12,-8,24,16);
+      g2.restore();
+    }
+    g2.font='7px JetBrains Mono';
+    g2.fillStyle='rgba(0,212,255,0.6)';
+    g2.textAlign='center';
+    g2.fillText('12 crystal pattern cards',agents.CS.x,agents.CS.y-70);
+  }
+  
+  // Crystal wireframes around Sin
+  if(t>0.28&&t<0.55){
+    const wa=Math.min(1,(t-0.28)/0.06);
+    const wc=Math.sin(t*Math.PI*6)*3;
+    for(let i=0;i<4;i++){
+      const ang=(i/4)*Math.PI*2+t*0.5;
+      const wx=agents.Sin.x+Math.cos(ang)*55;
+      const wy=agents.Sin.y+Math.sin(ang)*30;
+      g2.strokeStyle=`rgba(76,175,80,${wa*0.6})`;
+      g2.lineWidth=1;
+      g2.beginPath();
+      // Simple hex wireframe
+      for(let v=0;v<6;v++){
+        const va=(v/6)*Math.PI*2;
+        const vx=wx+Math.cos(va)*10;
+        const vy=wy+Math.sin(va)*10;
+        v===0?g2.moveTo(vx,vy):g2.lineTo(vx,vy);
+      }
+      g2.closePath();
+      g2.stroke();
+    }
+  }
+}
+
+// ═══════════════════════════════════════
+// ANIMATION 3 — Tc Landscape (Allen-Dynes Surface)
+// ═══════════════════════════════════════
+const c3=document.getElementById('canvas3');
+const g3=c3.getContext('2d');
+let anim3={playing:true,raf:null,startTime:null,angle:0};
+const DURATION3=20000;
+
+const familyClusters=[
+  {name:'Chevrel',l:1.5,w:200,tc:20,color:'#009688',appear:0.15},
+  {name:'MgB₂',l:0.87,w:600,tc:39,color:'#FB8C00',appear:0.33},
+  {name:'Iron Pnictide',l:0.6,w:250,tc:52,color:'#1E88E5',appear:0.50},
+  {name:'Heavy Fermion',l:0.3,w:120,tc:2,color:'#9C27B0',appear:0.63},
+  {name:'Hydride',l:2.2,w:1500,tc:300,color:'#FFD700',appear:0.72},
+];
+
+function allenDynes(lambda,w_log,mu_star=0.13){
+  if(lambda<=mu_star+0.001) return 0;
+  const num=-1.04*(1+lambda);
+  const den=lambda-mu_star*(1+0.62*lambda);
+  if(den<=0) return 0;
+  return (w_log/1.2)*Math.exp(num/den);
+}
+
+function drawAnim3(elapsed){
+  const t=elapsed/DURATION3;
+  const W=c3.width,H=c3.height;
+  
+  g3.fillStyle='#0D1117';
+  g3.fillRect(0,0,W,H);
+  
+  // Title
+  const ta=Math.min(1,elapsed/1000);
+  g3.globalAlpha=ta;
+  g3.font='bold 12px Orbitron';
+  g3.fillStyle='#00D4FF';
+  g3.textAlign='center';
+  g3.fillText('Tc(λ, ω_log) — ALLEN-DYNES SURFACE WITH SUPERCONDUCTOR FAMILIES',W/2,26);
+  g3.globalAlpha=1;
+  
+  // 2D projection of the Allen-Dynes surface (isometric-ish)
+  const chartX=60,chartY=60,chartW=640,chartH=380;
+  const lambdaMax=3.0,wMax=1500,tcMax=300;
+  const lambdaMin=0.1,wMin=50;
+  
+  // Camera rotation
+  const camAngle=Math.min(t*0.8,0.65)*Math.PI*0.4;
+  const cosA=Math.cos(camAngle),sinA=Math.sin(camAngle);
+  
+  function project(lambda,w,tc){
+    const lx=(lambda-lambdaMin)/(lambdaMax-lambdaMin);
+    const lw=(w-wMin)/(wMax-wMin);
+    const lt=tc/tcMax;
+    // Isometric-like
+    const sx=chartX+lx*cosA*chartW*0.7+lw*(1-cosA)*chartW*0.3;
+    const sy=chartY+chartH*0.85-lt*chartH*0.75+(lx*sinA-lw*cosA)*chartH*0.15;
+    return {x:sx,y:sy};
+  }
+  
+  // Draw surface mesh (if elapsed > 2s)
+  if(elapsed>1500){
+    const meshA=Math.min(1,(elapsed-1500)/2000);
+    const steps=18;
+    
+    // Draw grid lines along lambda
+    for(let wi=0;wi<=steps;wi++){
+      const w=wMin+(wMax-wMin)*(wi/steps);
+      g3.beginPath();
+      let started=false;
+      for(let li=0;li<=steps;li++){
+        const lambda=lambdaMin+(lambdaMax-lambdaMin)*(li/steps);
+        const tc=Math.min(tcMax,allenDynes(lambda,w));
+        const p=project(lambda,w,tc);
+        const tcRatio=tc/tcMax;
+        if(!started){g3.moveTo(p.x,p.y);started=true;}
+        else g3.lineTo(p.x,p.y);
+      }
+      g3.strokeStyle=`rgba(255,255,255,${meshA*0.08})`;
+      g3.lineWidth=0.5;
+      g3.stroke();
+    }
+    // Along omega
+    for(let li=0;li<=steps;li++){
+      const lambda=lambdaMin+(lambdaMax-lambdaMin)*(li/steps);
+      g3.beginPath();
+      let started=false;
+      for(let wi=0;wi<=steps;wi++){
+        const w=wMin+(wMax-wMin)*(wi/steps);
+        const tc=Math.min(tcMax,allenDynes(lambda,w));
+        const p=project(lambda,w,tc);
+        if(!started){g3.moveTo(p.x,p.y);started=true;}
+        else g3.lineTo(p.x,p.y);
+      }
+      g3.strokeStyle=`rgba(255,255,255,${meshA*0.08})`;
+      g3.lineWidth=0.5;
+      g3.stroke();
+    }
+    
+    // Color-fill key cells
+    for(let li=0;li<steps;li++){
+      for(let wi=0;wi<steps;wi++){
+        const l1=lambdaMin+(lambdaMax-lambdaMin)*(li/steps);
+        const l2=lambdaMin+(lambdaMax-lambdaMin)*((li+1)/steps);
+        const w1=wMin+(wMax-wMin)*(wi/steps);
+        const w2=wMin+(wMax-wMin)*((wi+1)/steps);
+        const tc=Math.min(tcMax,allenDynes((l1+l2)/2,(w1+w2)/2));
+        const ratio=tc/tcMax;
+        const r=Math.floor(20+ratio*235);
+        const g=Math.floor(100-ratio*60);
+        const b=Math.floor(255-ratio*220);
+        const p1=project(l1,w1,allenDynes(l1,w1));
+        const p2=project(l2,w1,allenDynes(l2,w1));
+        const p3=project(l2,w2,allenDynes(l2,w2));
+        const p4=project(l1,w2,allenDynes(l1,w2));
+        g3.beginPath();
+        g3.moveTo(p1.x,p1.y);
+        g3.lineTo(p2.x,p2.y);
+        g3.lineTo(p3.x,p3.y);
+        g3.lineTo(p4.x,p4.y);
+        g3.closePath();
+        g3.fillStyle=`rgba(${r},${g},${b},${meshA*0.35})`;
+        g3.fill();
+      }
+    }
+  }
+  
+  // Axes
+  const axA=Math.min(1,(elapsed-500)/1500);
+  g3.globalAlpha=axA;
+  const axOrigin=project(lambdaMin,wMin,0);
+  const axLambda=project(lambdaMax,wMin,0);
+  const axOmega=project(lambdaMin,wMax,0);
+  const axTc=project(lambdaMin,wMin,tcMax*0.9);
+  
+  g3.strokeStyle='rgba(201,214,227,0.4)';
+  g3.lineWidth=1.5;
+  [[axOrigin,axLambda],[axOrigin,axOmega],[axOrigin,axTc]].forEach(([f,t])=>{
+    g3.beginPath();g3.moveTo(f.x,f.y);g3.lineTo(t.x,t.y);g3.stroke();
+  });
+  g3.font='10px JetBrains Mono';
+  g3.fillStyle='rgba(201,214,227,0.7)';
+  g3.textAlign='center';
+  g3.fillText('λ (electron-phonon coupling)',axLambda.x+20,axLambda.y+12);
+  g3.fillText('ω_log (K)',axOmega.x-40,axOmega.y);
+  g3.fillText('Tc (K)',axTc.x-30,axTc.y-10);
+  g3.globalAlpha=1;
+  
+  // Family clusters
+  familyClusters.forEach((fam)=>{
+    if(t<fam.appear) return;
+    const clusterA=Math.min(1,(t-fam.appear)/0.08);
+    const p=project(fam.l,fam.w,fam.tc);
+    const pulse=1+0.15*Math.sin(elapsed*0.003);
+    
+    g3.save();
+    g3.globalAlpha=clusterA;
+    g3.shadowColor=fam.color;
+    g3.shadowBlur=15;
+    g3.beginPath();
+    g3.arc(p.x,p.y,10*pulse,0,Math.PI*2);
+    g3.fillStyle=fam.color;
+    g3.fill();
+    g3.strokeStyle='#fff';
+    g3.lineWidth=1.5;
+    g3.stroke();
+    g3.restore();
+    
+    g3.globalAlpha=clusterA;
+    g3.font='bold 10px JetBrains Mono';
+    g3.fillStyle=fam.color;
+    g3.textAlign='left';
+    g3.fillText(fam.name,p.x+14,p.y-4);
+    g3.font='9px JetBrains Mono';
+    g3.fillStyle='rgba(201,214,227,0.7)';
+    g3.fillText(`Tc≈${fam.tc}K λ=${fam.l}`,p.x+14,p.y+8);
+    g3.globalAlpha=1;
+  });
+  
+  // Camera angle label
+  g3.font='9px JetBrains Mono';
+  g3.fillStyle='rgba(107,128,153,0.6)';
+  g3.textAlign='right';
+  g3.fillText(`Camera: ${(camAngle*180/Math.PI).toFixed(1)}°`,W-20,H-10);
+}
+
+// ═══════════════════════════════════════
+// ANIMATION 4 — Candidate Discovery Timeline
+// ═══════════════════════════════════════
+const c4=document.getElementById('canvas4');
+const g4=c4.getContext('2d');
+let anim4={playing:true,raf:null,startTime:null,dots:[]};
+const DURATION4=25000;
+
+const iterCounts=[92,91,108,81,87,159,154,96,113,91,88];
+const iterColors=['#1565C0','#1976D2','#1E88E5','#42A5F5','#64B5F6','#90CAF9','#FFAB40','#FF8F00','#FF6F00','#E65100','#BF360C'];
+const topCandidates=[
+  {tc:60.58,gcd:0.813,label:'La₁.₂₆FeAsOF'},
+  {tc:54.35,gcd:0.750,label:'Mg₁.₁₅B₂.₃₃'},
+  {tc:26.97,gcd:0.771,label:'Nb₃Ge'},
+  {tc:20.59,gcd:0.859,label:'Pb₀.₉₉Mo₅S₈'},
+  {tc:23.04,gcd:0.851,label:'Ce₀.₈₇IrIn₄'},
+];
+
+function drawAnim4(elapsed){
+  const progress=Math.min(1,elapsed/DURATION4);
+  const W=c4.width,H=c4.height;
+  const chartX=80,chartY=80,chartW=780,chartH=380;
+  const tcMin=15,tcMax=65,gcdMin=0.5,gcdMax=0.95;
+  
+  g4.fillStyle='#0D1117';
+  g4.fillRect(0,0,W,H);
+  
+  // Title
+  g4.font='bold 12px Orbitron';
+  g4.fillStyle='rgba(0,212,255,0.9)';
+  g4.textAlign='center';
+  g4.fillText('NOVEL SUPERCONDUCTOR CANDIDATE DISCOVERY TIMELINE',W/2,26);
+  
+  // Axes
+  g4.strokeStyle='rgba(107,128,153,0.6)';
+  g4.lineWidth=1.5;
+  g4.beginPath();
+  g4.moveTo(chartX,chartY);g4.lineTo(chartX,chartY+chartH);g4.lineTo(chartX+chartW,chartY+chartH);
+  g4.stroke();
+  
+  // Axis labels
+  g4.font='9px JetBrains Mono';
+  g4.fillStyle='rgba(107,128,153,0.7)';
+  g4.textAlign='center';
+  for(let tc=20;tc<=60;tc+=10){
+    const x=chartX+(tc-tcMin)/(tcMax-tcMin)*chartW;
+    g4.fillText(tc+' K',x,chartY+chartH+14);
+    g4.strokeStyle='rgba(255,255,255,0.04)';
+    g4.lineWidth=1;
+    g4.beginPath();g4.moveTo(x,chartY);g4.lineTo(x,chartY+chartH);g4.stroke();
+  }
+  g4.textAlign='center';
+  g4.fillText('Predicted Tc (K)',chartX+chartW/2,chartY+chartH+28);
+  
+  for(let gcd=0.55;gcd<=0.90;gcd+=0.1){
+    const y=chartY+chartH-(gcd-gcdMin)/(gcdMax-gcdMin)*chartH;
+    g4.textAlign='right';
+    g4.fillStyle='rgba(107,128,153,0.7)';
+    g4.fillText(gcd.toFixed(2),chartX-6,y+3);
+    g4.strokeStyle='rgba(255,255,255,0.04)';
+    g4.lineWidth=1;
+    g4.beginPath();g4.moveTo(chartX,y);g4.lineTo(chartX+chartW,y);g4.stroke();
+  }
+  g4.save();
+  g4.translate(chartX-55,chartY+chartH/2);
+  g4.rotate(-Math.PI/2);
+  g4.textAlign='center';
+  g4.fillStyle='rgba(107,128,153,0.7)';
+  g4.font='9px JetBrains Mono';
+  g4.fillText('GCD Score (Feasibility)',0,0);
+  g4.restore();
+  
+  // Quadrant labels
+  const topRight=(chartX+chartW*0.7);
+  const topY=chartY+chartH*0.15;
+  g4.font='bold 9px JetBrains Mono';
+  g4.fillStyle='rgba(255,215,0,0.4)';
+  g4.textAlign='center';
+  g4.fillText('⭐ GOLDEN ZONE',topRight,topY);
+  g4.font='8px JetBrains Mono';
+  g4.fillStyle='rgba(107,128,153,0.4)';
+  g4.fillText('Easy but Low Tc',chartX+chartW*0.15,topY);
+  g4.fillText('High Tc · Challenging',topRight,chartY+chartH*0.85);
+  
+  // Calculate which iterations to show
+  let totalShown=0;
+  const iterProgress=Math.min(1,(progress-0.02)/0.7)*11;
+  const shownIter=Math.floor(iterProgress);
+  
+  // Add dots incrementally
+  if(!anim4.dotCache) anim4.dotCache=[];
+  while(anim4.dotCache.length<shownIter){
+    const iter=anim4.dotCache.length;
+    const count=iterCounts[iter]||0;
+    const minTc=iter>3?20:15;
+    const maxTc=iter===4?60:45;
+    for(let i=0;i<count;i++){
+      const tc=minTc+(maxTc-minTc)*Math.pow(Math.random(),1.5);
+      const gcd=0.55+Math.random()*0.35;
+      const isTop=i<Math.floor(count*0.04);
+      anim4.dotCache.push({iter,tc,gcd,isTop,r:Math.random()});
+    }
+  }
+  
+  // Draw dots
+  anim4.dotCache.forEach(dot=>{
+    const x=chartX+(dot.tc-tcMin)/(tcMax-tcMin)*chartW;
+    const y=chartY+chartH-(dot.gcd-gcdMin)/(gcdMax-gcdMin)*chartH;
+    const opacity=0.3+0.7*(dot.iter/10);
+    
+    g4.beginPath();
+    g4.arc(x,y,4,0,Math.PI*2);
+    g4.fillStyle=iterColors[dot.iter]+(Math.floor(opacity*255)).toString(16).padStart(2,'0');
+    g4.fill();
+  });
+  
+  // Golden halo for top candidates
+  if(progress>0.75){
+    const haloA=Math.min(1,(progress-0.75)/0.1);
+    const haloR=4+3*Math.sin(elapsed*0.006);
+    topCandidates.forEach(c=>{
+      const x=chartX+(c.tc-tcMin)/(tcMax-tcMin)*chartW;
+      const y=chartY+chartH-(c.gcd-gcdMin)/(gcdMax-gcdMin)*chartH;
+      g4.beginPath();
+      g4.arc(x,y,haloR+6,0,Math.PI*2);
+      g4.strokeStyle=`rgba(255,215,0,${haloA*0.6})`;
+      g4.lineWidth=2;
+      g4.stroke();
+      
+      g4.beginPath();
+      g4.arc(x,y,5,0,Math.PI*2);
+      g4.fillStyle='#FFD700';
+      g4.fill();
+    });
+  }
+  
+  // Labels for top 5
+  if(progress>0.87){
+    const lblA=Math.min(1,(progress-0.87)/0.05);
+    g4.globalAlpha=lblA;
+    topCandidates.forEach(c=>{
+      const x=chartX+(c.tc-tcMin)/(tcMax-tcMin)*chartW;
+      const y=chartY+chartH-(c.gcd-gcdMin)/(gcdMax-gcdMin)*chartH;
+      g4.beginPath();
+      g4.moveTo(x,y-10);g4.lineTo(x,y-30);
+      g4.strokeStyle='rgba(255,215,0,0.5)';
+      g4.lineWidth=1;
+      g4.stroke();
+      g4.font='bold 9px JetBrains Mono';
+      g4.fillStyle='#FFD700';
+      g4.textAlign='center';
+      g4.fillText(c.label,x,y-34);
+    });
+    g4.globalAlpha=1;
+  }
+  
+  // Pareto frontier
+  if(progress>0.78){
+    const pfA=Math.min(1,(progress-0.78)/0.08);
+    g4.save();
+    g4.globalAlpha=pfA;
+    g4.setLineDash([4,4]);
+    g4.strokeStyle='rgba(255,255,255,0.3)';
+    g4.lineWidth=1.5;
+    g4.beginPath();
+    const pf=topCandidates.slice().sort((a,b)=>a.tc-b.tc);
+    pf.forEach((c,i)=>{
+      const x=chartX+(c.tc-tcMin)/(tcMax-tcMin)*chartW;
+      const y=chartY+chartH-(c.gcd-gcdMin)/(gcdMax-gcdMin)*chartH;
+      i===0?g4.moveTo(x,y):g4.lineTo(x,y);
+    });
+    g4.stroke();
+    g4.setLineDash([]);
+    g4.restore();
+  }
+  
+  // Running counter
+  const visibleCount=Math.min(anim4.dotCache.length,Math.floor(progress*1200));
+  g4.font='bold 16px Orbitron';
+  g4.fillStyle='#00D4FF';
+  g4.textAlign='left';
+  g4.fillText(`Candidates: ${Math.min(visibleCount,1160).toString().padStart(4,'0')}`,chartX,chartY-12);
+  
+  // Iteration legend
+  g4.font='8px JetBrains Mono';
+  for(let i=0;i<=10;i++){
+    if(i>=shownIter) break;
+    const lx=chartX+chartW+10;
+    const ly=chartY+i*22;
+    g4.fillStyle=iterColors[i];
+    g4.fillRect(lx,ly-6,12,8);
+    g4.fillStyle='rgba(201,214,227,0.7)';
+    g4.textAlign='left';
+    g4.fillText(`Iter ${i} (${iterCounts[i]})`,lx+16,ly+1);
+  }
+  
+  // Bottom banner
+  if(progress>0.97){
+    const banA=Math.min(1,(progress-0.97)/0.03);
+    g4.globalAlpha=banA;
+    g4.fillStyle='rgba(0,212,255,0.08)';
+    g4.fillRect(chartX,chartY+chartH+40,chartW,30);
+    g4.strokeStyle='rgba(0,212,255,0.3)';
+    g4.lineWidth=1;
+    g4.strokeRect(chartX,chartY+chartH+40,chartW,30);
+    g4.font='bold 11px Orbitron';
+    g4.fillStyle='#00D4FF';
+    g4.textAlign='center';
+    g4.fillText('1,160 NOVEL SUPERCONDUCTOR CANDIDATES DISCOVERED IN 11 ITERATIONS',chartX+chartW/2,chartY+chartH+60);
+    g4.globalAlpha=1;
+  }
+}
+
+// ═══════════════════════════════════════
+// ANIMATION ENGINE
+// ═══════════════════════════════════════
+const animStates=[anim1,anim2,anim3,anim4];
+const drawFns=[drawAnim1,drawAnim2,drawAnim3,drawAnim4];
+const durations=[DURATION1,DURATION2,DURATION3,DURATION4];
+let activeAnim=0;
+
+function animLoop(animIdx){
+  const state=animStates[animIdx];
+  const draw=drawFns[animIdx];
+  const dur=durations[animIdx];
+  
+  function tick(ts){
+    if(!state.startTime) state.startTime=ts;
+    if(!state.playing){state.raf=requestAnimationFrame(tick);return;}
+    const elapsed=(ts-state.startTime)%dur;
+    draw(elapsed);
+    state.raf=requestAnimationFrame(tick);
+  }
+  if(state.raf) cancelAnimationFrame(state.raf);
+  state.raf=requestAnimationFrame(tick);
+}
+
+function showAnim(idx,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('anim-'+idx).classList.add('active');
+  el.classList.add('active');
+  activeAnim=idx;
+  animStates.forEach((s,i)=>{if(s.raf&&i!==idx){cancelAnimationFrame(s.raf);s.raf=null;}});
+  if(!animStates[idx].raf) animLoop(idx);
+}
+
+function toggleAnim(n){
+  const state=animStates[n-1];
+  const btn=document.getElementById('btn'+n);
+  const status=document.getElementById('status'+n);
+  if(state.playing){
+    state.playing=false;
+    state.pausedAt=state.lastElapsed||0;
+    btn.textContent='▶ Play';
+    status.textContent='Paused';
+    btn.classList.remove('active');
+  } else {
+    state.playing=true;
+    btn.textContent='⏸ Pause';
+    status.textContent='Playing';
+    btn.classList.add('active');
+    // Adjust startTime to account for pause
+    state.startTime=null; // Will recalc on next tick using elapsed
+  }
+}
+
+function resetAnim(n){
+  const state=animStates[n-1];
+  state.startTime=null;
+  state.playing=true;
+  state.stars=null;
+  if(n===4) anim4.dotCache=[];
+  const btn=document.getElementById('btn'+n);
+  const status=document.getElementById('status'+n);
+  btn.textContent='⏸ Pause';
+  status.textContent='Playing';
+  btn.classList.add('active');
+}
+
+// Start first animation
+animLoop(0);
+</script>
+</body>
+</html>

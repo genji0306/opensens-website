@@ -1,39 +1,92 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion } from 'motion/react';
-import { Lock, Mail, ArrowRight, Save, Eye, CheckCircle2, FileText, Database, LayoutDashboard } from 'lucide-react';
+import { Lock, Mail, ArrowRight, Save, Eye, CheckCircle2, FileText, Database, LayoutDashboard, LogOut, Clock, AlertTriangle, Shield } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { ALL_PILOTS } from '../lib/darklab-data';
+import { useAuth } from '../lib/auth';
+import { loadContent, saveContent, resetContent, HomeContent } from '../lib/content-store';
+
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOCKOUT_DURATION_MS = 60_000; // 1 minute
 
 export default function Admin() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const { isAuthenticated, email, login, logout, sessionMinutesRemaining } = useAuth();
   const [activeTab, setActiveTab] = useState<'home' | 'darklab'>('home');
   const [isSaving, setIsSaving] = useState(false);
 
   // Login State
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [loginAttempts, setLoginAttempts] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  // Mock Content State
-  const [homeContent, setHomeContent] = useState({
-    heroTitle: 'Modular Sensing Hardware Integrated with AI Analytics',
-    heroSub: 'We develop electrochemical instrumentation, multi-electrode impedance imaging systems (EIT/EIS), and sensing-enabled mobility modules—connected to a data platform for analysis, reporting, and automation.',
-    ctaPrimary: 'Explore Demo Projects',
-    ctaSecondary: 'See Hardware Catalog'
-  });
+  // Content State — loaded from localStorage, persisted on save
+  const stored = loadContent();
+  const [homeContent, setHomeContent] = useState<HomeContent>(stored.home);
+  const [lastSavedAt, setLastSavedAt] = useState<string | null>(stored.updatedAt);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email && password) {
-      setIsLoggedIn(true);
+    setLoginError('');
+
+    // Check lockout
+    if (lockedUntil && Date.now() < lockedUntil) {
+      const remaining = Math.ceil((lockedUntil - Date.now()) / 1000);
+      setLoginError(`Too many attempts. Try again in ${remaining}s.`);
+      return;
+    }
+
+    if (!loginEmail.trim() || !loginPassword) {
+      setLoginError('Please enter both email and password.');
+      return;
+    }
+
+    setIsLoggingIn(true);
+
+    try {
+      const success = await login(loginEmail, loginPassword);
+      if (success) {
+        setLoginAttempts(0);
+        setLockedUntil(null);
+      } else {
+        const attempts = loginAttempts + 1;
+        setLoginAttempts(attempts);
+
+        if (attempts >= MAX_LOGIN_ATTEMPTS) {
+          setLockedUntil(Date.now() + LOCKOUT_DURATION_MS);
+          setLoginError(`Account locked. Too many failed attempts. Try again in 60 seconds.`);
+        } else {
+          setLoginError(`Invalid credentials. ${MAX_LOGIN_ATTEMPTS - attempts} attempts remaining.`);
+        }
+      }
+    } finally {
+      setIsLoggingIn(false);
     }
   };
 
   const handleSave = () => {
     setIsSaving(true);
+    saveContent({ home: homeContent });
+    setLastSavedAt(new Date().toISOString());
     setTimeout(() => setIsSaving(false), 1000);
   };
 
-  if (!isLoggedIn) {
+  const handleReset = () => {
+    if (window.confirm('Reset all content to defaults? This cannot be undone.')) {
+      resetContent();
+      const defaults = loadContent();
+      setHomeContent(defaults.home);
+      setLastSavedAt(null);
+    }
+  };
+
+  // ─── Login Screen ───
+  if (!isAuthenticated) {
+    const isLocked = lockedUntil !== null && Date.now() < lockedUntil;
+
     return (
       <div className="min-h-screen bg-brand-bg flex items-center justify-center p-4">
         <motion.div
@@ -43,61 +96,97 @@ export default function Admin() {
         >
           <div className="p-8 bg-brand-text text-white text-center">
             <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Lock size={24} className="text-brand-accent" />
+              <Shield size={24} className="text-brand-accent" />
             </div>
             <h1 className="text-2xl font-bold mb-2">Admin Portal</h1>
-            <p className="text-white/60 text-sm">Secure content management for OpenSens.</p>
+            <p className="text-white/60 text-sm">Authenticated access to content management.</p>
           </div>
           <div className="p-8">
-            <form onSubmit={handleLogin} className="space-y-6">
+            <form ref={formRef} onSubmit={handleLogin} className="space-y-6">
+              {loginError && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-3 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700"
+                >
+                  <AlertTriangle size={18} className="shrink-0" />
+                  {loginError}
+                </motion.div>
+              )}
+
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase tracking-wider opacity-60">Email Address</label>
                 <div className="relative">
                   <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-text/40" />
                   <input
                     type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    value={loginEmail}
+                    onChange={(e) => setLoginEmail(e.target.value)}
                     className="w-full bg-brand-bg border border-brand-border rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-brand-accent transition-colors"
-                    placeholder="admin@opensens.io"
+                    placeholder="steve@opensens.io"
                     required
+                    disabled={isLocked}
+                    autoComplete="email"
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <label className="text-xs font-bold uppercase tracking-wider opacity-60">Password</label>
-                  <a href="#" className="text-xs text-brand-accent hover:underline">Forgot password?</a>
-                </div>
+                <label className="text-xs font-bold uppercase tracking-wider opacity-60">Password</label>
                 <div className="relative">
                   <Lock size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-text/40" />
                   <input
                     type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
                     className="w-full bg-brand-bg border border-brand-border rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-brand-accent transition-colors"
                     placeholder="••••••••"
                     required
+                    disabled={isLocked}
+                    autoComplete="current-password"
                   />
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <input type="checkbox" id="remember" className="w-4 h-4 rounded border-brand-border text-brand-accent focus:ring-brand-accent" />
-                <label htmlFor="remember" className="text-sm text-brand-text/60">Remember me for 30 days</label>
-              </div>
               <button
                 type="submit"
-                className="w-full bg-brand-text text-white py-4 rounded-xl font-bold hover:bg-brand-text/90 transition-all flex items-center justify-center gap-2"
+                disabled={isLocked || isLoggingIn}
+                className={cn(
+                  "w-full py-4 rounded-xl font-bold transition-all flex items-center justify-center gap-2",
+                  isLocked
+                    ? "bg-brand-border text-brand-text/40 cursor-not-allowed"
+                    : "bg-brand-text text-white hover:bg-brand-text/90"
+                )}
               >
-                Sign In <ArrowRight size={18} />
+                {isLoggingIn ? (
+                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                ) : isLocked ? (
+                  <>
+                    <Lock size={18} /> Locked
+                  </>
+                ) : (
+                  <>
+                    Sign In <ArrowRight size={18} />
+                  </>
+                )}
               </button>
             </form>
+
+            <div className="mt-6 pt-6 border-t border-brand-border">
+              <p className="text-xs text-brand-text/40 text-center">
+                Session expires after 30 minutes of inactivity.
+                {loginAttempts > 0 && !isLocked && (
+                  <span className="block mt-1 text-amber-600">
+                    {loginAttempts}/{MAX_LOGIN_ATTEMPTS} failed attempts
+                  </span>
+                )}
+              </p>
+            </div>
           </div>
         </motion.div>
       </div>
     );
   }
 
+  // ─── Authenticated Admin Panel ───
   return (
     <div className="min-h-screen bg-brand-bg pt-24 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -105,17 +194,25 @@ export default function Admin() {
           {/* Sidebar */}
           <aside className="w-full md:w-64 shrink-0">
             <div className="bg-white rounded-3xl p-6 border border-brand-border sticky top-32 shadow-sm">
-              <div className="flex items-center gap-3 mb-8 pb-6 border-b border-brand-border">
+              <div className="flex items-center gap-3 mb-4 pb-4 border-b border-brand-border">
                 <div className="w-10 h-10 bg-brand-text rounded-xl flex items-center justify-center text-white">
                   <LayoutDashboard size={20} />
                 </div>
-                <div>
+                <div className="flex-1 min-w-0">
                   <h2 className="font-bold text-sm">Dashboard</h2>
-                  <span className="text-xs text-brand-text/60">Admin User</span>
+                  <span className="text-xs text-brand-text/60 truncate block">{email}</span>
                 </div>
               </div>
-              
-              <nav className="space-y-2">
+
+              {/* Session info */}
+              {sessionMinutesRemaining !== null && (
+                <div className="flex items-center gap-2 px-3 py-2 mb-4 rounded-lg bg-brand-bg text-xs text-brand-text/50">
+                  <Clock size={12} />
+                  Session: {sessionMinutesRemaining} min remaining
+                </div>
+              )}
+
+              <nav className="space-y-2 mb-6">
                 <button
                   onClick={() => setActiveTab('home')}
                   className={cn(
@@ -135,6 +232,14 @@ export default function Admin() {
                   <Database size={18} /> DarkLab Content
                 </button>
               </nav>
+
+              {/* Logout */}
+              <button
+                onClick={logout}
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-red-500/70 hover:bg-red-50 hover:text-red-600 transition-all"
+              >
+                <LogOut size={18} /> Sign Out
+              </button>
             </div>
           </aside>
 
@@ -145,9 +250,17 @@ export default function Admin() {
                 <h2 className="text-xl font-bold">
                   {activeTab === 'home' ? 'Homepage Configuration' : 'DarkLab Pilots & Pipelines'}
                 </h2>
-                <div className="flex gap-3">
-                  <button className="px-4 py-2 rounded-lg border border-brand-border text-sm font-bold text-brand-text/60 hover:bg-white transition-colors flex items-center gap-2">
-                    <Eye size={16} /> Preview
+                <div className="flex items-center gap-3">
+                  {lastSavedAt && (
+                    <span className="text-xs text-brand-text/40 hidden md:block">
+                      Last saved: {new Date(lastSavedAt).toLocaleTimeString()}
+                    </span>
+                  )}
+                  <button
+                    onClick={handleReset}
+                    className="px-4 py-2 rounded-lg border border-brand-border text-sm font-bold text-brand-text/60 hover:bg-white transition-colors"
+                  >
+                    Reset
                   </button>
                   <button
                     onClick={handleSave}
@@ -232,53 +345,6 @@ export default function Admin() {
                           </div>
                         ))}
                       </div>
-                    </section>
-                    
-                    <section className="bg-slate-900 text-slate-300 p-6 rounded-2xl font-mono text-xs overflow-x-auto">
-                      <div className="mb-4 text-brand-accent font-bold">// Proposed Architecture & Data Models</div>
-                      <pre>
-{`/**
- * Architecture Proposal:
- * - Frontend: React (Vite) + Tailwind CSS + Framer Motion
- * - Backend: Node.js + Express (REST API)
- * - Database: PostgreSQL (via Prisma ORM) or MongoDB
- * - Auth: JWT-based authentication with bcrypt for passwords
- *
- * Example Endpoints:
- * GET  /api/content/homepage     -> Fetch homepage content
- * PUT  /api/content/homepage     -> Update homepage content (Admin only)
- * GET  /api/darklab/pilots       -> Fetch all pilots and stages
- * POST /api/darklab/pilots       -> Create new pilot
- * PUT  /api/darklab/pilots/:id   -> Update pilot (including stage order)
- */
-
-// Data Models
-interface HomepageContent {
-  id: string;
-  heroTitle: string;
-  heroSubheadline: string;
-  primaryCtaText: string;
-  secondaryCtaText: string;
-  features: FeatureBlock[];
-}
-
-interface DarkLabPilot {
-  id: string;
-  name: string;
-  description: string;
-  stages: DarkLabStage[]; // Ordered array
-  metrics: DarkLabMetric[];
-}
-
-interface DarkLabStage {
-  id: string;
-  type: string; // e.g., 'potentiostat', 'laser-synthesis'
-  title: string;
-  description: string;
-  icon: string;
-  parameters: Record<string, string | number>;
-}`}
-                      </pre>
                     </section>
                   </div>
                 )}

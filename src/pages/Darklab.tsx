@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Play, Database, FileText, Settings, Layers, Zap, Activity, Globe, Download, ChevronRight, Box, X, Cpu, CheckCircle, Archive } from 'lucide-react';
+import { Play, Database, FileText, Settings, Layers, Zap, Activity, Globe, Download, ChevronRight, Box, X, Cpu, CheckCircle, Archive, FlaskConical } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { ALL_PILOTS, DarkLabPilot, DarkLabStage } from '../lib/darklab-data';
 
@@ -101,6 +102,12 @@ export default function Darklab() {
             <button className="px-8 py-4 rounded-full font-bold border border-slate-700 hover:bg-slate-800 transition-all">
               Request a DarkLab Pilot
             </button>
+            <Link
+              to="/darklab/challenge"
+              className="px-8 py-4 rounded-full font-bold border border-slate-700 hover:bg-slate-800 transition-all flex items-center gap-2"
+            >
+              <FlaskConical size={20} /> Challenge Analysis
+            </Link>
           </div>
         </div>
       </section>

@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Cau Giay (West Hanoi - Tech Hub)",
+    "lat": 21.0313,
+    "lon": 105.7985,
+    "final_score": 62.8,
+    "confidence": 1.0,
+    "scores": {
+      "energy": 35.0,
+      "climate": 60.5,
+      "cooling": 26.2,
+      "connectivity": 67.9,
+      "infrastructure": 66.6,
+      "demand": 82.5,
+      "context": 68.4
+    }
+  },
+  {
+    "name": "Hoa Lac Hi-Tech Park (West Hanoi)",
+    "lat": 21.0142,
+    "lon": 105.5214,
+    "final_score": 62.0,
+    "confidence": 1.0,
+    "scores": {
+      "energy": 37.0,
+      "climate": 64.8,
+      "cooling": 22.2,
+      "connectivity": 60.0,
+      "infrastructure": 71.7,
+      "demand": 75.5,
+      "context": 60.8
+    }
+  },
+  {
+    "name": "Thanh Xuan (South-Central Hanoi)",
+    "lat": 20.9932,
+    "lon": 105.8136,
+    "final_score": 62.6,
+    "confidence": 1.0,
+    "scores": {
+      "energy": 33.0,
+      "climate": 57.9,
+      "cooling": 29.0,
+      "connectivity": 75.3,
+      "infrastructure": 65.6,
+      "demand": 78.1,
+      "context": 71.2
+    }
+  },
+  {
+    "name": "Long Bien (East Hanoi - Industrial)",
+    "lat": 21.0455,
+    "lon": 105.8872,
+    "final_score": 57.4,
+    "confidence": 1.0,
+    "scores": {
+      "energy": 34.6,
+      "climate": 57.3,
+      "cooling": 29.5,
+      "connectivity": 54.3,
+      "infrastructure": 71.2,
+      "demand": 64.2,
+      "context": 74.0
+    }
+  },
+  {
+    "name": "Da Nang - Coastal Tech",
+    "lat": 16.0544,
+    "lon": 108.2022,
+    "final_score": 62.9,
+    "confidence": 1.0,
+    "scores": {
+      "energy": 50.4,
+      "climate": 53.7,
+      "cooling": 28.5,
+      "connectivity": 58.6,
+      "infrastructure": 70.1,
+      "demand": 74.7,
+      "context": 83.6
+    }
+  },
+  {
+    "name": "HCMC - District 9 Hi-Tech Park",
+    "lat": 10.8565,
+    "lon": 106.7836,
+    "final_score": 69.8,
+    "confidence": 1.0,
+    "scores": {
+      "energy": 55.9,
+      "climate": 54.9,
+      "cooling": 31.2,
+      "connectivity": 73.9,
+      "infrastructure": 71.3,
+      "demand": 92.9,
+      "context": 82.8
+    }
+  }
+]
