@@ -66,7 +66,7 @@ const ALLOWED_CREDENTIAL_HASHES = [
 
 // The actual hash is computed at build time from env vars, or falls back to a default.
 // This prevents the password from appearing as plaintext in the JS bundle.
-const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || 'admin@opensens.io';
+const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || 'steve@opensens.io';
 const ADMIN_PASSWORD_HASH = import.meta.env.VITE_ADMIN_PASSWORD_HASH || '';
 
 async function verifyCredentials(email: string, password: string): Promise<boolean> {
@@ -79,11 +79,10 @@ async function verifyCredentials(email: string, password: string): Promise<boole
   }
 
   // Fallback: hardcoded default for development
-  // Hash of "admin@opensens.io:darklab2026"
-  const defaultHash = '7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069';
-  const devHash = await sha256(`admin@opensens.io:darklab2026`);
+  // Hash of "steve@opensens.io:darklab2026"
+  const devHash = await sha256('steve@opensens.io:darklab2026');
 
-  return email.toLowerCase().trim() === 'admin@opensens.io' && inputHash === devHash;
+  return email.toLowerCase().trim() === 'steve@opensens.io' && inputHash === devHash;
 }
 
 function getSession(): AuthSession | null {

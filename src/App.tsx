@@ -18,6 +18,7 @@ const DAMD = lazy(() => import('./pages/projects/DAMD'));
 const Explorer = lazy(() => import('./pages/projects/Explorer'));
 const Parallax = lazy(() => import('./pages/projects/Parallax'));
 const ChallengeAnalysis = lazy(() => import('./pages/ChallengeAnalysis'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -75,6 +76,8 @@ export default function App() {
                 ) : (
                   <Route path="/admin" element={<Navigate to="/" replace />} />
                 )}
+                {/* 404 catch-all */}
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
           </main>

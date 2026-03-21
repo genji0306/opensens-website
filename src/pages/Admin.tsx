@@ -4,6 +4,7 @@ import { Lock, Mail, ArrowRight, Save, Eye, CheckCircle2, FileText, Database, La
 import { cn } from '../lib/utils';
 import { ALL_PILOTS } from '../lib/darklab-data';
 import { useAuth } from '../lib/auth';
+import { loadContent, saveContent, resetContent, HomeContent } from '../lib/content-store';
 
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCKOUT_DURATION_MS = 60_000; // 1 minute
@@ -22,13 +23,10 @@ export default function Admin() {
   const [lockedUntil, setLockedUntil] = useState<number | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
-  // Mock Content State
-  const [homeContent, setHomeContent] = useState({
-    heroTitle: 'AI-Driven Laboratory Automation',
-    heroSub: 'From hypothesis to discovery — autonomous agents design, run, and optimize your experiments 24/7 on modular open-source hardware.',
-    ctaPrimary: 'Watch Darklab in Action',
-    ctaSecondary: 'Explore Research Projects'
-  });
+  // Content State — loaded from localStorage, persisted on save
+  const stored = loadContent();
+  const [homeContent, setHomeContent] = useState<HomeContent>(stored.home);
+  const [lastSavedAt, setLastSavedAt] = useState<string | null>(stored.updatedAt);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,7 +69,18 @@ export default function Admin() {
 
   const handleSave = () => {
     setIsSaving(true);
+    saveContent({ home: homeContent });
+    setLastSavedAt(new Date().toISOString());
     setTimeout(() => setIsSaving(false), 1000);
+  };
+
+  const handleReset = () => {
+    if (window.confirm('Reset all content to defaults? This cannot be undone.')) {
+      resetContent();
+      const defaults = loadContent();
+      setHomeContent(defaults.home);
+      setLastSavedAt(null);
+    }
   };
 
   // ─── Login Screen ───
@@ -114,7 +123,7 @@ export default function Admin() {
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     className="w-full bg-brand-bg border border-brand-border rounded-xl pl-12 pr-4 py-3 focus:outline-none focus:border-brand-accent transition-colors"
-                    placeholder="admin@opensens.io"
+                    placeholder="steve@opensens.io"
                     required
                     disabled={isLocked}
                     autoComplete="email"
@@ -241,9 +250,17 @@ export default function Admin() {
                 <h2 className="text-xl font-bold">
                   {activeTab === 'home' ? 'Homepage Configuration' : 'DarkLab Pilots & Pipelines'}
                 </h2>
-                <div className="flex gap-3">
-                  <button className="px-4 py-2 rounded-lg border border-brand-border text-sm font-bold text-brand-text/60 hover:bg-white transition-colors flex items-center gap-2">
-                    <Eye size={16} /> Preview
+                <div className="flex items-center gap-3">
+                  {lastSavedAt && (
+                    <span className="text-xs text-brand-text/40 hidden md:block">
+                      Last saved: {new Date(lastSavedAt).toLocaleTimeString()}
+                    </span>
+                  )}
+                  <button
+                    onClick={handleReset}
+                    className="px-4 py-2 rounded-lg border border-brand-border text-sm font-bold text-brand-text/60 hover:bg-white transition-colors"
+                  >
+                    Reset
                   </button>
                   <button
                     onClick={handleSave}

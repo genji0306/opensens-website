@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronRight, ChevronDown, Activity, Bot, Server, Atom, MessageSquare } from 'lucide-react';
+import { Menu, X, ChevronRight, ChevronDown, Activity, Bot, Server, Atom, MessageSquare, Settings } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/utils';
+import { useAuth, isAdminEnabled } from '../lib/auth';
 
 const projectItems = [
   { name: 'Agent Swarm', path: '/projects/swarm', icon: <Bot size={16} />, accent: 'text-cyan-500' },
@@ -60,6 +61,8 @@ export default function Navbar() {
   };
 
   const isProjectRoute = location.pathname.startsWith('/projects');
+  const { isAuthenticated } = useAuth();
+  const showAdmin = isAdminEnabled() && isAuthenticated;
 
   return (
     <nav
@@ -148,6 +151,11 @@ export default function Navbar() {
             </div>
             <div className="h-6 w-[1px] bg-brand-border" />
             <div className="flex items-center gap-4">
+              {showAdmin && (
+                <Link to="/admin" className="text-sm font-semibold text-brand-accent/70 hover:text-brand-accent transition-colors flex items-center gap-1">
+                  <Settings size={14} /> Admin
+                </Link>
+              )}
               <Link to="/demo" className="text-sm font-semibold text-brand-text/80 hover:text-brand-accent transition-colors">
                 Partner With Us
               </Link>
