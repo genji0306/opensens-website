@@ -1,0 +1,330 @@
+{
+  "runs": [
+    {
+      "filename": "comparison_formation_energy_25_20260317_210845.csv",
+      "agent": "agent_pb",
+      "n_structures": 25,
+      "agent_type": "gnn_optimization",
+      "n_predicted": 1,
+      "n_valid_structures": 1,
+      "match_rate": 0,
+      "energy_mae": 0.5189,
+      "wall_time_seconds": 0.97,
+      "rows": [
+        {
+          "Agent": "agent_pb",
+          "n_structures": "25",
+          "agent_type": "gnn_optimization",
+          "n_predicted": "1",
+          "n_valid_structures": "1",
+          "match_rate": "0.0",
+          "energy_mae": "0.5189",
+          "wall_time_seconds": "0.97"
+        }
+      ]
+    },
+    {
+      "filename": "comparison_icsd_ref_30_20260317_210837.csv",
+      "agent": "agent_pb",
+      "n_structures": 30,
+      "agent_type": "gnn_optimization",
+      "n_predicted": 1,
+      "n_valid_structures": 1,
+      "match_rate": 0,
+      "energy_mae": 0,
+      "wall_time_seconds": 4.42,
+      "rows": [
+        {
+          "Agent": "agent_pb",
+          "n_structures": "30",
+          "agent_type": "gnn_optimization",
+          "n_predicted": "1",
+          "n_valid_structures": "1",
+          "match_rate": "0.0",
+          "wall_time_seconds": "4.42"
+        }
+      ]
+    }
+  ],
+  "nemad_comparison": {
+    "n_compounds": 20,
+    "compounds": [
+      "Fe3O4",
+      "FeS",
+      "FeSe",
+      "FeAs",
+      "Fe2O3",
+      "Fe2As",
+      "CoFe2O4",
+      "NiO",
+      "NiFe2O4",
+      "Ni3Al",
+      "CeO2",
+      "CeNi",
+      "CeAl2",
+      "MnO",
+      "Cr2O3",
+      "MnF2",
+      "CoO",
+      "MnAs",
+      "CrO2",
+      "EuO"
+    ],
+    "oae_strengths": [
+      "Crystal structure prediction from composition",
+      "Space group and lattice parameter prediction",
+      "Multi-mechanism Tc estimation (6 models)",
+      "Pressure-dependent Tc curves",
+      "CIF export for experimental validation"
+    ],
+    "nemad_strengths": [
+      "Large training dataset (58K+ compounds)",
+      "Curie/Neel temperature prediction with high accuracy",
+      "FM/AFM/NM classification (3-class)",
+      "117-column element feature representation",
+      "Trained RF/XGBoost models with validated accuracy"
+    ],
+    "complementary_candidates": [
+      {
+        "composition": "FeS",
+        "magnetic_temp_K": 600,
+        "oae_family": "iron-chalcogenide",
+        "nemad_class": "AFM",
+        "note": "High magnetic ordering + SC-relevant family"
+      },
+      {
+        "composition": "Fe2As",
+        "magnetic_temp_K": 353,
+        "oae_family": "iron-pnictide",
+        "nemad_class": "FM",
+        "note": "High magnetic ordering + SC-relevant family"
+      },
+      {
+        "composition": "NiO",
+        "magnetic_temp_K": 525,
+        "oae_family": "nickelate",
+        "nemad_class": "AFM",
+        "note": "High magnetic ordering + SC-relevant family"
+      }
+    ],
+    "classification": {
+      "accuracy": 0.95,
+      "n": 20,
+      "per_class": {
+        "AFM": 1,
+        "FM": 0.875,
+        "NM": 1
+      }
+    },
+    "temperature": {
+      "pearson_r": 0,
+      "n_nonzero": 1,
+      "n": 20
+    },
+    "summary": {
+      "total_overlap": 20,
+      "classification_accuracy": 0.95,
+      "n_complementary": 3,
+      "conclusion": "OAE and NEMAD are complementary: OAE provides structural prediction capabilities (crystal system, space group, lattice parameters) while NEMAD excels at magnetic property prediction from composition. Iron-based compounds with high magnetic ordering temperatures are prime candidates for magnetically-mediated superconductivity."
+    }
+  },
+  "pressure_scan": {
+    "timestamp": "2026-04-09T15:36:03.622642+00:00",
+    "target_pressure_GPa": 0,
+    "n_scanned": 24,
+    "results": [
+      {
+        "pattern_id": "cuprate-layered-001",
+        "family": "cuprate",
+        "Tc_ambient_K": 40.27,
+        "Tc_optimal_K": 40.27,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.19
+      },
+      {
+        "pattern_id": "cuprate-layered-002",
+        "family": "cuprate",
+        "Tc_ambient_K": 37.03,
+        "Tc_optimal_K": 37.03,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.3
+      },
+      {
+        "pattern_id": "iron-pnictide-001",
+        "family": "iron",
+        "Tc_ambient_K": 4.83,
+        "Tc_optimal_K": 4.83,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.37
+      },
+      {
+        "pattern_id": "iron-chalcogenide-001",
+        "family": "iron",
+        "Tc_ambient_K": 2.2,
+        "Tc_optimal_K": 8.09,
+        "P_optimal_GPa": 15,
+        "thermal_correction_K": 0.42
+      },
+      {
+        "pattern_id": "heavy-fermion-001",
+        "family": "heavy",
+        "Tc_ambient_K": 0.02,
+        "Tc_optimal_K": 0.02,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": 0
+      },
+      {
+        "pattern_id": "mgb2-type-001",
+        "family": "mgb2",
+        "Tc_ambient_K": 13.71,
+        "Tc_optimal_K": 13.71,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.55
+      },
+      {
+        "pattern_id": "a15-001",
+        "family": "a15",
+        "Tc_ambient_K": 33.29,
+        "Tc_optimal_K": 33.29,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.25
+      },
+      {
+        "pattern_id": "hydride-001",
+        "family": "hydride",
+        "Tc_ambient_K": 62.54,
+        "Tc_optimal_K": 66.83,
+        "P_optimal_GPa": 215.79,
+        "thermal_correction_K": -19.13
+      },
+      {
+        "pattern_id": "nickelate-001",
+        "family": "nickelate",
+        "Tc_ambient_K": 15.32,
+        "Tc_optimal_K": 15.32,
+        "P_optimal_GPa": 10,
+        "thermal_correction_K": 2.31
+      },
+      {
+        "pattern_id": "chevrel-001",
+        "family": "chevrel",
+        "Tc_ambient_K": 20,
+        "Tc_optimal_K": 20,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": 0
+      },
+      {
+        "pattern_id": "cuprate-multilayer-001",
+        "family": "cuprate",
+        "Tc_ambient_K": 31.19,
+        "Tc_optimal_K": 31.19,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.43
+      },
+      {
+        "pattern_id": "hydride-lah10-001",
+        "family": "hydride",
+        "Tc_ambient_K": 74,
+        "Tc_optimal_K": 81.44,
+        "P_optimal_GPa": 250,
+        "thermal_correction_K": -27.12
+      },
+      {
+        "pattern_id": "kagome-001",
+        "family": "kagome",
+        "Tc_ambient_K": 4.83,
+        "Tc_optimal_K": 4.83,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.37
+      },
+      {
+        "pattern_id": "kagome-002",
+        "family": "kagome",
+        "Tc_ambient_K": 11.36,
+        "Tc_optimal_K": 11.36,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.5
+      },
+      {
+        "pattern_id": "ternary-hydride-001",
+        "family": "ternary",
+        "Tc_ambient_K": 43.08,
+        "Tc_optimal_K": 48.63,
+        "P_optimal_GPa": 36.84,
+        "thermal_correction_K": 0.31
+      },
+      {
+        "pattern_id": "ternary-hydride-002",
+        "family": "ternary",
+        "Tc_ambient_K": 40.27,
+        "Tc_optimal_K": 47.11,
+        "P_optimal_GPa": 58.95,
+        "thermal_correction_K": 0.23
+      },
+      {
+        "pattern_id": "infinite-layer-001",
+        "family": "infinite",
+        "Tc_ambient_K": 23.82,
+        "Tc_optimal_K": 23.82,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.39
+      },
+      {
+        "pattern_id": "topological-001",
+        "family": "topological",
+        "Tc_ambient_K": 14.71,
+        "Tc_optimal_K": 14.71,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.97
+      },
+      {
+        "pattern_id": "2d-heterostructure-001",
+        "family": "2d",
+        "Tc_ambient_K": 17.93,
+        "Tc_optimal_K": 17.93,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -1.11
+      },
+      {
+        "pattern_id": "carbon-based-001",
+        "family": "carbon",
+        "Tc_ambient_K": 14.71,
+        "Tc_optimal_K": 14.71,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -2.49
+      },
+      {
+        "pattern_id": "carbon-based-002",
+        "family": "carbon",
+        "Tc_ambient_K": 17.93,
+        "Tc_optimal_K": 17.93,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -1.49
+      },
+      {
+        "pattern_id": "engineered-cuprate-001",
+        "family": "engineered",
+        "Tc_ambient_K": 43.08,
+        "Tc_optimal_K": 43.08,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.07
+      },
+      {
+        "pattern_id": "mof-sc-001",
+        "family": "mof",
+        "Tc_ambient_K": 0.55,
+        "Tc_optimal_K": 0.55,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": 0
+      },
+      {
+        "pattern_id": "flat-band-001",
+        "family": "flat",
+        "Tc_ambient_K": 17.93,
+        "Tc_optimal_K": 17.93,
+        "P_optimal_GPa": 0,
+        "thermal_correction_K": -0.42
+      }
+    ]
+  }
+}

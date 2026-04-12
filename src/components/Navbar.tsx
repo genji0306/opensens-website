@@ -1,9 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronRight, ChevronDown, Activity, Bot, Server, Atom, MessageSquare, Settings } from 'lucide-react';
+import { Menu, X, ChevronRight, ChevronDown, Activity, Bot, Server, Atom, MessageSquare } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../lib/utils';
-import { useAuth, isAdminEnabled } from '../lib/auth';
 
 const projectItems = [
   { name: 'Agent Swarm', path: '/projects/swarm', icon: <Bot size={16} />, accent: 'text-cyan-500' },
@@ -15,7 +14,6 @@ const projectItems = [
 const navItems = [
   { name: 'Home', path: '/' },
   { name: 'Projects', path: '/projects', hasDropdown: true },
-  { name: 'Demo', path: '/demo' },
   { name: 'Mall', path: '/mall' },
   { name: 'Darklab', path: '/darklab' },
   { name: 'Contact', path: '/#contact' },
@@ -28,6 +26,10 @@ export default function Navbar() {
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
+  const isDarkHeroRoute = location.pathname === '/' || location.pathname === '/darklab';
+  const desktopTextClass = scrolled || !isDarkHeroRoute ? 'text-brand-text/70' : 'text-white/75';
+  const logoTextClass = scrolled || !isDarkHeroRoute ? 'text-brand-text' : 'text-white';
+  const logoSubTextClass = scrolled || !isDarkHeroRoute ? 'text-brand-text/60' : 'text-white/55';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,8 +63,6 @@ export default function Navbar() {
   };
 
   const isProjectRoute = location.pathname.startsWith('/projects');
-  const { isAuthenticated } = useAuth();
-  const showAdmin = isAdminEnabled() && isAuthenticated;
 
   return (
     <nav
@@ -80,8 +80,8 @@ export default function Navbar() {
               <Activity size={24} />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-bold tracking-tighter leading-none">OpenSens</span>
-              <span className="text-[10px] uppercase tracking-widest opacity-60 font-medium">Advanced Sensing</span>
+              <span className={cn('text-xl font-bold tracking-tighter leading-none transition-colors', logoTextClass)}>OpenSens</span>
+              <span className={cn('text-[10px] uppercase tracking-widest font-medium transition-colors', logoSubTextClass)}>Advanced Sensing</span>
             </div>
           </Link>
 
@@ -95,7 +95,7 @@ export default function Navbar() {
                       onClick={() => setProjectsOpen(!projectsOpen)}
                       className={cn(
                         'text-sm font-medium transition-colors hover:text-brand-accent flex items-center gap-1',
-                        isProjectRoute ? 'text-brand-accent' : 'text-brand-text/70'
+                        isProjectRoute ? 'text-brand-accent' : desktopTextClass
                       )}
                     >
                       {item.name}
@@ -141,7 +141,7 @@ export default function Navbar() {
                     onClick={item.name === 'Contact' ? handleContactClick : undefined}
                     className={cn(
                       'text-sm font-medium transition-colors hover:text-brand-accent',
-                      location.pathname === item.path ? 'text-brand-accent' : 'text-brand-text/70'
+                      location.pathname === item.path ? 'text-brand-accent' : desktopTextClass
                     )}
                   >
                     {item.name}
@@ -150,20 +150,9 @@ export default function Navbar() {
               ))}
             </div>
             <div className="h-6 w-[1px] bg-brand-border" />
-            <div className="flex items-center gap-4">
-              {showAdmin && (
-                <Link to="/admin" className="text-sm font-semibold text-brand-accent/70 hover:text-brand-accent transition-colors flex items-center gap-1">
-                  <Settings size={14} /> Admin
-                </Link>
-              )}
-              <Link to="/demo" className="text-sm font-semibold text-brand-text/80 hover:text-brand-accent transition-colors">
-                Partner With Us
-              </Link>
-              <Link
-                to="/demo"
-                className="bg-brand-text text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-text/90 transition-all hover:shadow-lg active:scale-95 flex items-center gap-2"
-              >
-                Request a Demo
+            <div className="flex items-center gap-3 xl:gap-4">
+              <Link to="/#contact" className="shrink-0 bg-brand-text text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-text/90 transition-all hover:shadow-lg active:scale-95 flex items-center gap-2">
+                Contact Us
                 <ChevronRight size={16} />
               </Link>
             </div>
@@ -244,19 +233,11 @@ export default function Navbar() {
                 )
               ))}
               <div className="pt-4 flex flex-col gap-3">
-                <Link
-                  to="/demo"
-                  onClick={() => setIsOpen(false)}
-                  className="w-full bg-brand-text text-white px-5 py-4 rounded-xl text-center font-semibold"
-                >
-                  Request a Demo
+                <Link to="/#contact" onClick={() => setIsOpen(false)} className="w-full bg-brand-text text-white px-5 py-4 rounded-xl text-center font-semibold">
+                  Contact Us
                 </Link>
-                <Link
-                  to="/demo"
-                  onClick={() => setIsOpen(false)}
-                  className="w-full border border-brand-border px-5 py-4 rounded-xl text-center font-semibold text-brand-text/70"
-                >
-                  Partner With Us
+                <Link to="/projects" onClick={() => setIsOpen(false)} className="w-full border border-brand-border px-5 py-4 rounded-xl text-center font-semibold text-brand-text/70">
+                  Research Projects
                 </Link>
               </div>
             </div>

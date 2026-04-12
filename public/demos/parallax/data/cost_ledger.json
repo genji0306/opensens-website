@@ -1,0 +1,14 @@
+{
+  "projects": 3,
+  "pipeline_stages_completed": 8,
+  "debate_rounds": 1,
+  "knowledge_claims": 3,
+  "reviews": 5,
+  "total_cost_usd": 14.1,
+  "compute_hours": 1.33,
+  "generated_runs": {
+    "debate": "test_run_430313dddf",
+    "paper_lab": "test_run_430313dddf",
+    "grant_hunt": "grant-hunt-demo"
+  }
+}

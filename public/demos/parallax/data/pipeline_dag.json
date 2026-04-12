@@ -1,0 +1,161 @@
+{
+  "title": "Parallax V2 pipeline",
+  "stages": [
+    {
+      "id": "crawl",
+      "label": "Search",
+      "row": 0,
+      "col": 0,
+      "status": "complete",
+      "score": 0.92,
+      "model": "crawler+filter",
+      "desc": "Collect and triage source material"
+    },
+    {
+      "id": "map",
+      "label": "Map",
+      "row": 0,
+      "col": 1,
+      "status": "complete",
+      "score": 0.89,
+      "model": "topic mapper",
+      "desc": "Cluster claims and evidence"
+    },
+    {
+      "id": "debate",
+      "label": "Debate",
+      "row": 0,
+      "col": 2,
+      "status": "complete",
+      "score": 0.87,
+      "model": "multi-agent debate",
+      "desc": "Run structured perspective exchange"
+    },
+    {
+      "id": "validate",
+      "label": "Validate",
+      "row": 0,
+      "col": 3,
+      "status": "active",
+      "score": 0.83,
+      "model": "validation gate",
+      "desc": "Check the evidence chain"
+    },
+    {
+      "id": "ideas",
+      "label": "Ideas",
+      "row": 1,
+      "col": 0,
+      "status": "complete",
+      "score": 0.91,
+      "model": "idea extractor",
+      "desc": "Rank candidate concepts"
+    },
+    {
+      "id": "draft",
+      "label": "Draft",
+      "row": 1,
+      "col": 1,
+      "status": "active",
+      "score": 0.79,
+      "model": "paper rehab",
+      "desc": "Rewrite into manuscript form"
+    },
+    {
+      "id": "experiment",
+      "label": "Experiment",
+      "row": 1,
+      "col": 2,
+      "status": "pending",
+      "score": 0.74,
+      "model": "simulation handoff",
+      "desc": "Convert to validation tasks"
+    },
+    {
+      "id": "revise",
+      "label": "Revise",
+      "row": 1,
+      "col": 3,
+      "status": "pending",
+      "score": 0.69,
+      "model": "review board",
+      "desc": "Respond to critique"
+    },
+    {
+      "id": "pass",
+      "label": "Pass",
+      "row": 1,
+      "col": 4,
+      "status": "pending",
+      "score": 0.63,
+      "model": "handoff",
+      "desc": "Package for downstream modules"
+    }
+  ],
+  "edges": [
+    [
+      "crawl",
+      "map"
+    ],
+    [
+      "map",
+      "debate"
+    ],
+    [
+      "debate",
+      "validate"
+    ],
+    [
+      "ideas",
+      "draft"
+    ],
+    [
+      "draft",
+      "experiment"
+    ],
+    [
+      "experiment",
+      "revise"
+    ],
+    [
+      "revise",
+      "pass"
+    ],
+    [
+      "validate",
+      "pass"
+    ]
+  ],
+  "supportNodes": [
+    {
+      "id": "knowledge",
+      "label": "Knowledge Engine",
+      "x": 1.6,
+      "y": 0.9
+    },
+    {
+      "id": "review",
+      "label": "Review Board",
+      "x": 2.6,
+      "y": 0.35
+    },
+    {
+      "id": "paperlab",
+      "label": "Paper Lab",
+      "x": 2.6,
+      "y": 1.55
+    },
+    {
+      "id": "grant",
+      "label": "Grant Hunt",
+      "x": 4.1,
+      "y": 1.05
+    },
+    {
+      "id": "gateway",
+      "label": "V3 Gateway",
+      "x": 5,
+      "y": 0.55
+    }
+  ]
+}
