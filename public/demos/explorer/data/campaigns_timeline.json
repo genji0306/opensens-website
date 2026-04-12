@@ -1,0 +1,914 @@
+[
+  {
+    "campaign_id": "campaign_20260409_153525",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "2d-heterostructure",
+      "infinite-layer",
+      "cuprate",
+      "hydride",
+      "iron-pnictide",
+      "ternary-hydride",
+      "carbon-based",
+      "engineered-cuprate",
+      "mof-sc",
+      "topological",
+      "iron-chalcogenide",
+      "flat-band",
+      "nickelate",
+      "kagome"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0,
+    "timestamp": "2026-04-09T15:35:25.740712+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_190405",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "topological",
+      "carbon-based",
+      "iron-chalcogenide",
+      "kagome",
+      "ternary-hydride",
+      "hydride",
+      "infinite-layer",
+      "engineered-cuprate",
+      "2d-heterostructure",
+      "nickelate",
+      "mof-sc",
+      "flat-band",
+      "iron-pnictide",
+      "cuprate"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0,
+    "timestamp": "2026-04-05T19:04:05.484627+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_113344",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "iron-chalcogenide",
+      "nickelate",
+      "ternary-hydride",
+      "carbon-based",
+      "cuprate",
+      "iron-pnictide",
+      "hydride",
+      "kagome",
+      "mof-sc",
+      "flat-band",
+      "engineered-cuprate",
+      "2d-heterostructure",
+      "topological",
+      "infinite-layer"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0,
+    "timestamp": "2026-04-05T11:33:44.229829+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_112117",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "mof-sc",
+      "engineered-cuprate",
+      "hydride",
+      "infinite-layer",
+      "2d-heterostructure",
+      "iron-chalcogenide",
+      "flat-band",
+      "cuprate",
+      "kagome",
+      "ternary-hydride",
+      "nickelate",
+      "iron-pnictide",
+      "topological",
+      "carbon-based"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0,
+    "timestamp": "2026-04-05T11:21:17.862323+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_111226",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "mof-sc",
+      "carbon-based",
+      "iron-chalcogenide",
+      "2d-heterostructure",
+      "topological",
+      "engineered-cuprate",
+      "ternary-hydride",
+      "flat-band",
+      "kagome",
+      "nickelate",
+      "iron-pnictide",
+      "infinite-layer",
+      "cuprate",
+      "hydride"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0,
+    "timestamp": "2026-04-05T11:12:26.382624+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_062519",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "hydride",
+      "mof-sc",
+      "infinite-layer",
+      "iron-pnictide",
+      "iron-chalcogenide",
+      "engineered-cuprate",
+      "carbon-based",
+      "2d-heterostructure",
+      "kagome",
+      "cuprate",
+      "ternary-hydride",
+      "topological",
+      "flat-band",
+      "nickelate"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0,
+    "timestamp": "2026-04-05T06:25:19.444744+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_060143",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "iron-pnictide",
+      "ternary-hydride",
+      "mof-sc",
+      "infinite-layer",
+      "cuprate",
+      "flat-band",
+      "nickelate",
+      "iron-chalcogenide",
+      "engineered-cuprate",
+      "topological",
+      "kagome",
+      "carbon-based",
+      "hydride",
+      "2d-heterostructure"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0.01,
+    "timestamp": "2026-04-05T06:01:43.867107+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_055943",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "cuprate",
+      "2d-heterostructure",
+      "mof-sc",
+      "engineered-cuprate",
+      "hydride",
+      "ternary-hydride",
+      "iron-pnictide",
+      "kagome",
+      "iron-chalcogenide",
+      "topological",
+      "flat-band",
+      "infinite-layer",
+      "nickelate",
+      "carbon-based"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0.01,
+    "timestamp": "2026-04-05T05:59:43.207982+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_055902",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "iron-chalcogenide",
+      "engineered-cuprate",
+      "ternary-hydride",
+      "kagome",
+      "flat-band",
+      "topological",
+      "2d-heterostructure",
+      "hydride",
+      "carbon-based",
+      "nickelate",
+      "iron-pnictide",
+      "mof-sc",
+      "infinite-layer",
+      "cuprate"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0.01,
+    "timestamp": "2026-04-05T05:59:02.742885+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_053940",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "nickelate",
+      "infinite-layer",
+      "hydride",
+      "flat-band",
+      "2d-heterostructure",
+      "kagome",
+      "engineered-cuprate",
+      "iron-chalcogenide",
+      "iron-pnictide",
+      "cuprate",
+      "mof-sc",
+      "ternary-hydride",
+      "topological",
+      "carbon-based"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0.01,
+    "timestamp": "2026-04-05T05:39:40.273545+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_053538",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "cuprate",
+      "engineered-cuprate",
+      "carbon-based",
+      "topological",
+      "infinite-layer",
+      "iron-pnictide",
+      "iron-chalcogenide",
+      "2d-heterostructure",
+      "hydride",
+      "flat-band",
+      "mof-sc",
+      "nickelate",
+      "ternary-hydride",
+      "kagome"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0.01,
+    "timestamp": "2026-04-05T05:35:38.814807+00:00"
+  },
+  {
+    "campaign_id": "campaign_20260405_053248",
+    "mode": "rtap",
+    "goal": "error handling test",
+    "final_score": 0.5,
+    "best_score": 0.5,
+    "total_iterations": 6,
+    "total_phases": 3,
+    "phases_completed": 2,
+    "termination_reason": "budget_exhausted",
+    "score_history": [
+      0.2,
+      0.35,
+      0.5,
+      0.2,
+      0.35,
+      0.5
+    ],
+    "phase_outcomes": [
+      {
+        "phase": "broad_scan",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide",
+          "kagome",
+          "ternary-hydride",
+          "infinite-layer",
+          "topological",
+          "2d-heterostructure",
+          "carbon-based",
+          "engineered-cuprate",
+          "mof-sc",
+          "flat-band"
+        ]
+      },
+      {
+        "phase": "deep_dive",
+        "score": 0.5,
+        "reason": "max_iterations",
+        "iterations": 3,
+        "families": [
+          "cuprate",
+          "nickelate",
+          "hydride",
+          "iron-pnictide",
+          "iron-chalcogenide"
+        ]
+      }
+    ],
+    "families_productive": [
+      "kagome",
+      "iron-chalcogenide",
+      "engineered-cuprate",
+      "nickelate",
+      "mof-sc",
+      "infinite-layer",
+      "flat-band",
+      "carbon-based",
+      "2d-heterostructure",
+      "ternary-hydride",
+      "iron-pnictide",
+      "hydride",
+      "topological",
+      "cuprate"
+    ],
+    "families_dead_end": [],
+    "memory_entries_created": 19,
+    "elapsed_s": 0,
+    "timestamp": "2026-04-05T05:32:48.349422+00:00"
+  }
+]

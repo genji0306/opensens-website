@@ -1,4 +1,4 @@
-import { Activity, Github, Linkedin, Mail, MapPin } from 'lucide-react';
+import { Activity, Facebook, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function Footer() {
@@ -17,6 +17,9 @@ export default function Footer() {
               Advanced Sensing Platform for Physical AI. Modular hardware integrated with real-time analytics for research and industry.
             </p>
             <div className="flex items-center gap-4">
+              <a href="https://www.facebook.com/loading3d" target="_blank" rel="noreferrer" className="p-2 rounded-full border border-brand-border text-brand-text/60 hover:text-brand-accent hover:border-brand-accent transition-all">
+                <Facebook size={18} />
+              </a>
               <a href="#" className="p-2 rounded-full border border-brand-border text-brand-text/60 hover:text-brand-accent hover:border-brand-accent transition-all">
                 <Linkedin size={18} />
               </a>
@@ -32,7 +35,6 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-sm uppercase tracking-wider mb-6">Platform</h4>
             <ul className="space-y-4">
-              <li><Link to="/demo" className="text-sm text-brand-text/60 hover:text-brand-accent transition-colors">Project Demos</Link></li>
               <li><Link to="/mall" className="text-sm text-brand-text/60 hover:text-brand-accent transition-colors">Hardware Mall</Link></li>
               <li><Link to="/darklab" className="text-sm text-brand-text/60 hover:text-brand-accent transition-colors">Darklab AI</Link></li>
               <li><Link to="/#contact" className="text-sm text-brand-text/60 hover:text-brand-accent transition-colors">Contact Sales</Link></li>
@@ -64,11 +66,17 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-sm text-brand-text/60">
                 <MapPin size={18} className="shrink-0 text-brand-accent" />
-                <span>Innovation District, Tech Plaza<br />Suite 402, SF, CA</span>
+                <span>530 Nguyen Khoai<br />Vinh Hung ward, Hanoi, Vietnam</span>
               </li>
               <li className="flex items-center gap-3 text-sm text-brand-text/60">
                 <Mail size={18} className="shrink-0 text-brand-accent" />
-                <span>contact@opensens.io</span>
+                <span>steve@opensens.io</span>
+              </li>
+              <li className="flex items-center gap-3 text-sm text-brand-text/60">
+                <Facebook size={18} className="shrink-0 text-brand-accent" />
+                <a href="https://www.facebook.com/loading3d" target="_blank" rel="noreferrer" className="hover:text-brand-accent transition-colors">
+                  facebook.com/loading3d
+                </a>
               </li>
             </ul>
           </div>

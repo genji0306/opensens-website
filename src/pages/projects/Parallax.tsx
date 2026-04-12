@@ -5,31 +5,28 @@ import DebateTimeline from '../../components/DebateTimeline';
 import SEOHead from '../../components/SEOHead';
 
 const dataSources = [
-  { name: 'arXiv', desc: 'Physics, CS, Math preprints' },
-  { name: 'Semantic Scholar', desc: 'AI-powered academic search' },
-  { name: 'OpenAlex', desc: 'Open scholarly metadata' },
-  { name: 'bioRxiv', desc: 'Biology preprints' },
-  { name: 'OpenReview', desc: 'Peer review platform' },
-  { name: 'IEEE Xplore', desc: 'Engineering publications' },
-  { name: 'ACM Digital Library', desc: 'Computing research' },
-  { name: 'Springer Nature', desc: 'Multidisciplinary journals' },
+  { name: 'Methodological', desc: 'Method design and reproducibility checks' },
+  { name: 'Novelty', desc: 'Originality and scope of contribution' },
+  { name: 'Domain', desc: 'Field fit and technical realism' },
+  { name: 'Statistician', desc: 'Quantitative rigor and calibration' },
+  { name: 'Harsh Editor', desc: 'Clarity, structure, and readability' },
 ];
 
 const debatePhases = [
-  { round: 1, title: 'Opening Statements', desc: 'Each agent presents initial perspective based on expertise area' },
-  { round: 2, title: 'Cross-Examination', desc: 'Agents challenge each other with evidence and counter-arguments' },
-  { round: 3, title: 'Deep Dive', desc: 'Focused analysis on most promising and controversial angles' },
-  { round: 4, title: 'Synthesis', desc: 'Agents begin forming consensus positions and novel combinations' },
-  { round: 5, title: 'Convergence', desc: 'Final stance alignment, research idea formulation, and scoring' },
+  { round: 1, title: 'Pipeline', desc: 'Search, map, debate, and validate the source material' },
+  { round: 2, title: 'Knowledge', desc: 'Claims and evidence are ranked by novelty and score' },
+  { round: 3, title: 'Transcript', desc: 'Turns show stance evolution across the debate' },
+  { round: 4, title: 'Review', desc: 'Review rounds surface strengths and weaknesses' },
+  { round: 5, title: 'Packaging', desc: 'Paper rehab and grant hunt complete the loop' },
 ];
 
 const pipelineSteps = [
-  { icon: <BookOpen size={20} />, title: 'Paper Ingestion', desc: 'Collect papers from 8 sources' },
-  { icon: <Database size={20} />, title: 'Topic Mapping', desc: 'Extract themes and clusters' },
-  { icon: <Users size={20} />, title: 'Agent Generation', desc: 'Create 20 specialized roles' },
-  { icon: <MessageSquare size={20} />, title: '5-Round Debate', desc: '~100 turns with stance tracking' },
-  { icon: <Lightbulb size={20} />, title: 'Idea Extraction', desc: 'Rank novel research proposals' },
-  { icon: <BarChart3 size={20} />, title: 'AI-Scientist', desc: 'Experiment pipeline execution' },
+  { icon: <BookOpen size={20} />, title: 'Search', desc: 'Collect and triage source material' },
+  { icon: <Database size={20} />, title: 'Map', desc: 'Cluster claims and evidence' },
+  { icon: <Users size={20} />, title: 'Debate', desc: 'Run structured perspective exchange' },
+  { icon: <MessageSquare size={20} />, title: 'Validate', desc: 'Check the evidence chain' },
+  { icon: <Lightbulb size={20} />, title: 'Ideas', desc: 'Rank candidate concepts' },
+  { icon: <BarChart3 size={20} />, title: 'Draft', desc: 'Rewrite into manuscript form' },
 ];
 
 export default function Parallax() {
@@ -37,7 +34,7 @@ export default function Parallax() {
     <div className="flex flex-col w-full">
       <SEOHead
         title="Parallax"
-        description="Multi-perspective research exploration with 20 AI agents debating across 5 rounds to surface novel research ideas from 8 academic databases."
+        description="Normalized Parallax demo surface for the pipeline DAG, knowledge engine, debate transcript, review board, paper lab, and grant hunt."
         path="/projects/parallax"
       />
       {/* Hero */}
@@ -51,10 +48,10 @@ export default function Parallax() {
               <MessageSquare size={14} /> Parallax
             </div>
             <h1 className="text-5xl lg:text-6xl font-bold leading-[1.1] mb-6">
-              Multi-Perspective <span className="text-amber-500">Research Exploration</span>
+              Pipeline, Knowledge, <span className="text-amber-500">Review</span>, and Grant Hunt
             </h1>
             <p className="text-xl text-brand-text/60 leading-relaxed mb-8">
-              20 AI researcher agents engage in structured 5-round debates to surface novel research ideas — with full stance tracking, composite scoring, and automated experiment execution.
+              A refreshed static demo built from the Parallax V2 export: pipeline DAG, claim graph, transcript, review board, paper rehab, and grant packaging.
             </p>
             <a href="/demos/parallax/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-amber-500 text-white px-8 py-4 rounded-full font-semibold hover:bg-amber-600 transition-all hover:shadow-xl hover:shadow-amber-500/20">
               <MessageSquare size={20} /> Open Live Demo
@@ -68,11 +65,11 @@ export default function Parallax() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
             {[
-              { value: '20', label: 'AI Agents' },
-              { value: '5', label: 'Debate Rounds' },
-              { value: '8', label: 'Data Sources' },
-              { value: '72+', label: 'API Endpoints' },
-              { value: '26', label: 'DB Tables' },
+              { value: '3', label: 'Claims' },
+              { value: '4', label: 'Transcript Turns' },
+              { value: '5', label: 'Review Rounds' },
+              { value: '3', label: 'Paper Lab Rounds' },
+              { value: '5', label: 'Grant Stages' },
             ].map((m, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }} className="text-center">
                 <div className="text-3xl font-bold font-mono text-amber-500">{m.value}</div>
@@ -87,7 +84,7 @@ export default function Parallax() {
       <section className="py-24 bg-brand-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Pipeline</h2>
-          <h3 className="text-4xl font-bold mb-12">Research Discovery Flow</h3>
+          <h3 className="text-4xl font-bold mb-12">Pipeline DAG and stage view</h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {pipelineSteps.map((step, i) => (
@@ -113,11 +110,11 @@ export default function Parallax() {
         </div>
       </section>
 
-      {/* 5-Round Debate */}
+      {/* Debate Transcript */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Debate Engine</h2>
-          <h3 className="text-4xl font-bold mb-12">5-Round Structured Debate</h3>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Debate Transcript</h2>
+          <h3 className="text-4xl font-bold mb-12">Claim synthesis and stance evolution</h3>
 
           <div className="space-y-4">
             {debatePhases.map((phase, i) => (
@@ -156,23 +153,23 @@ export default function Parallax() {
         </div>
       </section>
 
-      {/* Debate Replay */}
+      {/* Knowledge Engine */}
       <section className="py-24 bg-brand-bg border-t border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Sample Debate</h2>
-          <h3 className="text-4xl font-bold mb-4">EIT-ML Research Debate</h3>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Knowledge Engine</h2>
+          <h3 className="text-4xl font-bold mb-4">Claim graph and evidence synthesis</h3>
           <p className="text-brand-text/60 mb-12 max-w-2xl">
-            A sample debate replay showing how 20 AI agents converge from opposing positions to a novel research idea — with stance tracking from -1.0 (oppose) to +1.0 (support).
+            Claims are surfaced from the normalized manifest and can be inspected by novelty, score, and evidence depth.
           </p>
           <DebateTimeline />
         </div>
       </section>
 
-      {/* Data Sources */}
+      {/* Review Board */}
       <section className="py-24 bg-white border-t border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Data Sources</h2>
-          <h3 className="text-4xl font-bold mb-12">8 Academic Databases</h3>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Review Board</h2>
+          <h3 className="text-4xl font-bold mb-12">Archetypes and review rounds</h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {dataSources.map((source, i) => (
@@ -180,9 +177,9 @@ export default function Parallax() {
                 key={source.name}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05 }}
-                className="p-6 bg-white rounded-2xl border border-brand-border"
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.05 }}
+                  className="p-6 bg-white rounded-2xl border border-brand-border"
               >
                 <h4 className="font-bold mb-2">{source.name}</h4>
                 <p className="text-sm text-brand-text/60">{source.desc}</p>
@@ -192,11 +189,11 @@ export default function Parallax() {
         </div>
       </section>
 
-      {/* OSSR Demo Videos */}
+      {/* Paper Lab */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Demonstrations</h2>
-          <h3 className="text-4xl font-bold mb-12">OSSR Research Outputs</h3>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Paper Lab</h2>
+          <h3 className="text-4xl font-bold mb-12">Paper rehab and editing outputs</h3>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[
@@ -239,28 +236,28 @@ export default function Parallax() {
         </div>
       </section>
 
-      {/* Tech Stack */}
+      {/* Grant Hunt */}
       <section className="py-24 bg-brand-bg border-t border-brand-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Technology</h2>
-          <h3 className="text-4xl font-bold mb-12">Platform Architecture</h3>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-amber-500 mb-4">Grant Hunt</h2>
+          <h3 className="text-4xl font-bold mb-12">Opportunity matching and packaging</h3>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                title: 'OSSR Engine',
-                port: ':5002 Flask / :3001 Vue',
-                items: ['72+ API endpoints', '26 SQLite tables', 'Vue 3 + Vite frontend', 'D3.js visualizations'],
+                title: 'Parallax Engine',
+                port: 'Manifest-driven static export',
+                items: ['Pipeline DAG', 'Claim graph', 'Transcript replay', 'Review board'],
               },
               {
                 title: 'Agent Office',
-                port: ':5180 React',
-                items: ['3D debate visualization', 'React Three Fiber', 'Agent roster management', 'Debate replay timeline'],
+                port: 'Review and transcript views',
+                items: ['Stance tracking', 'Evidence cards', 'Reviewer archetypes', 'Paper lab panels'],
               },
               {
                 title: 'AI-Scientist Pipeline',
-                port: 'Sakana AI Integration',
-                items: ['Idea generation', 'Experiment execution', 'Paper writing', 'Peer review scoring'],
+                port: 'Grant hunt and packaging',
+                items: ['Opportunity matching', 'Milestone planning', 'Budget sketch', 'Package assembly'],
               },
             ].map((module, i) => (
               <motion.div

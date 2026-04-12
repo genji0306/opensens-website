@@ -1,0 +1,381 @@
+{
+  "archetypes": [
+    {
+      "key": "methodological",
+      "name": "Methodological",
+      "focus": "Method design and reproducibility"
+    },
+    {
+      "key": "novelty",
+      "name": "Novelty Critic",
+      "focus": "Originality and scope of contribution"
+    },
+    {
+      "key": "domain",
+      "name": "Domain Expert",
+      "focus": "Field fit and technical realism"
+    },
+    {
+      "key": "statistician",
+      "name": "Statistician",
+      "focus": "Quantitative rigor and calibration"
+    },
+    {
+      "key": "harsh_editor",
+      "name": "Harsh Editor",
+      "focus": "Clarity, structure, and readability"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "avg_score": 3.9,
+      "reviewer_types": [
+        "methodological",
+        "domain",
+        "statistician"
+      ],
+      "results": [
+        {
+          "reviewer_type": "methodological",
+          "reviewer_name": "Methodological",
+          "summary": "Methods need a stronger validation protocol and clearer benchmark.",
+          "overall_score": 3.5,
+          "comments": [
+            "Round 1 observation from Methodological"
+          ],
+          "strengths": [
+            "Clear direction",
+            "Traceable evidence"
+          ],
+          "weaknesses": [
+            "Needs tighter scope",
+            "Validation path not yet explicit"
+          ]
+        },
+        {
+          "reviewer_type": "novelty",
+          "reviewer_name": "Novelty Critic",
+          "summary": "Domain fit is strong, but the claim boundaries should be narrowed.",
+          "overall_score": 3.8,
+          "comments": [
+            "Round 1 observation from Novelty Critic"
+          ],
+          "strengths": [
+            "Clear direction",
+            "Traceable evidence"
+          ],
+          "weaknesses": [
+            "Needs tighter scope",
+            "Validation path not yet explicit"
+          ]
+        },
+        {
+          "reviewer_type": "domain",
+          "reviewer_name": "Domain Expert",
+          "summary": "Quantitative assumptions are plausible but should be bounded.",
+          "overall_score": 4.1,
+          "comments": [
+            "Round 1 observation from Domain Expert"
+          ],
+          "strengths": [
+            "Clear direction",
+            "Traceable evidence"
+          ],
+          "weaknesses": [
+            "Needs tighter scope",
+            "Validation path not yet explicit"
+          ]
+        },
+        {
+          "reviewer_type": "statistician",
+          "reviewer_name": "Statistician",
+          "summary": "Presentation can be tightened for the reviewer audience.",
+          "overall_score": 4.4,
+          "comments": [
+            "Round 1 observation from Statistician"
+          ],
+          "strengths": [
+            "Clear direction",
+            "Traceable evidence"
+          ],
+          "weaknesses": [
+            "Needs tighter scope",
+            "Validation path not yet explicit"
+          ]
+        },
+        {
+          "reviewer_type": "harsh_editor",
+          "reviewer_name": "Harsh Editor",
+          "summary": "Presentation can be tightened for the reviewer audience.",
+          "overall_score": 4.7,
+          "comments": [
+            "Round 1 observation from Harsh Editor"
+          ],
+          "strengths": [
+            "Clear direction",
+            "Traceable evidence"
+          ],
+          "weaknesses": [
+            "Needs tighter scope",
+            "Validation path not yet explicit"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "conf-1",
+          "reviewer_a": "methodological",
+          "reviewer_b": "novelty",
+          "description": "Tension between rigor and a bolder framing for the paper narrative.",
+          "resolution_suggestion": "Keep the core claim conservative while moving the novelty angle to the discussion section."
+        }
+      ],
+      "themes": [
+        {
+          "theme_id": "theme-1",
+          "title": "Validation",
+          "description": "Add a concrete validation ladder",
+          "priority": 1,
+          "impact": "high",
+          "suggested_action": "Add benchmark table and ablation plan"
+        },
+        {
+          "theme_id": "theme-2",
+          "title": "Narrative",
+          "description": "Tighten the contribution statement",
+          "priority": 2,
+          "impact": "high",
+          "suggested_action": "Rewrite the abstract and opening paragraph"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "avg_score": 4.3,
+      "reviewer_types": [
+        "novelty",
+        "domain",
+        "harsh_editor"
+      ],
+      "results": [
+        {
+          "reviewer_type": "methodological",
+          "reviewer_name": "Methodological",
+          "summary": "Novelty improves once the hypothesis is narrowed to a single path.",
+          "overall_score": 4,
+          "comments": [
+            "Round 2 observation from Methodological"
+          ],
+          "strengths": [
+            "Improved scope",
+            "Better framing"
+          ],
+          "weaknesses": [
+            "Still needs explicit ablations"
+          ]
+        },
+        {
+          "reviewer_type": "novelty",
+          "reviewer_name": "Novelty Critic",
+          "summary": "Domain plausibility is solid after narrowing the scope.",
+          "overall_score": 4.2,
+          "comments": [
+            "Round 2 observation from Novelty Critic"
+          ],
+          "strengths": [
+            "Improved scope",
+            "Better framing"
+          ],
+          "weaknesses": [
+            "Still needs explicit ablations"
+          ]
+        },
+        {
+          "reviewer_type": "domain",
+          "reviewer_name": "Domain Expert",
+          "summary": "The manuscript needs cleaner transitions and less repetition.",
+          "overall_score": 4.4,
+          "comments": [
+            "Round 2 observation from Domain Expert"
+          ],
+          "strengths": [
+            "Improved scope",
+            "Better framing"
+          ],
+          "weaknesses": [
+            "Still needs explicit ablations"
+          ]
+        },
+        {
+          "reviewer_type": "statistician",
+          "reviewer_name": "Statistician",
+          "summary": "Statistician wants explicit uncertainty and error bars.",
+          "overall_score": 4.6,
+          "comments": [
+            "Round 2 observation from Statistician"
+          ],
+          "strengths": [
+            "Improved scope",
+            "Better framing"
+          ],
+          "weaknesses": [
+            "Still needs explicit ablations"
+          ]
+        },
+        {
+          "reviewer_type": "harsh_editor",
+          "reviewer_name": "Harsh Editor",
+          "summary": "Statistician wants explicit uncertainty and error bars.",
+          "overall_score": 4.8,
+          "comments": [
+            "Round 2 observation from Harsh Editor"
+          ],
+          "strengths": [
+            "Improved scope",
+            "Better framing"
+          ],
+          "weaknesses": [
+            "Still needs explicit ablations"
+          ]
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "conf-2",
+          "reviewer_a": "novelty",
+          "reviewer_b": "harsh_editor",
+          "description": "A more ambitious idea is attractive, but the prose must stay disciplined.",
+          "resolution_suggestion": "Keep the claim statement compact and push exploratory details into a side note."
+        }
+      ],
+      "themes": [
+        {
+          "theme_id": "theme-3",
+          "title": "Evidence",
+          "description": "Link claims to explicit evidence nodes",
+          "priority": 1,
+          "impact": "high",
+          "suggested_action": "Add claim-evidence matrix"
+        },
+        {
+          "theme_id": "theme-4",
+          "title": "Readability",
+          "description": "Reduce jargon density in the draft",
+          "priority": 3,
+          "impact": "medium",
+          "suggested_action": "Rewrite section headers and lead sentences"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "avg_score": 4.7,
+      "reviewer_types": [
+        "methodological",
+        "domain",
+        "statistician",
+        "harsh_editor"
+      ],
+      "results": [
+        {
+          "reviewer_type": "methodological",
+          "reviewer_name": "Methodological",
+          "summary": "Methodologically ready once the paper includes the validation ladder.",
+          "overall_score": 4.4,
+          "comments": [
+            "Round 3 observation from Methodological"
+          ],
+          "strengths": [
+            "Submission ready",
+            "Defensible claims"
+          ],
+          "weaknesses": [
+            "Minor polish only"
+          ]
+        },
+        {
+          "reviewer_type": "novelty",
+          "reviewer_name": "Novelty Critic",
+          "summary": "Domain claims are now appropriately bounded and defensible.",
+          "overall_score": 4.5,
+          "comments": [
+            "Round 3 observation from Novelty Critic"
+          ],
+          "strengths": [
+            "Submission ready",
+            "Defensible claims"
+          ],
+          "weaknesses": [
+            "Minor polish only"
+          ]
+        },
+        {
+          "reviewer_type": "domain",
+          "reviewer_name": "Domain Expert",
+          "summary": "The figures and tables now support the quantitative argument.",
+          "overall_score": 4.6000000000000005,
+          "comments": [
+            "Round 3 observation from Domain Expert"
+          ],
+          "strengths": [
+            "Submission ready",
+            "Defensible claims"
+          ],
+          "weaknesses": [
+            "Minor polish only"
+          ]
+        },
+        {
+          "reviewer_type": "statistician",
+          "reviewer_name": "Statistician",
+          "summary": "The final draft reads cleanly and is close to submission-ready.",
+          "overall_score": 4.7,
+          "comments": [
+            "Round 3 observation from Statistician"
+          ],
+          "strengths": [
+            "Submission ready",
+            "Defensible claims"
+          ],
+          "weaknesses": [
+            "Minor polish only"
+          ]
+        },
+        {
+          "reviewer_type": "harsh_editor",
+          "reviewer_name": "Harsh Editor",
+          "summary": "The final draft reads cleanly and is close to submission-ready.",
+          "overall_score": 4.800000000000001,
+          "comments": [
+            "Round 3 observation from Harsh Editor"
+          ],
+          "strengths": [
+            "Submission ready",
+            "Defensible claims"
+          ],
+          "weaknesses": [
+            "Minor polish only"
+          ]
+        }
+      ],
+      "conflicts": [],
+      "themes": [
+        {
+          "theme_id": "theme-5",
+          "title": "Submission",
+          "description": "Finalize response-to-reviewers and export package",
+          "priority": 1,
+          "impact": "high",
+          "suggested_action": "Prepare manuscript bundle and revision summary"
+        }
+      ]
+    }
+  ],
+  "revision_plan": [
+    "Clarify the single strongest claim.",
+    "Add a claim-evidence matrix and benchmark appendix.",
+    "Use a stronger visual summary for the novelty map.",
+    "Move speculative material into an optional outlook section."
+  ]
+}

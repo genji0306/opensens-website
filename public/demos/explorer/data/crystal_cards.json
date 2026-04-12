@@ -1,1 +1,1632 @@
-[{"candidate_id": "052ffa901cc7", "composition": "La1.80Sr0.79Cu1.09O4.24", "space_group": "I4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 3.253805039948265, "c": 11.016150719646879, "b": 2.9976657384540015, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "2a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.0, "y": 0.0, "z": 0.379, "occupancy": 1.0}, {"label": "2b", "element": "Sr", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.5, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4d", "element": "Sr", "x": 0.0, "y": 0.5, "z": 0.25, "occupancy": 1.0}], "predicted_Tc_K": 489.19, "bond_lengths": {"Cu-O": 1.627, "Cu-Sr": 3.135, "O-Sr": 1.333, "Sr-O": 5.743}, "coordination_numbers": {"Cu(2a)": 2, "O(4e)": 2, "Sr(2b)": 2, "Sr(4d)": 4}}, {"candidate_id": "05fff1154bd2", "composition": "Sn0.96Mo5.67S9.25", "space_group": "R-3", "crystal_system": "trigonal", "lattice_params": {"a": 6.528158149326726, "c": 6.652780991442666, "b": 6.736284559604684, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "3a", "element": "Sn", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "18f", "element": "Mo", "x": 0.167, "y": 0.167, "z": 0.167, "occupancy": 1.0}, {"label": "18f", "element": "S", "x": 0.333, "y": 0.333, "z": 0.05, "occupancy": 1.0}], "predicted_Tc_K": 19.7, "bond_lengths": {"Sn-Mo": 1.921, "Sn-S": 3.141, "Mo-S": 1.741}, "coordination_numbers": {"Sn(3a)": 2, "Mo(18f)": 2, "S(18f)": 2}}, {"candidate_id": "0778729b521d", "composition": "La1.96Sr0.93Cu1.03O4.30", "space_group": "I4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 3.4861360136231636, "c": 11.62149839929806, "b": 2.9530247531861122, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "2a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.0, "y": 0.0, "z": 0.379, "occupancy": 1.0}, {"label": "2b", "element": "Sr", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.5, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4d", "element": "Sr", "x": 0.0, "y": 0.5, "z": 0.25, "occupancy": 1.0}], "predicted_Tc_K": 461.62, "bond_lengths": {"Cu-O": 1.743, "Cu-Sr": 3.259, "O-Sr": 1.406}, "coordination_numbers": {"Cu(2a)": 2, "O(4e)": 2, "Sr(2b)": 2, "Sr(4d)": 4}}, {"candidate_id": "0a45fe598518", "composition": "Nb3.03Ge0.94", "space_group": "Pm-3n", "crystal_system": "cubic", "lattice_params": {"a": 5.717935412614856, "c": 4.916655162641948, "b": 5.176860731332493, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "2a", "element": "Ge", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "6c", "element": "Nb", "x": 0.25, "y": 0.0, "z": 0.5, "occupancy": 1.0}], "predicted_Tc_K": 26.97, "bond_lengths": {"Ge-Nb": 2.844}, "coordination_numbers": {"Ge(2a)": 1, "Nb(6c)": 1}}, {"candidate_id": "0f19e4add7e3", "composition": "Cu1.66Mo6S7.91", "space_group": "R-3", "crystal_system": "trigonal", "lattice_params": {"a": 5.792330596227277, "c": 5.689004415968741, "b": 5.706523205243998, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "3a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "18f", "element": "Mo", "x": 0.167, "y": 0.167, "z": 0.167, "occupancy": 1.0}, {"label": "18f", "element": "S", "x": 0.333, "y": 0.333, "z": 0.05, "occupancy": 1.0}], "predicted_Tc_K": 179.38, "bond_lengths": {"Cu-Mo": 1.657, "Cu-S": 2.723, "Mo-S": 1.505}, "coordination_numbers": {"Cu(3a)": 2, "Mo(18f)": 2, "S(18f)": 2}}, {"candidate_id": "1228351727b2", "composition": "Hg1.03Ba2.40Ca2.14Cu3.03O8.61", "space_group": "I4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 3.1365488865629514, "c": 11.467240871930871, "b": 3.164690032624847, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "2a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.0, "y": 0.0, "z": 0.379, "occupancy": 1.0}, {"label": "2b", "element": "Ba", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.5, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4d", "element": "Ca", "x": 0.0, "y": 0.5, "z": 0.25, "occupancy": 1.0}], "predicted_Tc_K": 473.57, "bond_lengths": {"Cu-O": 1.568, "Cu-Ba": 5.734, "Cu-Ca": 3.275, "O-Ba": 1.388, "O-Ca": 2.166, "Ba-O": 5.944, "Ba-Ca": 3.275}, "coordination_numbers": {"Cu(2a)": 2, "O(4e)": 1, "Ba(2b)": 2, "Ca(4d)": 3}}, {"candidate_id": "1953806fff64", "composition": "Hg0.83Ba1.65Ca2.03Cu2.95O7.46", "space_group": "I4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 2.9550668342965296, "c": 10.475828874631517, "b": 2.971423367414735, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "2a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.0, "y": 0.0, "z": 0.379, "occupancy": 1.0}, {"label": "2b", "element": "Ba", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.5, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4d", "element": "Ca", "x": 0.0, "y": 0.5, "z": 0.25, "occupancy": 1.0}], "predicted_Tc_K": 457.12, "bond_lengths": {"Cu-O": 1.478, "Cu-Ba": 5.238, "Cu-Ca": 3.011, "O-Ba": 1.268, "O-Ca": 2.008, "Ba-O": 5.442, "Ba-Ca": 3.011}, "coordination_numbers": {"Cu(2a)": 2, "O(4e)": 2, "Ba(2b)": 2, "Ca(4d)": 4}}, {"candidate_id": "19eeb0a1ae7e", "composition": "Bi1.83Sr1.76Ca1.04Cu1.45O8.19", "space_group": "I4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 3.4045512881207523, "c": 9.890224897164781, "b": 3.50831234475087, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "2a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.0, "y": 0.0, "z": 0.379, "occupancy": 1.0}, {"label": "2b", "element": "Sr", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.5, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4d", "element": "Ca", "x": 0.0, "y": 0.5, "z": 0.25, "occupancy": 1.0}], "predicted_Tc_K": 467.91, "bond_lengths": {"Cu-O": 1.702, "Cu-Sr": 4.945, "Cu-Ca": 3.032, "O-Sr": 1.197, "O-Ca": 2.169, "Sr-O": 5.23, "Sr-Ca": 3.032}, "coordination_numbers": {"Cu(2a)": 2, "O(4e)": 2, "Sr(2b)": 2, "Ca(4d)": 4}}, {"candidate_id": "1a3e37f47468", "composition": "La1.26Fe0.89As0.93O0.88Fx1.01", "space_group": "I4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 3.761951389208449, "c": 13.927758542058752, "b": 3.981173456894824, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "4d", "element": "Fe", "x": 0.0, "y": 0.5, "z": 0.25, "occupancy": 1.0}, {"label": "4e", "element": "As", "x": 0.0, "y": 0.0, "z": 0.354, "occupancy": 1.0}, {"label": "2a", "element": "La", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "2b", "element": "O", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}], "predicted_Tc_K": 60.58, "bond_lengths": {"Fe-As": 2.462, "Fe-La": 4.011, "Fe-O": 4.011, "As-La": 4.93, "As-O": 2.033}, "coordination_numbers": {"Fe(4d)": 2, "As(4e)": 2, "La(2a)": 1, "O(2b)": 1}}, {"candidate_id": "1aa1b74cb461", "composition": "Mg1.06B2.19", "space_group": "P6/mmm", "crystal_system": "hexagonal", "lattice_params": {"a": 2.8780277461701766, "c": 3.4546153280310707, "b": 3.476787911538323, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "1a", "element": "Mg", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "2d", "element": "B", "x": 0.3333, "y": 0.6667, "z": 0.5, "occupancy": 1.0}], "predicted_Tc_K": 54.35, "bond_lengths": {"Mg-B": 2.291}, "coordination_numbers": {"Mg(1a)": 1, "B(2d)": 1}}, {"candidate_id": "1ca2a3f50013", "composition": "Pu1.12Co0.91Ga5.95", "space_group": "P4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 5.14496478621203, "c": 7.979153080663045, "b": 4.394426356539944, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "1a", "element": "Ce", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "1b", "element": "Co", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4i", "element": "In", "x": 0.0, "y": 0.5, "z": 0.306, "occupancy": 1.0}, {"label": "1c", "element": "In", "x": 0.5, "y": 0.5, "z": 0.0, "occupancy": 1.0}], "predicted_Tc_K": 22.15, "bond_lengths": {"Ce-Co": 3.99, "Ce-In": 3.285, "Co-In": 2.688}, "coordination_numbers": {"Ce(1a)": 3, "Co(1b)": 2, "In(4i)": 3, "In(1c)": 2}}, {"candidate_id": "1d9983789391", "composition": "La2.13Sr0.84Cu1.06O3.44", "space_group": "I4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 3.2555507139393938, "c": 11.67393069464975, "b": 3.486492001130068, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "2a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.0, "y": 0.0, "z": 0.379, "occupancy": 1.0}, {"label": "2b", "element": "Sr", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.5, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4d", "element": "Sr", "x": 0.0, "y": 0.5, "z": 0.25, "occupancy": 1.0}], "predicted_Tc_K": 454.78, "bond_lengths": {"Cu-O": 1.628, "Cu-Sr": 3.399, "O-Sr": 1.413}, "coordination_numbers": {"Cu(2a)": 2, "O(4e)": 2, "Sr(2b)": 2, "Sr(4d)": 4}}, {"candidate_id": "1da41d7507f9", "composition": "Sn1.03Mo6.07S7.53", "space_group": "R-3", "crystal_system": "trigonal", "lattice_params": {"a": 6.202824810364627, "c": 6.376562163668191, "b": 6.497546809049933, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "3a", "element": "Sn", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "18f", "element": "Mo", "x": 0.167, "y": 0.167, "z": 0.167, "occupancy": 1.0}, {"label": "18f", "element": "S", "x": 0.333, "y": 0.333, "z": 0.05, "occupancy": 1.0}], "predicted_Tc_K": 19.57, "bond_lengths": {"Sn-Mo": 1.84, "Sn-S": 3.008, "Mo-S": 1.667}, "coordination_numbers": {"Sn(3a)": 2, "Mo(18f)": 2, "S(18f)": 2}}, {"candidate_id": "1ee541c002dc", "composition": "La2.03Sr1.20Cu1.19O3.60", "space_group": "I4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 3.2306738577619627, "c": 12.041865261768564, "b": 3.3750887481984995, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "2a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.0, "y": 0.0, "z": 0.379, "occupancy": 1.0}, {"label": "2b", "element": "Sr", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.5, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4d", "element": "Sr", "x": 0.0, "y": 0.5, "z": 0.25, "occupancy": 1.0}], "predicted_Tc_K": 492.25, "bond_lengths": {"Cu-O": 1.615, "Cu-Sr": 3.451, "O-Sr": 1.457}, "coordination_numbers": {"Cu(2a)": 2, "O(4e)": 2, "Sr(2b)": 2, "Sr(4d)": 4}}, {"candidate_id": "220b539c68c2", "composition": "Pb0.98Mo6.93S8.34", "space_group": "R-3", "crystal_system": "trigonal", "lattice_params": {"a": 6.498600297306007, "c": 6.619822748790382, "b": 6.907329048786187, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "3a", "element": "Pb", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "18f", "element": "Mo", "x": 0.167, "y": 0.167, "z": 0.167, "occupancy": 1.0}, {"label": "18f", "element": "S", "x": 0.333, "y": 0.333, "z": 0.05, "occupancy": 1.0}], "predicted_Tc_K": 19.7, "bond_lengths": {"Pb-Mo": 1.931, "Pb-S": 3.175, "Mo-S": 1.755}, "coordination_numbers": {"Pb(3a)": 2, "Mo(18f)": 2, "S(18f)": 2}}, {"candidate_id": "2392309a088e", "composition": "CeIr1.12In4.81", "space_group": "P4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 4.612420655219695, "c": 7.2544005546731505, "b": 4.740185138343549, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "1a", "element": "Ce", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "1b", "element": "Co", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4i", "element": "In", "x": 0.0, "y": 0.5, "z": 0.306, "occupancy": 1.0}, {"label": "1c", "element": "In", "x": 0.5, "y": 0.5, "z": 0.0, "occupancy": 1.0}], "predicted_Tc_K": 22.67, "bond_lengths": {"Ce-Co": 3.627, "Ce-In": 3.247, "Co-In": 2.756}, "coordination_numbers": {"Ce(1a)": 3, "Co(1b)": 2, "In(4i)": 3, "In(1c)": 2}}, {"candidate_id": "251a5b2d01f0", "composition": "La2.12Sr1.19Cu0.85O3.97", "space_group": "I4/mmm", "crystal_system": "tetragonal", "lattice_params": {"a": 3.4257372859887587, "c": 11.737178380242385, "b": 3.107336971680562, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "2a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.0, "y": 0.0, "z": 0.379, "occupancy": 1.0}, {"label": "2b", "element": "Sr", "x": 0.0, "y": 0.0, "z": 0.5, "occupancy": 1.0}, {"label": "4e", "element": "O", "x": 0.5, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "4d", "element": "Sr", "x": 0.0, "y": 0.5, "z": 0.25, "occupancy": 1.0}], "predicted_Tc_K": 457.61, "bond_lengths": {"Cu-O": 1.713, "Cu-Sr": 3.32, "O-Sr": 1.42}, "coordination_numbers": {"Cu(2a)": 2, "O(4e)": 2, "Sr(2b)": 2, "Sr(4d)": 4}}, {"candidate_id": "287b37d7ff23", "composition": "Cu1.56Mo5.71S8.14", "space_group": "R-3", "crystal_system": "trigonal", "lattice_params": {"a": 5.574978994703637, "c": 5.601850690820127, "b": 5.4716988515773695, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "3a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "18f", "element": "Mo", "x": 0.167, "y": 0.167, "z": 0.167, "occupancy": 1.0}, {"label": "18f", "element": "S", "x": 0.333, "y": 0.333, "z": 0.05, "occupancy": 1.0}], "predicted_Tc_K": 181.4, "bond_lengths": {"Cu-Mo": 1.605, "Cu-S": 2.616, "Mo-S": 1.453}, "coordination_numbers": {"Cu(3a)": 2, "Mo(18f)": 2, "S(18f)": 2}}, {"candidate_id": "28baf45e3860", "composition": "Cu2.02Mo6.62S8.03", "space_group": "R-3", "crystal_system": "trigonal", "lattice_params": {"a": 6.148022364070432, "c": 5.995760656418486, "b": 6.179148315506147, "alpha": 90.0, "beta": 90.0, "gamma": 90.0}, "sites": [{"label": "3a", "element": "Cu", "x": 0.0, "y": 0.0, "z": 0.0, "occupancy": 1.0}, {"label": "18f", "element": "Mo", "x": 0.167, "y": 0.167, "z": 0.167, "occupancy": 1.0}, {"label": "18f", "element": "S", "x": 0.333, "y": 0.333, "z": 0.05, "occupancy": 1.0}], "predicted_Tc_K": 20.06, "bond_lengths": {"Cu-Mo": 1.767, "Cu-S": 2.918, "Mo-S": 1.608}, "coordination_numbers": {"Cu(3a)": 2, "Mo(18f)": 2, "S(18f)": 2}}]
+[
+  {
+    "candidate_id": "a3f1ac61edd0",
+    "composition": "La1.22H9.06",
+    "space_group": "Fm-3m",
+    "crystal_system": "cubic",
+    "lattice_params": {
+      "a": 4.367149903939721,
+      "c": 4.530309433414648,
+      "b": 4.464470877684865,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "4a",
+        "element": "La",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "8c",
+        "element": "H",
+        "x": 0.25,
+        "y": 0.25,
+        "z": 0.25,
+        "occupancy": 1
+      },
+      {
+        "label": "32f",
+        "element": "H",
+        "x": 0.12,
+        "y": 0.12,
+        "z": 0.12,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 2300.48,
+    "bond_lengths": {
+      "La-H": 0.926
+    },
+    "coordination_numbers": {
+      "La(4a)": 2,
+      "H(8c)": 1,
+      "H(32f)": 1
+    },
+    "goldschmidt_tolerance": null,
+    "bond_valence_sums": {
+      "La(4a)": 22.622,
+      "H(8c)": 22.622,
+      "H(32f)": 22.622
+    },
+    "min_interatomic_distance_A": 0.926,
+    "distance_violations": [
+      "La-H: 0.926 A < minimum 1.190 A"
+    ],
+    "feasibility_score": 0.5219,
+    "synthesis_difficulty": "extreme",
+    "recommended_method": "high-pressure"
+  },
+  {
+    "candidate_id": "cc9b6813613d",
+    "composition": "La2.09Sr1.07Cu0.95O4.46",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.1616814717043824,
+      "c": 12.182492449641392,
+      "b": 3.2099156093588834,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 500.61,
+    "bond_lengths": {
+      "Cu-O": 1.581,
+      "Cu-Sr": 3.443,
+      "O-Sr": 1.474
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.323,
+      "O(4e)": 7.004,
+      "Sr(2b)": 5.721,
+      "Sr(4d)": 5.721
+    },
+    "min_interatomic_distance_A": 1.474,
+    "distance_violations": [],
+    "feasibility_score": 0.6303,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "b2451191d4a4",
+    "composition": "La2.04Sr1.07Cu1.10O3.77",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.304318369747193,
+      "c": 11.261147219855456,
+      "b": 2.9470250574479495,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 496.13,
+    "bond_lengths": {
+      "Cu-O": 1.652,
+      "Cu-Sr": 3.178,
+      "O-Sr": 1.363,
+      "Sr-O": 5.868
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.117,
+      "O(4e)": 8.771,
+      "Sr(2b)": 7.736,
+      "Sr(4d)": 7.736
+    },
+    "min_interatomic_distance_A": 1.363,
+    "distance_violations": [],
+    "feasibility_score": 0.6322,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "1ee541c002dc",
+    "composition": "La2.03Sr1.20Cu1.19O3.60",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.2306738577619627,
+      "c": 12.041865261768564,
+      "b": 3.3750887481984995,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 492.25,
+    "bond_lengths": {
+      "Cu-O": 1.615,
+      "Cu-Sr": 3.451,
+      "O-Sr": 1.457
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.209,
+      "O(4e)": 7.157,
+      "Sr(2b)": 5.988,
+      "Sr(4d)": 5.988
+    },
+    "min_interatomic_distance_A": 1.457,
+    "distance_violations": [],
+    "feasibility_score": 0.713,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "f55ae1a82e19",
+    "composition": "La2.02Sr1.04Cu0.89O3.81",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.4358645118224374,
+      "c": 11.649717039464045,
+      "b": 3.235929707676569,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 492.14,
+    "bond_lengths": {
+      "Cu-O": 1.718,
+      "Cu-Sr": 3.332,
+      "O-Sr": 1.41
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 0.927,
+      "O(4e)": 7.677,
+      "Sr(2b)": 6.804,
+      "Sr(4d)": 6.804
+    },
+    "min_interatomic_distance_A": 1.41,
+    "distance_violations": [],
+    "feasibility_score": 0.6467,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "82b0a197ee0d",
+    "composition": "La1.94Sr0.92Cu1.03O4.71",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.2788695724721917,
+      "c": 11.535685054116252,
+      "b": 3.2997596343370446,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 489.45,
+    "bond_lengths": {
+      "Cu-O": 1.639,
+      "Cu-Sr": 3.323,
+      "O-Sr": 1.396,
+      "Sr-O": 5.996
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.142,
+      "O(4e)": 8.152,
+      "Sr(2b)": 7.066,
+      "Sr(4d)": 7.066
+    },
+    "min_interatomic_distance_A": 1.396,
+    "distance_violations": [],
+    "feasibility_score": 0.7068,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "052ffa901cc7",
+    "composition": "La1.80Sr0.79Cu1.09O4.24",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.253805039948265,
+      "c": 11.016150719646879,
+      "b": 2.9976657384540015,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 489.19,
+    "bond_lengths": {
+      "Cu-O": 1.627,
+      "Cu-Sr": 3.135,
+      "O-Sr": 1.333,
+      "Sr-O": 5.743
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.197,
+      "O(4e)": 9.496,
+      "Sr(2b)": 8.391,
+      "Sr(4d)": 8.391
+    },
+    "min_interatomic_distance_A": 1.333,
+    "distance_violations": [],
+    "feasibility_score": 0.532,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "96c8bfb55f12",
+    "composition": "La2.27Sr0.96Cu1.09O3.96",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.311540189709219,
+      "c": 10.57280302646618,
+      "b": 3.150812540675894,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 485.08,
+    "bond_lengths": {
+      "Cu-O": 1.656,
+      "Cu-Sr": 3.077,
+      "O-Sr": 1.279,
+      "Sr-O": 5.54
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.119,
+      "O(4e)": 10.72,
+      "Sr(2b)": 9.71,
+      "Sr(4d)": 9.71
+    },
+    "min_interatomic_distance_A": 1.279,
+    "distance_violations": [
+      "O-Sr: 1.279 A < minimum 1.305 A"
+    ],
+    "feasibility_score": 0.5483,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "ac47632a36a7",
+    "composition": "Bi2.28Sr2.09Ca1.09Cu2.09O7.51",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.3948303691115322,
+      "c": 11.540656385648877,
+      "b": 3.208175207736742,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Ca",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 484.42,
+    "bond_lengths": {
+      "Cu-O": 1.697,
+      "Cu-Sr": 5.77,
+      "Cu-Ca": 3.301,
+      "O-Sr": 1.396,
+      "O-Ca": 2.188,
+      "Sr-Ca": 3.301
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 1,
+      "Sr(2b)": 2,
+      "Ca(4d)": 3
+    },
+    "goldschmidt_tolerance": 0.7508,
+    "bond_valence_sums": {
+      "Cu(2a)": 0.982,
+      "O(4e)": 8.592,
+      "Sr(2b)": 7.068,
+      "Ca(4d)": 0.661
+    },
+    "min_interatomic_distance_A": 1.396,
+    "distance_violations": [],
+    "feasibility_score": 0.6399,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "7b91a70812cc",
+    "composition": "Y1.01Ba1.61Cu2.26O6.78",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.301424546147141,
+      "c": 11.135848058435819,
+      "b": 3.555275141293153,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Ba",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Y",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 483.64,
+    "bond_lengths": {
+      "Cu-O": 1.651,
+      "Cu-Ba": 5.568,
+      "Cu-Y": 3.303,
+      "O-Ba": 1.347,
+      "O-Y": 2.286,
+      "Ba-O": 5.807,
+      "Ba-Y": 3.303
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Ba(2b)": 2,
+      "Y(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.8455,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.108,
+      "O(4e)": 14.183,
+      "Ba(2b)": 12.648,
+      "Y(4d)": 0.545
+    },
+    "min_interatomic_distance_A": 1.347,
+    "distance_violations": [
+      "O-Ba: 1.347 A < minimum 1.405 A"
+    ],
+    "feasibility_score": 0.6342,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "85700851a516",
+    "composition": "Bi1.63Sr2.08CaCu1.90O7.91",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.032626130565829,
+      "c": 11.22460729879362,
+      "b": 3.0353480451485293,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Ca",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 477.45,
+    "bond_lengths": {
+      "Cu-O": 1.516,
+      "Cu-Sr": 5.612,
+      "Cu-Ca": 3.19,
+      "O-Sr": 1.358,
+      "O-Ca": 2.098,
+      "Sr-O": 5.814,
+      "Sr-Ca": 3.19
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Ca(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7508,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.594,
+      "O(4e)": 10.12,
+      "Sr(2b)": 7.84,
+      "Ca(4d)": 0.848
+    },
+    "min_interatomic_distance_A": 1.358,
+    "distance_violations": [],
+    "feasibility_score": 0.6387,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "8585d16b3385",
+    "composition": "Y0.94Ba2.02Cu3.50O9.04",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.021933809926183,
+      "c": 11.16892112109131,
+      "b": 3.1412467923488903,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Ba",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Y",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 477.07,
+    "bond_lengths": {
+      "Cu-O": 1.511,
+      "Cu-Ba": 5.584,
+      "Cu-Y": 3.204,
+      "O-Ba": 1.351,
+      "O-Y": 2.131,
+      "Ba-O": 5.785,
+      "Ba-Y": 3.204
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Ba(2b)": 2,
+      "Y(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.8455,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.613,
+      "O(4e)": 14.796,
+      "Ba(2b)": 12.521,
+      "Y(4d)": 0.816
+    },
+    "min_interatomic_distance_A": 1.351,
+    "distance_violations": [
+      "O-Ba: 1.351 A < minimum 1.405 A"
+    ],
+    "feasibility_score": 0.6083,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "445f3c2a51dd",
+    "composition": "La1.93Sr1.03Cu0.98O4.09",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.375384598862288,
+      "c": 11.203263643611587,
+      "b": 3.3649421119656577,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 476.33,
+    "bond_lengths": {
+      "Cu-O": 1.688,
+      "Cu-Sr": 3.267,
+      "O-Sr": 1.356,
+      "Sr-O": 5.85
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.009,
+      "O(4e)": 8.818,
+      "Sr(2b)": 7.874,
+      "Sr(4d)": 7.874
+    },
+    "min_interatomic_distance_A": 1.356,
+    "distance_violations": [],
+    "feasibility_score": 0.7042,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "38057d77fab0",
+    "composition": "La1.96Sr0.76Cu0.99O4.07",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.5733687638882925,
+      "c": 10.963221883365112,
+      "b": 3.391013076642646,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 474.85,
+    "bond_lengths": {
+      "Cu-O": 1.787,
+      "Cu-Sr": 3.223,
+      "O-Sr": 1.327,
+      "Sr-O": 5.765
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 0.784,
+      "O(4e)": 9.228,
+      "Sr(2b)": 8.518,
+      "Sr(4d)": 8.518
+    },
+    "min_interatomic_distance_A": 1.327,
+    "distance_violations": [],
+    "feasibility_score": 0.5431,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "1228351727b2",
+    "composition": "Hg1.03Ba2.40Ca2.14Cu3.03O8.61",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.1365488865629514,
+      "c": 11.467240871930871,
+      "b": 3.164690032624847,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Ba",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Ca",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 473.57,
+    "bond_lengths": {
+      "Cu-O": 1.568,
+      "Cu-Ba": 5.734,
+      "Cu-Ca": 3.275,
+      "O-Ba": 1.388,
+      "O-Ca": 2.166,
+      "Ba-O": 5.944,
+      "Ba-Ca": 3.275
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 1,
+      "Ba(2b)": 2,
+      "Ca(4d)": 3
+    },
+    "goldschmidt_tolerance": 0.8035,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.382,
+      "O(4e)": 13.283,
+      "Ba(2b)": 11.327,
+      "Ca(4d)": 0.702
+    },
+    "min_interatomic_distance_A": 1.388,
+    "distance_violations": [
+      "O-Ba: 1.388 A < minimum 1.405 A"
+    ],
+    "feasibility_score": 0.5557,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "e040f15eeadb",
+    "composition": "Bi1.77Sr2.12Ca0.99Cu1.84O7.09",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.487041936053079,
+      "c": 11.078937165938132,
+      "b": 3.2453397543736853,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Ca",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 473.29,
+    "bond_lengths": {
+      "Cu-O": 1.744,
+      "Cu-Sr": 5.539,
+      "Cu-Ca": 3.21,
+      "O-Sr": 1.341,
+      "O-Ca": 2.162,
+      "Sr-O": 5.807,
+      "Sr-Ca": 3.21
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 1,
+      "Sr(2b)": 2,
+      "Ca(4d)": 3
+    },
+    "goldschmidt_tolerance": 0.7508,
+    "bond_valence_sums": {
+      "Cu(2a)": 0.877,
+      "O(4e)": 9.651,
+      "Sr(2b)": 8.204,
+      "Ca(4d)": 0.721
+    },
+    "min_interatomic_distance_A": 1.341,
+    "distance_violations": [],
+    "feasibility_score": 0.6194,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "4610efecc3d1",
+    "composition": "La2.17Sr0.94Cu0.99O4.34",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.0167690736482853,
+      "c": 11.157689201183038,
+      "b": 3.130583350348319,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 473.07,
+    "bond_lengths": {
+      "Cu-O": 1.508,
+      "Cu-Sr": 3.199,
+      "O-Sr": 1.35,
+      "Sr-O": 5.779
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.627,
+      "O(4e)": 9.557,
+      "Sr(2b)": 8.009,
+      "Sr(4d)": 8.009
+    },
+    "min_interatomic_distance_A": 1.35,
+    "distance_violations": [],
+    "feasibility_score": 0.6389,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "95b580e876bd",
+    "composition": "La1.78SrCu1.08O4.17",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.490416578657421,
+      "c": 10.713215622908487,
+      "b": 3.1718054625590644,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 472.7,
+    "bond_lengths": {
+      "Cu-O": 1.745,
+      "Cu-Sr": 3.113,
+      "O-Sr": 1.296,
+      "Sr-O": 5.634
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 0.886,
+      "O(4e)": 10.059,
+      "Sr(2b)": 9.272,
+      "Sr(4d)": 9.272
+    },
+    "min_interatomic_distance_A": 1.296,
+    "distance_violations": [
+      "O-Sr: 1.296 A < minimum 1.305 A"
+    ],
+    "feasibility_score": 0.5919,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "c8911813026b",
+    "composition": "La2.20Sr0.85Cu1.10O3.95",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.2418831198088185,
+      "c": 11.078979865076771,
+      "b": 3.142622764190397,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Sr",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Sr",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 472.67,
+    "bond_lengths": {
+      "Cu-O": 1.621,
+      "Cu-Sr": 3.184,
+      "O-Sr": 1.341,
+      "Sr-O": 5.772
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 2,
+      "Sr(2b)": 2,
+      "Sr(4d)": 4
+    },
+    "goldschmidt_tolerance": 0.7501,
+    "bond_valence_sums": {
+      "Cu(2a)": 1.21,
+      "O(4e)": 9.336,
+      "Sr(2b)": 8.207,
+      "Sr(4d)": 8.207
+    },
+    "min_interatomic_distance_A": 1.341,
+    "distance_violations": [],
+    "feasibility_score": 0.6179,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  },
+  {
+    "candidate_id": "8b768f73099d",
+    "composition": "Hg0.88Ba1.80Ca2.34Cu2.13O7.63",
+    "space_group": "I4/mmm",
+    "crystal_system": "tetragonal",
+    "lattice_params": {
+      "a": 3.555164757824587,
+      "c": 10.803723685754786,
+      "b": 3.4936295462553977,
+      "alpha": 90,
+      "beta": 90,
+      "gamma": 90
+    },
+    "sites": [
+      {
+        "label": "2a",
+        "element": "Cu",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0,
+        "y": 0,
+        "z": 0.379,
+        "occupancy": 1
+      },
+      {
+        "label": "2b",
+        "element": "Ba",
+        "x": 0,
+        "y": 0,
+        "z": 0.5,
+        "occupancy": 1
+      },
+      {
+        "label": "4e",
+        "element": "O",
+        "x": 0.5,
+        "y": 0,
+        "z": 0,
+        "occupancy": 1
+      },
+      {
+        "label": "4d",
+        "element": "Ca",
+        "x": 0,
+        "y": 0.5,
+        "z": 0.25,
+        "occupancy": 1
+      }
+    ],
+    "predicted_Tc_K": 471.38,
+    "bond_lengths": {
+      "Cu-O": 1.778,
+      "Cu-Ba": 5.402,
+      "Cu-Ca": 3.217,
+      "O-Ba": 1.307,
+      "O-Ca": 2.235,
+      "Ba-O": 5.687,
+      "Ba-Ca": 3.217
+    },
+    "coordination_numbers": {
+      "Cu(2a)": 2,
+      "O(4e)": 1,
+      "Ba(2b)": 2,
+      "Ca(4d)": 3
+    },
+    "goldschmidt_tolerance": 0.8035,
+    "bond_valence_sums": {
+      "Cu(2a)": 0.803,
+      "O(4e)": 15.354,
+      "Ba(2b)": 14.096,
+      "Ca(4d)": 0.604
+    },
+    "min_interatomic_distance_A": 1.307,
+    "distance_violations": [
+      "O-Ba: 1.307 A < minimum 1.405 A"
+    ],
+    "feasibility_score": 0.5967,
+    "synthesis_difficulty": "moderate",
+    "recommended_method": "solid-state"
+  }
+]

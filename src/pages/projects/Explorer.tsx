@@ -21,7 +21,7 @@ const agentPipeline = [
 const resultImages = [
   { src: '/media/images/rtap_convergence.png', title: 'RTAP Convergence', desc: 'Convergence target tracking across iterations' },
   { src: '/media/images/rtap_tc_violin.png', title: 'Tc Distribution', desc: 'Critical temperature violin plot by material family' },
-  { src: '/media/images/rtap_top_candidates.png', title: 'Top Candidates', desc: 'Top 20 predicted room-temperature superconductor materials' },
+  { src: '/media/images/rtap_top_candidates.png', title: 'Top Candidates', desc: 'Top ranked RTAP candidates from the normalized manifest' },
   { src: '/media/images/rtap_tc_vs_lambda.png', title: 'Tc vs Coupling', desc: 'Critical temperature vs electron-phonon coupling strength' },
   { src: '/media/images/rtap_stability_tradeoff.png', title: 'Stability Trade-off', desc: 'Formation energy vs critical temperature trade-off analysis' },
   { src: '/media/images/rtap_radar.png', title: 'Radar Comparison', desc: 'Multi-dimensional radar comparison of top material families' },
@@ -68,7 +68,7 @@ export default function Explorer() {
     <div className="flex flex-col w-full">
       <SEOHead
         title="Academic Explorer"
-        description="Universal multi-agent material discovery platform — 2,781 room-temperature superconductor candidates with 0.9577 convergence score."
+        description="Normalized OAE demo surface for RTAP, campaigns, candidates, crystal viewer, sensors, and benchmarks."
         path="/projects/explorer"
         image="/media/images/rtap_dashboard.png"
       />
@@ -83,10 +83,10 @@ export default function Explorer() {
               <Atom size={14} /> Academic Explorer
             </div>
             <h1 className="text-5xl lg:text-6xl font-bold leading-[1.1] mb-6">
-              Universal Multi-Agent <span className="text-violet-500">Material Discovery</span>
+              RTAP, Campaigns, <span className="text-violet-500">Sensors</span>, and Benchmarks
             </h1>
             <p className="text-xl text-brand-text/60 leading-relaxed mb-8">
-              AlphaFold-inspired iterative refinement across 11 specialized agents — discovering room-temperature superconductor candidates and predicting sensor interactions with 95%+ accuracy.
+              A static demo surface normalized from the live OAE exports, covering RTAP ranking, campaign history, candidate ranking, crystal viewing, sensor discovery, and benchmark calibration.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <a
@@ -140,12 +140,12 @@ export default function Explorer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
             {[
-              { value: '2,781', label: 'RTAP Candidates' },
-              { value: '0.9577', label: 'Convergence Score' },
-              { value: '313K', label: 'GCD Candidates' },
-              { value: '14', label: 'Material Families' },
-              { value: '791', label: 'Tests Passing' },
-              { value: '11', label: 'AI Agents' },
+              { value: '23,316', label: 'RTAP Candidates' },
+              { value: '0.9578', label: 'Convergence Score' },
+              { value: '20', label: 'Crystal Cards' },
+              { value: '8', label: 'Sensor Patterns' },
+              { value: '12', label: 'Campaigns' },
+              { value: '2', label: 'Training Runs' },
             ].map((m, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }} className="text-center">
                 <div className="text-2xl md:text-3xl font-bold font-mono text-violet-500">{m.value}</div>
@@ -191,7 +191,7 @@ export default function Explorer() {
           <h2 className="text-sm font-bold uppercase tracking-widest text-violet-500 mb-4">Results</h2>
           <h3 className="text-4xl font-bold mb-4">RTAP Discovery Showcase</h3>
           <p className="text-brand-text/60 mb-12 max-w-2xl">
-            V3 exploration across 14 material families, 6 Tc mechanisms — achieving 0.9577 convergence score with 2,781 room-temperature superconductor candidates.
+            The refreshed demo consolidates the live RTAP export, campaign timeline, crystal snapshots, sensor patterns, and benchmark calibration into one navigable view.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -259,11 +259,11 @@ export default function Explorer() {
         </div>
       </section>
 
-      {/* V1/V2 Early Results */}
+      {/* Historical Progression */}
       <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-violet-500 mb-4">Early Results</h2>
-          <h3 className="text-4xl font-bold mb-4">V1 &amp; V2 Discovery Progression</h3>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-violet-500 mb-4">History</h2>
+          <h3 className="text-4xl font-bold mb-4">Discovery progression before the refreshed demo</h3>
           <p className="text-brand-text/60 mb-12 max-w-2xl">
             Initial convergence runs achieving 0.9479 score across 11 iterations, establishing the multi-agent discovery framework before the V3 RTAP breakthrough.
           </p>
@@ -347,11 +347,11 @@ export default function Explorer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-sm font-bold uppercase tracking-widest text-violet-500 mb-4">v2 Beta</h2>
-              <h3 className="text-4xl font-bold mb-6">Sensor Interaction Prediction</h3>
-              <p className="text-brand-text/60 mb-8 leading-relaxed">
-                8 biosensor recognition patterns modeled on nano-gold electrodes (SPE), with multi-technique evidence fusion across CV, EIS, DPV, CA, SWV, and OCP.
-              </p>
+          <h2 className="text-sm font-bold uppercase tracking-widest text-violet-500 mb-4">Sensors</h2>
+          <h3 className="text-4xl font-bold mb-6">Sensor Interaction Prediction</h3>
+          <p className="text-brand-text/60 mb-8 leading-relaxed">
+            8 biosensor recognition patterns modeled on nano-gold electrodes (SPE), with multi-technique evidence fusion across the normalized sensor training exports.
+          </p>
               <div className="flex flex-wrap gap-3">
                 {biosensorPatterns.map((pattern) => (
                   <span key={pattern} className="px-4 py-2 bg-violet-500/10 text-violet-500 rounded-full text-sm font-bold border border-violet-500/20">

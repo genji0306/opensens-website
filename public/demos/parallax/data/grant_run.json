@@ -1,0 +1,116 @@
+{
+  "query": "OpenSens grant and commercialization pipeline",
+  "stages": [
+    {
+      "stage": "discover",
+      "title": "Discover opportunities",
+      "status": "complete",
+      "score": 0.88,
+      "cards": [
+        {
+          "title": "AI sensing in healthcare",
+          "funder": "Regional innovation fund",
+          "theme": "physical AI / sensing",
+          "fit": "high"
+        },
+        {
+          "title": "Climate-tech instrumentation",
+          "funder": "Deep tech accelerator",
+          "theme": "energy efficiency",
+          "fit": "high"
+        }
+      ]
+    },
+    {
+      "stage": "match",
+      "title": "Match against profile",
+      "status": "complete",
+      "score": 0.84,
+      "cards": [
+        {
+          "title": "Southeast Asia research translation",
+          "funder": "Foundation grant",
+          "theme": "research commercialization",
+          "fit": "high"
+        },
+        {
+          "title": "AI education pilots",
+          "funder": "Education innovation fund",
+          "theme": "creative and AI education",
+          "fit": "medium"
+        }
+      ]
+    },
+    {
+      "stage": "plan",
+      "title": "Plan the proposal",
+      "status": "complete",
+      "score": 0.81,
+      "cards": [
+        {
+          "title": "Milestone plan",
+          "subtitle": "6-month validation ladder"
+        },
+        {
+          "title": "Budget sketch",
+          "subtitle": "Instrumentation, compute, and outreach"
+        }
+      ]
+    },
+    {
+      "stage": "draft",
+      "title": "Draft proposal",
+      "status": "active",
+      "score": 0.76,
+      "cards": [
+        {
+          "title": "Problem statement",
+          "subtitle": "Why the current pipeline matters now"
+        },
+        {
+          "title": "Approach summary",
+          "subtitle": "Research loop with measurable milestones"
+        }
+      ]
+    },
+    {
+      "stage": "package",
+      "title": "Package submission",
+      "status": "pending",
+      "score": 0.72,
+      "cards": [
+        {
+          "title": "Document bundle",
+          "subtitle": "Summary, budget, and evidence appendix"
+        },
+        {
+          "title": "Submission kit",
+          "subtitle": "Ready for export to a grant portal"
+        }
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "title": "Physical AI sensing pilot",
+      "funder": "Innovation grant",
+      "deadline": "Rolling",
+      "amount_usd": 50000,
+      "fit": 0.93
+    },
+    {
+      "title": "Energy-efficient lab automation",
+      "funder": "Climate innovation fund",
+      "deadline": "2026-06-30",
+      "amount_usd": 75000,
+      "fit": 0.89
+    },
+    {
+      "title": "AI education and outreach",
+      "funder": "Foundational education grant",
+      "deadline": "2026-07-15",
+      "amount_usd": 25000,
+      "fit": 0.84
+    }
+  ]
+}
