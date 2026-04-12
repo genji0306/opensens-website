@@ -26,6 +26,10 @@ export default function Navbar() {
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
+  const isDarkHeroRoute = location.pathname === '/' || location.pathname === '/darklab';
+  const desktopTextClass = scrolled || !isDarkHeroRoute ? 'text-brand-text/70' : 'text-white/75';
+  const logoTextClass = scrolled || !isDarkHeroRoute ? 'text-brand-text' : 'text-white';
+  const logoSubTextClass = scrolled || !isDarkHeroRoute ? 'text-brand-text/60' : 'text-white/55';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -76,8 +80,8 @@ export default function Navbar() {
               <Activity size={24} />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-bold tracking-tighter leading-none">OpenSens</span>
-              <span className="text-[10px] uppercase tracking-widest opacity-60 font-medium">Advanced Sensing</span>
+              <span className={cn('text-xl font-bold tracking-tighter leading-none transition-colors', logoTextClass)}>OpenSens</span>
+              <span className={cn('text-[10px] uppercase tracking-widest font-medium transition-colors', logoSubTextClass)}>Advanced Sensing</span>
             </div>
           </Link>
 
@@ -91,7 +95,7 @@ export default function Navbar() {
                       onClick={() => setProjectsOpen(!projectsOpen)}
                       className={cn(
                         'text-sm font-medium transition-colors hover:text-brand-accent flex items-center gap-1',
-                        isProjectRoute ? 'text-brand-accent' : 'text-brand-text/70'
+                        isProjectRoute ? 'text-brand-accent' : desktopTextClass
                       )}
                     >
                       {item.name}
@@ -137,7 +141,7 @@ export default function Navbar() {
                     onClick={item.name === 'Contact' ? handleContactClick : undefined}
                     className={cn(
                       'text-sm font-medium transition-colors hover:text-brand-accent',
-                      location.pathname === item.path ? 'text-brand-accent' : 'text-brand-text/70'
+                      location.pathname === item.path ? 'text-brand-accent' : desktopTextClass
                     )}
                   >
                     {item.name}
@@ -146,11 +150,8 @@ export default function Navbar() {
               ))}
             </div>
             <div className="h-6 w-[1px] bg-brand-border" />
-            <div className="flex items-center gap-4">
-              <Link to="/projects" className="text-sm font-semibold text-brand-text/80 hover:text-brand-accent transition-colors">
-                Research Projects
-              </Link>
-              <Link to="/#contact" className="bg-brand-text text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-text/90 transition-all hover:shadow-lg active:scale-95 flex items-center gap-2">
+            <div className="flex items-center gap-3 xl:gap-4">
+              <Link to="/#contact" className="shrink-0 bg-brand-text text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-text/90 transition-all hover:shadow-lg active:scale-95 flex items-center gap-2">
                 Contact Us
                 <ChevronRight size={16} />
               </Link>
