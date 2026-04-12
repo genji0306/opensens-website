@@ -4,6 +4,7 @@ import { ChevronRight, Cpu, ArrowRight, Activity, Zap, Layers, Globe, Mail, Play
 import { Link } from 'react-router-dom';
 import { cn } from '../lib/utils';
 import SEOHead from '../components/SEOHead';
+import DarklabStreamShell from '../components/DarklabStreamShell';
 
 /* ─── Pilot Pipelines (from darklab-data.ts) ─── */
 const pilots = [
@@ -200,18 +201,14 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative"
             >
-              <div className="aspect-video rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-brand-accent/10">
-                <video
-                  className="w-full h-full object-cover"
-                  src="/media/videos/darklab-autochemistry.mp4"
-                  poster="/media/images/viz_07_architecture.png"
-                  controls
-                  preload="metadata"
-                  playsInline
-                />
-              </div>
-              <div className="absolute -bottom-3 -right-3 px-4 py-2 bg-brand-accent rounded-xl text-xs font-bold uppercase tracking-wider shadow-lg">
-                AutoChemistry Demo
+              <DarklabStreamShell
+                title="Darklab Live"
+                subtitle="Tap play when the real stream endpoint is ready."
+                poster="/media/images/viz_07_architecture.png"
+                className="shadow-2xl shadow-brand-accent/10"
+              />
+              <div className="absolute -bottom-3 -right-3 rounded-xl bg-brand-accent px-4 py-2 text-xs font-bold uppercase tracking-wider shadow-lg">
+                Live feed shell
               </div>
             </motion.div>
           </div>
