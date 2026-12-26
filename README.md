@@ -11,8 +11,8 @@ This branch is separate from `main`, which holds the opensens.io application. Do
 ## Preview
 Serve `docs/` with any static web server. Very basic ones, such as `python3 -m http.server`, can drop images under load.
 
-## Before launch
-The pages carry `noindex` and `robots.txt` blocks crawlers. Both must be changed in the final release commit.
+## Hosting
+The pages are ready for https://opensens.world/: canonical links and share cards use that address, and search engines are allowed. Host `docs/` as it is. Relative paths also work under a subfolder.
 
 ## Rights
 All lab scenes are original OpenSens renders. They are concept simulations, not experimental results. The BioLab scene is inspired by public work from Di Hu / di-omics; none of their media or code is included. Typeface: Hanken Grotesk, SIL OFL 1.1 (`docs/assets/HankenGrotesk-OFL.txt`).
