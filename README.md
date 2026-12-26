@@ -9,7 +9,7 @@ This branch is separate from `main`, which holds the opensens.io application. Do
 - `docs/index.html` is English, `docs/vi/index.html` is Vietnamese.
 
 ## Preview
-Run `python3 -m http.server --directory docs`, then open http://localhost:8000/.
+Serve `docs/` with any static web server. Very basic ones, such as `python3 -m http.server`, can drop images under load.
 
 ## Before launch
 The pages carry `noindex` and `robots.txt` blocks crawlers. Both must be changed in the final release commit.

@@ -24,6 +24,10 @@
     var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { threshold: .12 });
     $('.lab').forEach(function (l) { ro.observe(l); });
   } else videos.forEach(function (v) { seen[v.id] = true; update(v); });
+  // A film that cannot load goes back to its still image, and its button goes away.
+  videos.forEach(function (v) { v.addEventListener('error', function () { if (!v.hasAttribute('data-src')) return; v.removeAttribute('data-src'); v.removeAttribute('src'); v.classList.remove('live'); v.load(); sync(); });
+    // The still picture stays on top until the film is really moving.
+    v.addEventListener('timeupdate', function () { if (v.currentTime > 0) v.classList.add('live'); }); });
   d.addEventListener('visibilitychange', function () { videos.forEach(function (v) { if (d.hidden) v.pause(); else update(v); }); });
   sync();
 
@@ -46,14 +50,19 @@
   lang.addEventListener('click', function () { var id = ''; $('section[id],article[id]').forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight * .45) id = s.id; }); lang.setAttribute('href', base + (id && scrollY > 200 ? '#' + id : '')); });
 
   // Registration: composes an email on this device. Nothing is sent or stored by the page.
-  var f = d.getElementById('reg'), M = JSON.parse(f.getAttribute('data-msg')), n = d.getElementById('n'), c = d.getElementById('c'), done = d.getElementById('done'), txt = d.getElementById('txt'), copy = d.getElementById('copy');
-  function mark(el, bad) { d.getElementById('e-' + el.id).hidden = !bad; el.setAttribute('aria-invalid', bad ? 'true' : 'false'); return bad; }
-  n.addEventListener('input', function () { if (n.value.trim()) mark(n, false); }); c.addEventListener('change', function () { if (c.checked) mark(c, false); });
+  var f = d.getElementById('reg'), M = JSON.parse(f.getAttribute('data-msg')), el = function (i) { return d.getElementById(i); }, c = el('c'), done = el('done'), txt = el('txt'), copy = el('copy');
+  var need = ['n', 'e', 'r', 'xa', 'xl', 'u', 'w'].map(el), LIMIT = 1900; // longer links are cut off by some email apps
+  function val(i) { return el(i).value.trim(); }
+  function ok(x) { return x.id === 'e' ? /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(x.value.trim()) && x.validity.valid : x === c ? c.checked : !!x.value.trim(); }
+  function mark(x, bad) { el('e-' + x.id).hidden = !bad; x.setAttribute('aria-invalid', bad ? 'true' : 'false'); return bad; }
+  need.concat(c).forEach(function (x) { ['input', 'change'].forEach(function (t) { x.addEventListener(t, function () { if (ok(x)) mark(x, false); }); }); });
   f.addEventListener('submit', function (e) {
-    e.preventDefault(); var a = mark(n, !n.value.trim()), b = mark(c, !c.checked); if (a || b) { done.hidden = true; (a ? n : c).focus(); return; }
-    var x = d.getElementById('m').value.trim(), body = [M.m_hi, '', M.m_body, '', M.m_name + ': ' + n.value.trim(), M.m_lab + ': ' + d.getElementById('l').value].concat(x ? [M.m_msg + ': ' + x] : [], ['', M.m_ok]).join('\n');
-    txt.textContent = body; done.hidden = false; copy.textContent = M.f_copy;
-    location.href = 'mailto:steve@opensens.io?subject=' + encodeURIComponent(M.m_subj) + '&body=' + encodeURIComponent(body.replace(/\n/g, '\r\n'));
+    e.preventDefault(); var bad = need.concat(c).filter(function (x) { return mark(x, !ok(x)); }); if (bad.length) { done.hidden = true; bad[0].focus(); return; }
+    var rows = [[M.m_name, 'n'], [M.m_mail, 'e'], [M.m_lab, 'l'], [M.m_field, 'r'], [M.m_xai, 'xa'], [M.m_xlab, 'xl'], [M.m_use, 'u'], [M.m_need, 'w'], [M.m_other, 'm']].filter(function (r) { return val(r[1]); }).map(function (r) { return r[0] + ': ' + val(r[1]); });
+    var body = [M.m_hi, '', M.m_body, ''].concat(rows, ['', M.m_ok]).join('\n'), link = function (b) { return 'mailto:steve@opensens.io?subject=' + encodeURIComponent(M.m_subj) + '&body=' + encodeURIComponent(b.replace(/\r?\n/g, '\r\n')); };
+    var href = link(body), long = href.length > LIMIT; if (long) href = link([M.m_hi, '', M.m_paste].join('\n'));
+    txt.textContent = body; el('ready').hidden = long; el('long').hidden = !long; done.hidden = false; copy.textContent = M.f_copy;
+    location.href = href;
   });
   copy.addEventListener('click', function () { var ok = function () { copy.textContent = M.f_copied; }, sel = function () { var r = d.createRange(); r.selectNodeContents(txt); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }; if (navigator.clipboard) navigator.clipboard.writeText(txt.textContent).then(ok, sel); else sel(); });
 }());
