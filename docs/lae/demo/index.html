@@ -1,1 +1,247 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="OpenSens Darklab LAE illustrative 3D preview."><title>LAE 3D | OpenSens Darklab</title><link rel="stylesheet" href="viewer.css"><header><a href="../" class="brand" aria-label="OpenSens LAE concept"><img class="mk" src="../../assets/mark.png" alt=""><img class="wm" src="../../assets/wordmark.png" alt="OpenSens"><span> DARKLAB</span></a><nav aria-label="Scene"><button data-scene="lab" class="active">Lab</button><button data-scene="pilot">Pilot</button><button data-scene="production">Production</button></nav><button id="lang">VI</button></header><main><canvas id="view" aria-label="Illustrative three-dimensional laboratory concept"></canvas><section class="panel"><span class="eyebrow">LAE / VIRTUAL FACILITY</span><h1 id="heading">The WhiteLab</h1><p id="desc">Explore the original illustrative facility design. Independent equipment and architectural views; no operating settings or performance data.</p><p class="note" id="notice">CONCEPT • SIMULATED • NOT A REAL FACILITY</p><div class="tools"><button id="upper" hidden>Show roof</button><button id="walls">Hide walls</button><button id="top">Top view</button><button id="reset">Reset</button><button id="dark">Dark view</button></div><p id="guide">Drag to orbit · scroll to zoom</p><a class="contact" href="mailto:steve@opensens.io?subject=LAE%20detailed%20model" id="contact">Contact us →</a></section><div id="loading" role="status">Loading 3D…</div></main><script src="three.min.js"></script><script src="viewer.js"></script></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'">
+<meta name="description" content="LAE, an OpenSens Darklab concept: an autonomous line for separating heavy rare earths, shown as illustrative Lab, Pilot and Production scenes.">
+<title>LAE · Concept preview · OpenSens Darklab</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-view="hero">
+<a class="skip" href="#lab">Skip to the Lab</a>
+<canvas id="gl" role="img" aria-label="Concept 3D model, simulated and illustrative: the LAE Lab, Pilot and Production scenes as drawings, not a real facility. The equipment shown is also described in the text panels on this page."></canvas>
+<div id="pins" class="pins"></div>
+
+<header class="top">
+  <a class="brand" href="#hero" aria-label="OpenSens Darklab, back to top">
+    <svg class="brand-mark" width="25" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88.589 100.000"><path fill="#01A592" fill-rule="evenodd" d="M 42.94 0.0 L 47.15 0.3 50.45 2.7 51.65 5.11 51.05 11.11 46.25 15.32 42.94 16.52 24.02 27.63 23.42 29.43 27.03 31.83 32.73 34.53 42.34 40.54 45.65 41.14 78.38 21.92 80.48 21.32 84.68 21.92 87.09 23.72 88.59 27.03 88.59 73.87 87.99 75.08 86.19 77.18 75.98 82.58 74.47 84.08 55.26 94.59 49.55 98.5 45.05 100.0 40.54 99.1 38.44 97.3 37.24 94.29 37.24 90.99 38.14 88.59 40.54 86.19 71.17 69.07 73.57 66.67 74.17 64.86 73.57 42.64 72.07 42.64 63.36 47.45 51.05 55.26 45.05 57.36 39.34 56.16 29.13 49.55 24.32 47.45 17.12 42.94 15.32 42.64 14.71 43.24 14.71 72.67 13.81 75.08 11.11 77.78 5.41 78.38 3.3 77.78 1.2 75.68 0.0 72.97 0.0 27.93 0.6 25.23 5.11 21.32 Z"/></svg> <svg class="brand-word" width="83" height="17" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100.000 20.615" role="img" aria-label="OpenSens"><path fill="#424242" fill-rule="evenodd" d="M 1.85 0.0 L 8.31 0.0 8.31 0.31 8.92 0.31 8.92 0.62 9.85 1.23 9.85 1.85 10.15 1.85 10.15 13.23 9.85 13.23 9.85 13.85 9.54 13.85 8.92 14.77 7.69 14.77 7.69 15.08 2.46 15.08 2.46 14.77 1.23 14.77 1.23 14.46 0.0 13.54 0.0 1.54 0.31 1.54 0.31 0.92 0.62 0.92 0.62 0.62 1.23 0.62 1.23 0.31 1.85 0.31 Z M 17.23 0.0 L 21.85 0.0 21.85 0.31 22.77 0.31 22.77 0.62 23.08 0.62 23.38 2.15 23.69 2.15 23.69 12.62 23.38 12.62 23.08 14.15 22.77 14.15 22.77 14.46 22.15 14.46 22.15 14.77 16.0 14.77 16.0 15.08 15.69 15.08 15.69 20.31 15.38 20.31 15.38 20.62 13.85 20.62 13.85 20.31 13.54 20.31 13.54 0.62 13.85 0.62 13.85 0.31 15.08 0.31 15.38 0.92 16.31 0.92 16.31 0.62 16.62 0.62 16.62 0.31 17.23 0.31 Z M 28.31 0.0 L 35.08 0.0 35.08 0.31 35.69 0.31 35.69 0.62 36.31 0.92 36.31 1.54 36.62 1.54 36.62 8.62 36.31 8.62 36.31 8.92 29.23 8.92 29.23 9.23 28.92 9.23 28.92 12.92 29.23 12.92 29.23 13.23 36.0 13.23 36.0 13.54 36.31 13.54 36.31 14.77 36.0 14.77 36.0 15.08 29.85 15.08 29.85 14.77 28.31 14.77 28.31 14.46 27.69 14.46 27.69 14.15 27.08 13.85 27.08 13.23 26.77 13.23 26.77 1.54 27.08 1.54 27.08 0.92 27.38 0.92 27.69 0.31 28.31 0.31 Z M 43.38 0.0 L 48.31 0.0 48.31 0.31 48.92 0.31 48.92 0.62 49.85 1.23 49.85 14.46 49.54 14.46 49.54 14.77 48.0 14.77 48.0 14.46 47.69 14.46 47.69 2.15 47.38 2.15 47.38 1.85 42.46 1.85 42.46 2.15 42.15 2.15 42.15 14.46 41.85 14.46 41.85 14.77 40.31 14.77 40.31 14.46 40.0 14.46 40.0 0.62 40.31 0.62 40.31 0.31 41.54 0.31 41.85 0.92 42.46 0.92 42.46 0.62 42.77 0.62 42.77 0.31 43.38 0.31 Z M 54.46 0.0 L 61.23 0.0 61.23 0.31 61.54 0.31 61.54 1.54 61.23 1.54 61.23 1.85 55.08 1.85 55.08 2.15 54.77 2.15 54.77 6.15 55.08 6.15 55.08 6.46 60.0 6.46 60.0 6.77 60.92 6.77 60.92 7.08 61.85 7.69 61.85 8.31 62.15 8.31 62.15 13.23 61.85 13.23 61.85 13.85 61.54 13.85 60.92 14.77 53.23 14.77 53.23 14.46 52.92 14.46 52.92 13.54 53.23 13.54 53.23 13.23 59.69 13.23 59.69 12.92 60.0 12.92 60.0 8.62 59.69 8.62 59.69 8.31 55.08 8.31 55.08 8.0 53.85 8.0 53.85 7.69 52.92 7.08 52.92 5.85 52.62 5.85 52.62 2.15 52.92 2.15 52.92 1.23 53.23 1.23 53.85 0.31 54.46 0.31 Z M 66.15 0.0 L 72.62 0.0 72.62 0.31 73.54 0.31 73.54 0.62 74.15 0.92 74.15 1.54 74.46 1.54 74.46 8.62 74.15 8.62 74.15 8.92 67.08 8.92 67.08 9.23 66.77 9.23 66.77 12.92 67.08 12.92 67.08 13.23 73.85 13.23 73.85 13.54 74.15 13.54 74.15 14.77 73.85 14.77 73.85 15.08 67.69 15.08 67.69 14.77 66.15 14.77 66.15 14.46 65.54 14.46 65.54 14.15 64.92 13.85 64.92 13.23 64.62 13.23 64.62 1.54 64.92 1.54 64.92 0.92 65.23 0.92 65.54 0.31 66.15 0.31 Z M 81.23 0.0 L 86.15 0.0 86.15 0.31 86.77 0.31 86.77 0.62 87.38 0.92 87.38 1.54 87.69 1.54 87.69 14.46 87.38 14.46 87.38 14.77 85.85 14.77 85.85 14.46 85.54 14.46 85.54 2.15 85.23 2.15 85.23 1.85 80.31 1.85 80.31 2.15 80.0 2.15 80.0 14.46 79.69 14.46 79.69 14.77 78.15 14.77 78.15 14.46 77.85 14.46 77.85 0.62 78.15 0.62 78.15 0.31 79.38 0.31 79.69 0.92 80.31 0.92 80.31 0.62 80.62 0.62 80.62 0.31 81.23 0.31 Z M 92.31 0.0 L 99.08 0.0 99.08 0.31 99.38 0.31 99.38 1.54 99.08 1.54 99.08 1.85 92.92 1.85 92.92 2.15 92.62 2.15 92.62 6.15 92.92 6.15 92.92 6.46 97.85 6.46 97.85 6.77 98.77 6.77 98.77 7.08 99.69 7.69 99.69 8.31 100.0 8.31 100.0 13.23 99.69 13.23 99.69 13.85 99.38 13.85 98.77 14.77 91.08 14.77 91.08 14.46 90.77 14.46 90.77 13.54 91.08 13.54 91.08 13.23 97.54 13.23 97.54 12.92 97.85 12.92 97.85 8.62 97.54 8.62 97.54 8.31 92.92 8.31 92.92 8.0 91.69 8.0 91.69 7.69 90.77 7.08 90.77 6.15 90.46 6.15 90.46 2.15 90.77 2.15 90.77 1.23 91.08 1.23 91.69 0.31 92.31 0.31 Z M 2.77 1.85 L 2.15 2.15 2.15 12.92 2.46 12.92 2.46 13.23 7.69 13.23 7.69 12.92 8.0 12.92 8.0 2.15 7.69 2.15 7.69 1.85 Z M 16.31 1.85 L 15.69 2.15 15.69 12.62 16.0 12.62 16.0 12.92 20.0 12.92 20.0 13.23 20.92 13.23 20.92 12.92 21.54 12.62 21.54 2.15 21.23 2.15 21.23 1.85 Z M 29.54 1.85 L 28.92 2.15 28.92 7.08 29.23 7.08 29.23 7.38 34.15 7.38 34.15 7.08 34.46 7.08 34.46 2.15 34.15 2.15 34.15 1.85 Z M 67.38 1.85 L 66.77 2.15 66.77 7.08 67.08 7.08 67.08 7.38 72.0 7.38 72.0 7.08 72.31 7.08 72.31 2.15 72.0 2.15 72.0 1.85 Z"/></svg>
+    <span class="brand-sub">Darklab · LAE</span>
+  </a>
+  <span class="badge">CONCEPT · SIMULATED · ILLUSTRATIVE</span>
+  <nav class="tools" aria-label="View">
+    <button id="t-flow" type="button" aria-pressed="true">Process flow</button>
+    <button id="t-dark" type="button" aria-pressed="false">Dark view</button>
+    <button id="t-explode" type="button" aria-pressed="false">Explode</button>
+    <button id="t-walls" type="button" aria-pressed="false" title="Hide or show the room walls (equipment stays visible)">Hide walls</button>
+    <button id="t-tour" type="button" aria-pressed="false">Walk through</button>
+    <button id="t-motion" type="button" aria-pressed="true">Motion on</button>
+    <button id="t-reset" type="button">Reset</button>
+  </nav>
+</header>
+
+<nav class="rail" aria-label="Journey">
+  <a href="#lab" data-scene="lab">Lab</a><a href="#pilot" data-scene="pilot">Pilot</a><a href="#production" data-scene="production">Production</a><a href="#contact" data-scene="contact" class="rail-cta">Contact us</a>
+</nav>
+
+<main>
+  <section id="hero" data-view="hero" data-journey="" class="sec sec-hero">
+    <div class="panel hero-panel">
+      <p class="kicker">LAE · Loop Autonomous Extraction · an OpenSens Darklab concept</p>
+      <h1 id="hero-title"></h1>
+      <p id="hero-claim" class="lede"></p>
+      <p class="journey-line" aria-label="Journey">Lab <span aria-hidden="true">→</span> Pilot <span aria-hidden="true">→</span> Production <span aria-hidden="true">→</span> Contact us</p>
+      <p class="note">Every scene is a simulated, illustrative concept drawing. No figures, settings or results are shown on this page.</p>
+      <p><a class="cta" href="mailto:steve@opensens.io">Contact us to see the detailed model</a></p>
+      <figure class="static-scene"><img src="img/lab-static.png" alt="Illustrative concept render of the LAE Lab bench room." width="900" height="560" loading="lazy"></figure>
+      <p class="scroll-hint" aria-hidden="true">Scroll to enter the Lab</p>
+    </div>
+  </section>
+
+  <section id="lab" data-view="overview" data-journey="lab" class="sec">
+    <div class="panel">
+      <p class="kicker">Lab · proof of concept · concept, simulated, illustrative</p>
+      <h2>The WhiteLab</h2>
+      <p class="body">A Darklab bench room designed for autonomous operation. Along the walls, feed preparation and the extraction and separation benches; in the middle of the room, one modular bay where ED and RDX (Redox Flow Extraction) modules share a manifold; behind the glass, recovery and quality control. Liquids move only by pumps, valves and tubing, and no robot arm moves in the process path. An illustrative sample carrier brings sealed samples along the open service aisle to quality control; it carries samples only, does not handle liquids or operate equipment, and no autonomy is implemented. One illustrative timeline runs the pumps, drives and data wall; there is no equipment control.</p>
+      <p class="room-views">Room view: <button type="button" data-room="top">Top</button> <button type="button" data-room="front">Front</button></p>
+      <p class="note">Pick a part of the room on the drawing, or scroll on.</p>
+    </div>
+  </section>
+
+  <section id="lab-feed" data-view="feed" data-phase="feed" data-journey="lab" class="sec sec-stage"><div class="panel"><p class="kicker">Lab · phase · illustrative</p><h2></h2><p class="body"></p><ul class="units" aria-label="Equipment in this part of the Lab"></ul></div></section>
+  <section id="lab-sep" data-view="sep" data-phase="sep" data-journey="lab" class="sec sec-stage"><div class="panel"><p class="kicker">Lab · phase · illustrative</p><h2></h2><p class="body"></p><ul class="units" aria-label="Equipment in this part of the Lab"></ul></div></section>
+  <section id="lab-bay" data-view="bay" data-journey="lab" class="sec sec-stage">
+    <div class="panel">
+      <p class="kicker">Lab · extraction and separation · modular bay</p>
+      <h2>One bay, either group, any route</h2>
+      <p class="body">ED and RDX (Redox Flow Extraction) modules sit on identical docking plates along one shared manifold, so either type can take any slot. The inlet selector takes the Group A or the Group B stream; the outlet diverter returns products to that group's receivers, kept apart. Switch the drawn route and the stream below. With Process flow off, the route stays as a faint dashed diagram and no stream is lit.</p>
+      <div class="route-pick" role="group" aria-label="Illustrative route in the bay"><span>Illustrative route:</span><button type="button" data-route="serial">Serial</button><button type="button" data-route="parallel">Parallel</button><button type="button" data-route="mixed">Mixed</button></div>
+      <div class="route-pick" role="group" aria-label="Group stream through the bay"><span>Stream shown:</span><button type="button" data-stream="A">Group A</button><button type="button" data-stream="B">Group B</button></div>
+      <p class="stream-note" aria-live="polite"></p>
+      <ul class="units" aria-label="Equipment in the bay"></ul>
+      <p class="note">No route is presented as better and no module is assigned to a product.</p>
+    </div>
+  </section>
+  <section id="lab-rec" data-view="finish" data-phase="rec" data-journey="lab" class="sec sec-stage"><div class="panel"><p class="kicker">Lab · phase · illustrative</p><h2></h2><p class="body"></p><ul class="units" aria-label="Equipment in this part of the Lab"></ul></div></section>
+  <section id="lab-qc" data-view="qc" data-phase="qc" data-journey="lab" class="sec sec-stage"><div class="panel"><p class="kicker">Lab · phase · illustrative</p><h2></h2><p class="body"></p><ul class="units" aria-label="Equipment in this part of the Lab"></ul></div></section>
+
+  <section id="pilot" data-view="pilot" data-journey="pilot" class="sec">
+    <div class="panel">
+      <p class="kicker">Pilot · process validation · concept, simulated, illustrative</p>
+      <h2>The pilot skid line</h2>
+      <p class="body">The Lab's process on a few framed skids in a compact, open-sided validation bay. The skids run in one short U around an open working floor: walk-up sampling stations, portable totes and IBCs on flexible hoses, a mobile platform ladder, a bench-style QC corner and a roll-up door. See-through vessels let every step be watched. Its purpose is to show that the Lab result repeats.</p>
+      <figure class="static-scene"><img src="img/pilot-static.png" alt="Illustrative concept render of the LAE Pilot skid line." width="900" height="560" loading="lazy"></figure>
+      <ul class="legend" aria-label="Colours on the drawing"><li><i class="sw sw-a"></i>Group A stream</li><li><i class="sw sw-b"></i>Group B stream</li><li><i class="sw sw-route"></i>Selected route, lit while Process flow is on</li><li><i class="sw sw-qc"></i>Sampling and quality-control points</li></ul>
+      <ul class="units" data-units="pilot" aria-label="Equipment in the Pilot scene"></ul>
+    </div>
+  </section>
+  <section id="pilot-line" data-view="pilot-line" data-journey="pilot" class="sec">
+    <div class="panel">
+      <p class="kicker">Pilot · framed skids · illustrative</p>
+      <h2>Skids you can walk around</h2>
+      <p class="body">Each step sits on its own framed skid with a drip tray. Yellow sampling stations stand at hand height on the skid edges, and a marked sample walk crosses the open floor to the QC bench. Step platforms and a mobile platform ladder reach the manways.</p>
+    </div>
+  </section>
+  <section id="pilot-bay" data-view="pilot-bay" data-journey="pilot" class="sec">
+    <div class="panel">
+      <p class="kicker">Pilot · modular ED / RDX bay · illustrative</p>
+      <h2>The same bay, on a skid</h2>
+      <p class="body">Open ED and RDX modules on identical docking plates in the return leg of the U, facing the open floor, each slot on its own valved taps. The inlet selector takes the Group A or the Group B stream; the outlet diverter returns products to that group's receivers. Only the selected branch is lit while Process flow is on.</p>
+      <div class="route-pick" role="group" aria-label="Illustrative route in the bay"><span>Illustrative route:</span><button type="button" data-route="serial">Serial</button><button type="button" data-route="parallel">Parallel</button><button type="button" data-route="mixed">Mixed</button></div>
+      <div class="route-pick" role="group" aria-label="Group stream through the bay"><span>Stream shown:</span><button type="button" data-stream="A">Group A</button><button type="button" data-stream="B">Group B</button></div>
+      <p class="stream-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="production" data-view="prod" data-journey="production" class="sec">
+    <div class="panel">
+      <p class="kicker">Production · continuous plant · concept, simulated, illustrative</p>
+      <h2>The production plant</h2>
+      <p class="body">A large industrial plant laid out for continuous running: long closed steel trains in straight parallel lines inside a multi-level steel structure, a multi-tier pipe rack the length of a tall hall with an overhead crane, enclosed bay modules under a maintenance hoist, automatic sampling by tube to a quality-control laboratory, an outdoor tank farm on a pipe bridge, and a product silo with a conveyor out to truck loading bays. Repetition of equipment is illustrative.</p>
+      <figure class="static-scene"><img src="img/production-static.png" alt="Illustrative concept render of the LAE Production plant." width="900" height="560" loading="lazy"></figure>
+      <ul class="legend" aria-label="Colours on the drawing"><li><i class="sw sw-a"></i>Group A stream</li><li><i class="sw sw-b"></i>Group B stream</li><li><i class="sw sw-route"></i>Material flow and selected route, while Process flow is on</li><li><i class="sw sw-walk"></i>Walkways, stairs and service aisle</li></ul>
+      <ul class="units" data-units="production" aria-label="Equipment in the Production scene"></ul>
+    </div>
+  </section>
+  <section id="production-line" data-view="prod-line" data-journey="production" class="sec">
+    <div class="panel">
+      <p class="kicker">Production · equipment trains · illustrative</p>
+      <h2>Long trains, serviced in place</h2>
+      <p class="body">Closed mixer-settler trains run side by side inside a multi-level steel structure, with grating walkways on upper levels and a stair tower, and the overhead pipe rack carries every stream in its own line, with the material flow drawn along it. Automatic samplers on the outlets feed a sample tube line along the service aisle.</p>
+    </div>
+  </section>
+  <section id="production-bay" data-view="prod-bay" data-journey="production" class="sec">
+    <div class="panel">
+      <p class="kicker">Production · modular ED / RDX bay · illustrative</p>
+      <h2>Enclosed modules, exchanged by hoist</h2>
+      <p class="body">Enclosed ED and RDX modules on the same docking interface, under a monorail and hoist for module exchange, with an access walkway behind the headers. The selector, diverter, open slot and illustrative routes work as in the Lab and the Pilot; only the selected stream is lit.</p>
+      <div class="route-pick" role="group" aria-label="Illustrative route in the bay"><span>Illustrative route:</span><button type="button" data-route="serial">Serial</button><button type="button" data-route="parallel">Parallel</button><button type="button" data-route="mixed">Mixed</button></div>
+      <div class="route-pick" role="group" aria-label="Group stream through the bay"><span>Stream shown:</span><button type="button" data-stream="A">Group A</button><button type="button" data-stream="B">Group B</button></div>
+      <p class="stream-note" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="strategy" data-view="strategy" data-journey="contact" class="sec sec-wide">
+    <div class="panel panel-wide">
+      <p class="kicker">Why it matters · general public context</p>
+      <h2>Why separated heavy rare earths matter</h2>
+      <ul class="points">
+        <li><b>Magnets.</b> Heavy rare earths are used in high-temperature permanent magnets for electric motors and wind turbines.</li>
+        <li><b>Technology sovereignty.</b> Separation and refining capability sits in very few countries. LAE aims to build domestic capability to separate individual heavy rare earths.</li>
+        <li><b>Traceable product.</b> Buyers increasingly want lots they can trace from feed to finished product.</li>
+        <li><b>Autonomy.</b> An autonomous line aims to repeat the same steps the same way at every scale.</li>
+      </ul>
+      <p class="note">General public context, not LAE data.</p>
+    </div>
+  </section>
+  <section id="contact" data-view="contact" data-journey="contact" class="sec sec-wide">
+    <div class="panel panel-wide contact-panel">
+      <p class="kicker">Contact us</p>
+      <h2>See the detailed model</h2>
+      <p class="body">This page shows the concept only. The detailed model, its basis and its plan are shared in conversation.</p>
+      <p><a class="cta cta-lg" href="mailto:steve@opensens.io">Contact us to see the detailed model</a></p>
+      <p class="note">steve@opensens.io · OpenSens Darklab</p>
+    </div>
+  </section>
+</main>
+
+<div id="cut" class="cut" aria-hidden="true"></div>
+<p id="scene-chip" class="scene-chip" aria-live="polite"></p>
+<aside id="card" class="card" hidden aria-label="Equipment details">
+  <button class="close" type="button" aria-label="Close details">×</button>
+  <p class="kicker"></p>
+  <h3></h3>
+  <p class="role"></p>
+  <p class="io"></p>
+  <p class="ev"><span class="tag tag-ev"></span></p>
+  <p class="size note"></p>
+  <div class="card-foot">
+  <div class="tour-nav" hidden>
+    <div class="tour-steps" aria-hidden="true"></div>
+    <p class="tour-n" aria-live="polite"></p>
+    <div class="tour-btns"><button type="button" data-tour="prev" aria-label="Previous step">‹ Prev</button><button type="button" data-tour="pause" aria-pressed="false" aria-describedby="tour-why">Pause</button><button type="button" data-tour="next" aria-label="Next step">Next ›</button><button type="button" data-tour="reset" aria-label="Back to the first step">Restart</button><button type="button" data-tour="stop">Stop</button></div>
+    <p id="tour-why" class="note tour-why" hidden>Auto-play is not available while Motion is off: step with Next, Prev or the arrow keys.</p>
+  </div>
+  <div class="cam-ctl" role="group" aria-label="Close-up camera"><span>View:</span><button type="button" data-cam="left" aria-label="Orbit left">⟲</button><button type="button" data-cam="right" aria-label="Orbit right">⟳</button><button type="button" data-cam="in" aria-label="Zoom in">+</button><button type="button" data-cam="out" aria-label="Zoom out">−</button><button type="button" data-cam="home" aria-label="Back to the framed view">Frame</button></div>
+  <p class="note hint">Drag or ←/→ to orbit · wheel or +/− to zoom · Esc to close</p>
+  </div>
+</aside>
+
+<div class="fallback" role="note">
+  <p><b>3D view unavailable.</b> The process, in brief:</p>
+  <ol id="fallback-list"></ol>
+  <p><a class="cta" href="mailto:steve@opensens.io">Contact us to see the detailed model</a></p>
+</div>
+
+<footer class="foot">
+  <span><svg class="brand-mark" width="25" height="28" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88.589 100.000"><path fill="#01A592" fill-rule="evenodd" d="M 42.94 0.0 L 47.15 0.3 50.45 2.7 51.65 5.11 51.05 11.11 46.25 15.32 42.94 16.52 24.02 27.63 23.42 29.43 27.03 31.83 32.73 34.53 42.34 40.54 45.65 41.14 78.38 21.92 80.48 21.32 84.68 21.92 87.09 23.72 88.59 27.03 88.59 73.87 87.99 75.08 86.19 77.18 75.98 82.58 74.47 84.08 55.26 94.59 49.55 98.5 45.05 100.0 40.54 99.1 38.44 97.3 37.24 94.29 37.24 90.99 38.14 88.59 40.54 86.19 71.17 69.07 73.57 66.67 74.17 64.86 73.57 42.64 72.07 42.64 63.36 47.45 51.05 55.26 45.05 57.36 39.34 56.16 29.13 49.55 24.32 47.45 17.12 42.94 15.32 42.64 14.71 43.24 14.71 72.67 13.81 75.08 11.11 77.78 5.41 78.38 3.3 77.78 1.2 75.68 0.0 72.97 0.0 27.93 0.6 25.23 5.11 21.32 Z"/></svg> <svg class="brand-word" width="83" height="17" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100.000 20.615" role="img" aria-label="OpenSens"><path fill="#424242" fill-rule="evenodd" d="M 1.85 0.0 L 8.31 0.0 8.31 0.31 8.92 0.31 8.92 0.62 9.85 1.23 9.85 1.85 10.15 1.85 10.15 13.23 9.85 13.23 9.85 13.85 9.54 13.85 8.92 14.77 7.69 14.77 7.69 15.08 2.46 15.08 2.46 14.77 1.23 14.77 1.23 14.46 0.0 13.54 0.0 1.54 0.31 1.54 0.31 0.92 0.62 0.92 0.62 0.62 1.23 0.62 1.23 0.31 1.85 0.31 Z M 17.23 0.0 L 21.85 0.0 21.85 0.31 22.77 0.31 22.77 0.62 23.08 0.62 23.38 2.15 23.69 2.15 23.69 12.62 23.38 12.62 23.08 14.15 22.77 14.15 22.77 14.46 22.15 14.46 22.15 14.77 16.0 14.77 16.0 15.08 15.69 15.08 15.69 20.31 15.38 20.31 15.38 20.62 13.85 20.62 13.85 20.31 13.54 20.31 13.54 0.62 13.85 0.62 13.85 0.31 15.08 0.31 15.38 0.92 16.31 0.92 16.31 0.62 16.62 0.62 16.62 0.31 17.23 0.31 Z M 28.31 0.0 L 35.08 0.0 35.08 0.31 35.69 0.31 35.69 0.62 36.31 0.92 36.31 1.54 36.62 1.54 36.62 8.62 36.31 8.62 36.31 8.92 29.23 8.92 29.23 9.23 28.92 9.23 28.92 12.92 29.23 12.92 29.23 13.23 36.0 13.23 36.0 13.54 36.31 13.54 36.31 14.77 36.0 14.77 36.0 15.08 29.85 15.08 29.85 14.77 28.31 14.77 28.31 14.46 27.69 14.46 27.69 14.15 27.08 13.85 27.08 13.23 26.77 13.23 26.77 1.54 27.08 1.54 27.08 0.92 27.38 0.92 27.69 0.31 28.31 0.31 Z M 43.38 0.0 L 48.31 0.0 48.31 0.31 48.92 0.31 48.92 0.62 49.85 1.23 49.85 14.46 49.54 14.46 49.54 14.77 48.0 14.77 48.0 14.46 47.69 14.46 47.69 2.15 47.38 2.15 47.38 1.85 42.46 1.85 42.46 2.15 42.15 2.15 42.15 14.46 41.85 14.46 41.85 14.77 40.31 14.77 40.31 14.46 40.0 14.46 40.0 0.62 40.31 0.62 40.31 0.31 41.54 0.31 41.85 0.92 42.46 0.92 42.46 0.62 42.77 0.62 42.77 0.31 43.38 0.31 Z M 54.46 0.0 L 61.23 0.0 61.23 0.31 61.54 0.31 61.54 1.54 61.23 1.54 61.23 1.85 55.08 1.85 55.08 2.15 54.77 2.15 54.77 6.15 55.08 6.15 55.08 6.46 60.0 6.46 60.0 6.77 60.92 6.77 60.92 7.08 61.85 7.69 61.85 8.31 62.15 8.31 62.15 13.23 61.85 13.23 61.85 13.85 61.54 13.85 60.92 14.77 53.23 14.77 53.23 14.46 52.92 14.46 52.92 13.54 53.23 13.54 53.23 13.23 59.69 13.23 59.69 12.92 60.0 12.92 60.0 8.62 59.69 8.62 59.69 8.31 55.08 8.31 55.08 8.0 53.85 8.0 53.85 7.69 52.92 7.08 52.92 5.85 52.62 5.85 52.62 2.15 52.92 2.15 52.92 1.23 53.23 1.23 53.85 0.31 54.46 0.31 Z M 66.15 0.0 L 72.62 0.0 72.62 0.31 73.54 0.31 73.54 0.62 74.15 0.92 74.15 1.54 74.46 1.54 74.46 8.62 74.15 8.62 74.15 8.92 67.08 8.92 67.08 9.23 66.77 9.23 66.77 12.92 67.08 12.92 67.08 13.23 73.85 13.23 73.85 13.54 74.15 13.54 74.15 14.77 73.85 14.77 73.85 15.08 67.69 15.08 67.69 14.77 66.15 14.77 66.15 14.46 65.54 14.46 65.54 14.15 64.92 13.85 64.92 13.23 64.62 13.23 64.62 1.54 64.92 1.54 64.92 0.92 65.23 0.92 65.54 0.31 66.15 0.31 Z M 81.23 0.0 L 86.15 0.0 86.15 0.31 86.77 0.31 86.77 0.62 87.38 0.92 87.38 1.54 87.69 1.54 87.69 14.46 87.38 14.46 87.38 14.77 85.85 14.77 85.85 14.46 85.54 14.46 85.54 2.15 85.23 2.15 85.23 1.85 80.31 1.85 80.31 2.15 80.0 2.15 80.0 14.46 79.69 14.46 79.69 14.77 78.15 14.77 78.15 14.46 77.85 14.46 77.85 0.62 78.15 0.62 78.15 0.31 79.38 0.31 79.69 0.92 80.31 0.92 80.31 0.62 80.62 0.62 80.62 0.31 81.23 0.31 Z M 92.31 0.0 L 99.08 0.0 99.08 0.31 99.38 0.31 99.38 1.54 99.08 1.54 99.08 1.85 92.92 1.85 92.92 2.15 92.62 2.15 92.62 6.15 92.92 6.15 92.92 6.46 97.85 6.46 97.85 6.77 98.77 6.77 98.77 7.08 99.69 7.69 99.69 8.31 100.0 8.31 100.0 13.23 99.69 13.23 99.69 13.85 99.38 13.85 98.77 14.77 91.08 14.77 91.08 14.46 90.77 14.46 90.77 13.54 91.08 13.54 91.08 13.23 97.54 13.23 97.54 12.92 97.85 12.92 97.85 8.62 97.54 8.62 97.54 8.31 92.92 8.31 92.92 8.0 91.69 8.0 91.69 7.69 90.77 7.08 90.77 6.15 90.46 6.15 90.46 2.15 90.77 2.15 90.77 1.23 91.08 1.23 91.69 0.31 92.31 0.31 Z M 2.77 1.85 L 2.15 2.15 2.15 12.92 2.46 12.92 2.46 13.23 7.69 13.23 7.69 12.92 8.0 12.92 8.0 2.15 7.69 2.15 7.69 1.85 Z M 16.31 1.85 L 15.69 2.15 15.69 12.62 16.0 12.62 16.0 12.92 20.0 12.92 20.0 13.23 20.92 13.23 20.92 12.92 21.54 12.62 21.54 2.15 21.23 2.15 21.23 1.85 Z M 29.54 1.85 L 28.92 2.15 28.92 7.08 29.23 7.08 29.23 7.38 34.15 7.38 34.15 7.08 34.46 7.08 34.46 2.15 34.15 2.15 34.15 1.85 Z M 67.38 1.85 L 66.77 2.15 66.77 7.08 67.08 7.08 67.08 7.38 72.0 7.38 72.0 7.08 72.31 7.08 72.31 2.15 72.0 2.15 72.0 1.85 Z"/></svg></span>
+  <span>LAE concept preview 0.9i · public concept preview · concept, simulated, illustrative</span>
+</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="models/kit.js"></script>
+<script src="models/materials.js"></script>
+<script src="models/dl/shared.js"></script>
+<script src="models/dl/feed-bottle.js"></script>
+<script src="models/dl/mixer.js"></script>
+<script src="models/dl/vial-rack.js"></script>
+<script src="models/dl/dosing-pump.js"></script>
+<script src="models/dl/materials-set2.js"></script>
+<script src="models/dl/set2-shared.js"></script>
+<script src="models/dl/gas-detector.js"></script>
+<script src="models/dl/crucible.js"></script>
+<script src="models/dl/balance.js"></script>
+<script src="models/dl/drying-oven.js"></script>
+<script src="models/dl/materials-set3.js"></script>
+<script src="models/dl/set3-shared.js"></script>
+<script src="models/dl/pumps.js"></script>
+<script src="models/dl/vessels.js"></script>
+<script src="models/dl/centrifuge.js"></script>
+<script src="models/dl/filter-station.js"></script>
+<script src="models/dl/extraction.js"></script>
+<script src="models/tube-furnace.js"></script>
+<script src="models/vessel.js"></script>
+<script src="js/content.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/route-ghost.js"></script>
+<script src="js/marks.js"></script>
+<script src="js/lab-modules.js"></script>
+<script src="js/lab-apparatus.js"></script>
+<script src="js/lab-analytics.js"></script>
+<script src="js/lab-bay.js"></script>
+<script src="js/walls.js"></script>
+<script src="js/hex-wall.js"></script>
+<script src="js/amr.js"></script>
+<script src="js/lab-light.js"></script>
+<script src="js/lab-scene.js"></script>
+<script src="js/plant-kit.js"></script>
+<script src="js/plant-equip.js"></script>
+<script src="js/plant-scenes.js"></script>
+<script src="js/plant-shells.js"></script>
+<script src="js/plant-lae.js"></script>
+<script src="js/plant-proc.js"></script>
+<script src="js/plant-pilot.js"></script>
+<script src="js/plant-production.js"></script>
+<script src="js/look.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/static-merge.js"></script>
+<script src="js/ao.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/camera-rig.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
