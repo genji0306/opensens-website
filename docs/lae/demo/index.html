@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive, illustrative OpenSens LAE concepts for laboratory, pilot and production environments.">
+<meta name="robots" content="noindex,follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self';img-src 'self' data:;connect-src 'none';object-src 'none';base-uri 'none'">
+<title>LAE | Investor 3D Demo | OpenSens</title>
+<link rel="icon" href="../../assets/icon-32.png"><link rel="stylesheet" href="demo.css">
+<script defer src="vendor/three.min.js"></script><script defer src="demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#experience">Skip to demo</a>
+<header class="top"><a class="brand" href="../../"><img src="../../assets/mark.png" alt="" width="31" height="35"><span>OpenSens <small>Darklab</small></span></a><span class="badge"><i></i> CONCEPT · SIMULATED · ILLUSTRATIVE</span><div class="toplinks"><a href="../" id="back">← LAE</a><button type="button" id="lang" aria-label="Tiếng Việt">VI</button></div></header>
+<main id="experience">
+<section class="intro"><div><p class="eyebrow" data-t="kicker">LAE / INVESTOR EXPERIENCE</p><h1 data-t="title">A vision for every scale.</h1><p data-t="subtitle">Explore three independent 3D environments designed to communicate the concept, not an engineering layout.</p></div><a class="contact" href="mailto:steve@opensens.io?subject=LAE%20detailed%20model" data-t="contact">Contact us for the detailed model ↗</a></section>
+<nav class="steps" aria-label="Demo environments"><button type="button" data-scene="lab" aria-pressed="true"><span>01</span><strong data-t="lab">Lab</strong><small data-t="labShort">Concept exploration</small></button><button type="button" data-scene="pilot" aria-pressed="false"><span>02</span><strong data-t="pilot">Pilot</strong><small data-t="pilotShort">Scale-up concept</small></button><button type="button" data-scene="production" aria-pressed="false"><span>03</span><strong data-t="production">Production</strong><small data-t="prodShort">Industrial vision</small></button></nav>
+<section class="stage" aria-label="Interactive concept model">
+<div class="canvas-wrap" id="viewport">
+<canvas id="gl" tabindex="0" aria-label="Interactive illustrative 3D scene. Arrow keys orbit; plus and minus zoom."></canvas>
+<div class="corner"><span id="sceneTag">LAB</span><small data-t="generic">FICTIONAL CONCEPT MODEL</small></div>
+<div class="fallback" id="fallback" hidden><img src="../../media/lae.webp" alt="Generic public LAE illustration"><p data-t="fallback">3D is not available in this browser. For the interactive experience, try a desktop browser with WebGL.</p></div>
+<div class="hint" data-t="hint">Drag to orbit · Scroll to zoom · Select an object or use the controls</div>
+</div>
+<aside class="panel"><p class="eyebrow" data-t="experience">EXPERIENCE</p><h2 id="sceneTitle"></h2><p id="sceneText"></p><div class="divider"></div><p class="eyebrow" data-t="view">VIEW CONTROLS</p>
+<div class="controls"><button type="button" id="walls" aria-pressed="false" data-t="hideWalls">Hide walls</button><button type="button" id="dark" aria-pressed="false" data-t="dark">Dark view</button><button type="button" id="explode" aria-pressed="false" data-t="explode">Explode view</button><button type="button" id="motion" aria-pressed="true" data-t="motion">Motion on</button><button type="button" id="walk" aria-pressed="false" data-t="walk">Walk through</button><button type="button" id="reset" data-t="reset">Reset view</button></div>
+<div class="camera"><button type="button" id="left" aria-label="Orbit left">⟲</button><button type="button" id="right" aria-label="Orbit right">⟳</button><button type="button" id="plus" aria-label="Zoom in">+</button><button type="button" id="minus" aria-label="Zoom out">−</button><button type="button" id="top" data-t="top">Top</button></div>
+<div class="selection" aria-live="polite"><p class="eyebrow" data-t="detail">OBJECT DETAIL</p><strong id="selectedTitle"></strong><p id="selectedDescription"></p></div></aside></section>
+<section class="note"><p data-t="notice">All shapes, quantities, placements and movements are fictional visual examples. No engineering specifications, experimental results, financial data or actual operating configuration are included.</p><a href="mailto:steve@opensens.io?subject=LAE%20detailed%20model" data-t="contact">Contact us for the detailed model ↗</a></section>
+</main><footer><span>OpenSens Darklab · LAE</span><span data-t="footer">Illustrative 3D investor demo · Desktop recommended</span></footer>
+</body></html>
