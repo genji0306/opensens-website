@@ -65,3 +65,5 @@ body{font-size:17px}.bar{gap:12px;height:62px}.btn.small{display:none}.hero{min-
 .lab,.lab:nth-of-type(even){display:block;padding:0;margin-top:34px}.scene video,.scene .still{width:116%;max-width:none;margin-left:-8%}.txt{padding:0 var(--pad);max-width:none}h3{font-size:42px}
 .queue .in,.co,.row{grid-template-columns:1fr}dd{text-align:right}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}.js .lab .scene,.js .lab .txt{opacity:1;transform:none}}
+
+.scene.demo-link{display:block;cursor:pointer}.scene.demo-link:focus-visible{outline:3px solid #01a592;outline-offset:-3px}
