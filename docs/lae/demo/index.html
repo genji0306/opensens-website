@@ -11,6 +11,8 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/site.css">
+<link rel="preload" as="script" media="(min-width: 761px)" href="vendor/three.min.js">
+<link rel="preload" as="script" media="(min-width: 761px)" href="js/scene-3015b0d3a9d6.js">
 </head>
 <body data-view="hero">
 <a class="skip" href="#lab">Skip to the Lab</a>
@@ -47,7 +49,7 @@
       <p class="journey-line" aria-label="Journey">Lab <span aria-hidden="true">→</span> Pilot <span aria-hidden="true">→</span> Production <span aria-hidden="true">→</span> Contact us</p>
       <p class="note">Every scene is a simulated, illustrative concept drawing. No figures, settings or results are shown on this page.</p>
       <p><a class="cta" href="mailto:steve@opensens.io">Contact us to see the detailed model</a></p>
-      <figure class="static-scene"><img src="img/lab-static.png" alt="Illustrative concept render of the LAE Lab bench room." width="900" height="560" loading="lazy"></figure>
+      <figure class="static-scene"><picture><source type="image/webp" srcset="img/lab-static.webp"><img src="img/lab-static.png" alt="Illustrative concept render of the LAE Lab bench room." width="900" height="560" loading="lazy"></picture></figure>
       <p class="scroll-hint" aria-hidden="true">Scroll to enter the Lab</p>
     </div>
   </section>
@@ -84,7 +86,7 @@
       <p class="kicker">Pilot · process validation · concept, simulated, illustrative</p>
       <h2>The pilot skid line</h2>
       <p class="body">The Lab's process on a few framed skids in a compact, open-sided validation bay. The skids run in one short U around an open working floor: walk-up sampling stations, portable totes and IBCs on flexible hoses, a mobile platform ladder, a bench-style QC corner and a roll-up door. See-through vessels let every step be watched. Its purpose is to show that the Lab result repeats.</p>
-      <figure class="static-scene"><img src="img/pilot-static.png" alt="Illustrative concept render of the LAE Pilot skid line." width="900" height="560" loading="lazy"></figure>
+      <figure class="static-scene"><picture><source type="image/webp" srcset="img/pilot-static.webp"><img src="img/pilot-static.png" alt="Illustrative concept render of the LAE Pilot skid line." width="900" height="560" loading="lazy"></picture></figure>
       <ul class="legend" aria-label="Colours on the drawing"><li><i class="sw sw-a"></i>Group A stream</li><li><i class="sw sw-b"></i>Group B stream</li><li><i class="sw sw-route"></i>Selected route, lit while Process flow is on</li><li><i class="sw sw-qc"></i>Sampling and quality-control points</li></ul>
       <ul class="units" data-units="pilot" aria-label="Equipment in the Pilot scene"></ul>
     </div>
@@ -112,7 +114,7 @@
       <p class="kicker">Production · continuous plant · concept, simulated, illustrative</p>
       <h2>The production plant</h2>
       <p class="body">A large industrial plant laid out for continuous running: long closed steel trains in straight parallel lines inside a multi-level steel structure, a multi-tier pipe rack the length of a tall hall with an overhead crane, enclosed bay modules under a maintenance hoist, automatic sampling by tube to a quality-control laboratory, an outdoor tank farm on a pipe bridge, and a product silo with a conveyor out to truck loading bays. Repetition of equipment is illustrative.</p>
-      <figure class="static-scene"><img src="img/production-static.png" alt="Illustrative concept render of the LAE Production plant." width="900" height="560" loading="lazy"></figure>
+      <figure class="static-scene"><picture><source type="image/webp" srcset="img/production-static.webp"><img src="img/production-static.png" alt="Illustrative concept render of the LAE Production plant." width="900" height="560" loading="lazy"></picture></figure>
       <ul class="legend" aria-label="Colours on the drawing"><li><i class="sw sw-a"></i>Group A stream</li><li><i class="sw sw-b"></i>Group B stream</li><li><i class="sw sw-route"></i>Material flow and selected route, while Process flow is on</li><li><i class="sw sw-walk"></i>Walkways, stairs and service aisle</li></ul>
       <ul class="units" data-units="production" aria-label="Equipment in the Production scene"></ul>
     </div>
@@ -192,56 +194,7 @@
   <span>LAE concept preview 0.9i · public concept preview · concept, simulated, illustrative</span>
 </footer>
 
-<script src="vendor/three.min.js"></script>
-<script src="models/kit.js"></script>
-<script src="models/materials.js"></script>
-<script src="models/dl/shared.js"></script>
-<script src="models/dl/feed-bottle.js"></script>
-<script src="models/dl/mixer.js"></script>
-<script src="models/dl/vial-rack.js"></script>
-<script src="models/dl/dosing-pump.js"></script>
-<script src="models/dl/materials-set2.js"></script>
-<script src="models/dl/set2-shared.js"></script>
-<script src="models/dl/gas-detector.js"></script>
-<script src="models/dl/crucible.js"></script>
-<script src="models/dl/balance.js"></script>
-<script src="models/dl/drying-oven.js"></script>
-<script src="models/dl/materials-set3.js"></script>
-<script src="models/dl/set3-shared.js"></script>
-<script src="models/dl/pumps.js"></script>
-<script src="models/dl/vessels.js"></script>
-<script src="models/dl/centrifuge.js"></script>
-<script src="models/dl/filter-station.js"></script>
-<script src="models/dl/extraction.js"></script>
-<script src="models/tube-furnace.js"></script>
-<script src="models/vessel.js"></script>
-<script src="js/content.js"></script>
-<script src="js/flow.js"></script>
-<script src="js/route-ghost.js"></script>
-<script src="js/marks.js"></script>
-<script src="js/lab-modules.js"></script>
-<script src="js/lab-apparatus.js"></script>
-<script src="js/lab-analytics.js"></script>
-<script src="js/lab-bay.js"></script>
-<script src="js/walls.js"></script>
-<script src="js/hex-wall.js"></script>
-<script src="js/amr.js"></script>
-<script src="js/lab-light.js"></script>
-<script src="js/lab-scene.js"></script>
-<script src="js/plant-kit.js"></script>
-<script src="js/plant-equip.js"></script>
-<script src="js/plant-scenes.js"></script>
-<script src="js/plant-shells.js"></script>
-<script src="js/plant-lae.js"></script>
-<script src="js/plant-proc.js"></script>
-<script src="js/plant-pilot.js"></script>
-<script src="js/plant-production.js"></script>
-<script src="js/look.js"></script>
-<script src="js/contact.js"></script>
-<script src="js/static-merge.js"></script>
-<script src="js/ao.js"></script>
-<script src="js/stage.js"></script>
-<script src="js/camera-rig.js"></script>
-<script src="js/app.js"></script>
+<script defer src="js/content.js"></script>
+<script defer src="js/start-ffdc9e35d594.js"></script>
 </body>
 </html>
