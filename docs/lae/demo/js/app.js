@@ -373,9 +373,8 @@
     if (st.animating || drew || anim) requestAnimationFrame(loop); else running = false;
   }
 
-  function buildWorld() {
-    var lab = LabScene.build(); lab.name = 'lab'; lab.room = lab.root.children[0]; lab.z0 = -1.6;
-    var pilot = PlantScenes.pilot(new T.Vector3(80, 0, 0)), prod = PlantScenes.production(new T.Vector3(240, 0, 0));
+  function assembleWorld(lab, pilot, prod) {
+    lab.name = 'lab'; lab.room = lab.root.children[0]; lab.z0 = -1.6;
     var root = new T.Group(), scenes = [lab, pilot, prod], units = [], byName = {};
     scenes.forEach(function (sc) {
       root.add(sc.root); byName[sc.name] = sc;
@@ -383,19 +382,31 @@
     });
     return { root: root, scenes: scenes, byName: byName, units: units, stages: lab.stages, size: lab.size };
   }
-  function start() {
+  function buildWorld() { return assembleWorld(LabScene.build(), PlantScenes.pilot(new T.Vector3(80,0,0)), PlantScenes.production(new T.Vector3(240,0,0))); }
+  function progress(message) { var label=doc.getElementById('load-3d'); if(label) label.textContent=message; }
+  function yieldUI() { return new Promise(function(resolve) { setTimeout(resolve, 0); }); }
+  async function buildWorldMobile() {
+    progress('Loading Lab 3D…'); await yieldUI(); var lab=LabScene.build();
+    progress('Loading Pilot 3D…'); await yieldUI(); var pilot=PlantScenes.pilot(new T.Vector3(80,0,0));
+    progress('Loading Production 3D…'); await yieldUI(); var prod=PlantScenes.production(new T.Vector3(240,0,0));
+    progress('Preparing interactive 3D…'); await yieldUI(); return assembleWorld(lab,pilot,prod);
+  }
+  async function start() {
     fillText();
     var mobile = mqMobile.matches;
-    if (mobile) { root.classList.add('static-mode'); return; }
-    if (!window.THREE || !Stage.init(canvas, { mobile: mobile })) { root.classList.add('no-webgl'); return; }
-    world = buildWorld(); Stage.setWorld(world); if (window.RouteGhost) { var rg0 = []; world.root.traverse(function (o) { if (/^route-/.test(o.name)) rg0.push(o); }); RouteGhost.apply(rg0, true); }
+    if (mobile) { window.AO = null; } // Keep full geometry; skip expensive screen-space AO on small devices.
+    canvas.addEventListener('webglcontextlost', function () { root.classList.add('static-mode', 'no-webgl'); root.classList.remove('ready','loading3d'); });
+    try {
+    if (!window.THREE || !Stage.init(canvas, { mobile: mobile })) { root.classList.add('static-mode', 'no-webgl'); root.classList.remove('loading3d'); return; }
+    world = mobile ? await buildWorldMobile() : buildWorld(); Stage.setWorld(world); if (window.RouteGhost) { var rg0 = []; world.root.traverse(function (o) { if (/^route-/.test(o.name)) rg0.push(o); }); RouteGhost.apply(rg0, true); }
     if (window.StaticMerge && world.byName.lab) { var dy = LabApparatus.dynamic(); StaticMerge.apply(world.byName.lab.units, { skip: new Set(dy.skip), own: new Set(dy.own) }, world.byName.lab.root, world.root); }
     makePins(); wireControls(); applyMotion(); setRoute(optState.route); setStream(optState.stream); measure();
     window.addEventListener('resize', measure); mqMobile.addEventListener('change', measure);
     mqReduce.addEventListener('change', function () { if (motionPref == null) applyMotion(); });
     window.addEventListener('scroll', kick, { passive: true });
     window.__lae = { stats: stats, camCmd: camCmd, select: select, close: closeCard, tour: function () { tourStart(); return tour && tour.ids; }, tourStep: tourStep, tourGo: tourGo, tourPause: tourPause, setDwell: function (ms) { DWELL = ms; }, tourState: function () { return tour && { i: tour.i, n: tour.ids.length, id: tour.ids[tour.i], paused: tour.paused }; }, world: world, renderer: Stage.renderer };
-    root.classList.add('ready');
+    root.classList.remove('loading3d'); root.classList.add('ready');
+    } catch (error) { console.error('LAE 3D initialization failed', error); root.classList.add('static-mode', 'no-webgl'); root.classList.remove('ready','loading3d'); }
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
 })();
