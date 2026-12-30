@@ -278,3 +278,21 @@ html.static-mode .legend li:has(.sw-route) { display: none; }
 .pin.pin-quiet:hover .name, .pin.pin-quiet:focus-visible .name { display: inline-block; }
 @media (max-width: 760px) { .rail { background: #fff; border-radius: 0; box-shadow: 0 -1px 0 var(--line); } }
 html.static-mode .rail { background: #fff; }
+
+/* Mobile loading only: preview is temporary, not a width-driven fallback. */
+#load-3d {display:none;}
+@media(max-width:760px){html.loading3d #load-3d {display:block;position:fixed;z-index:22;top:142px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-weight:650;box-shadow:var(--shadow);}html.loading3d #gl{background:#eef0ec url('../img/lab-static.webp') center 35% / contain no-repeat;}html.loading3d .tools{visibility:hidden;}}
+@media(max-width:760px){
+  html.ready .top{padding:8px 10px;gap:5px 8px}
+  html.ready .brand-mark{width:21px;height:24px}
+  html.ready .brand-word{width:95px;max-height:21px}
+  html.ready .badge{font-size:9px;padding:3px 6px}
+  html.ready .tools{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:5px;padding-bottom:3px}
+  html.ready .tools::-webkit-scrollbar{display:none}
+  html.ready .tools button{flex:0 0 auto;white-space:nowrap;padding:6px 10px;font-size:11px;min-height:36px}
+  html.ready .panel,html.ready .hero-panel,html.ready .panel-wide{max-height:34vh;max-height:34dvh;padding:12px 15px}
+  html.ready h1{font-size:26px}
+  html.ready h2{font-size:24px}
+  html.ready .panel .kicker{font-size:10px}
+  html.ready .panel .body,html.ready .panel .lede{font-size:14px}
+}

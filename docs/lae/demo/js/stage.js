@@ -21,7 +21,7 @@ window.Stage = (function () {
       renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
     } catch (e) { return false; }
     if (!renderer.getContext()) return false;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.mobile ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.mobile ? 1.25 : 2));
     renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.86;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
     scene = new T.Scene(); scene.background = BG.plant.clone(); scene.fog = new T.Fog(BG.plant.getHex(), 16, 42);
@@ -30,7 +30,7 @@ window.Stage = (function () {
     fill = new T.DirectionalLight(0xdbe6ff, 0.3); scene.add(fill); scene.add(fill.target);
     rim = new T.DirectionalLight(0xffffff, 0.5); scene.add(rim); scene.add(rim.target);
     key = new T.DirectionalLight(0xfffaf2, 1.6); key.position.set(-2.5, 10, 4.5); key.castShadow = true;
-    var sz = opts.mobile ? 2048 : 4096; key.shadow.mapSize.set(sz, sz);
+    var sz = opts.mobile ? 1024 : 4096; key.shadow.mapSize.set(sz, sz);
     var c = key.shadow.camera; c.left = -10; c.right = 10; c.top = 7; c.bottom = -7; c.near = 1; c.far = 30;
     key.shadow.bias = -0.0003; key.shadow.normalBias = 0.018; key.shadow.radius = 4;
     scene.add(key); scene.add(key.target);
